@@ -1,5 +1,8 @@
 {
-  "numero": 3,
+  "numero": 4,
   "fecha": "2026-12-22",
-  "novedades": ["El juego dice qué versión tienes y puede buscar si hay otra más nueva."]
+  "novedades": ["El juego está también en catalán, inglés y francés.", "Avisos para el adulto: se juega siempre acompañado, nunca a solas.", "Los talleres se pueden hacer también sin webs."],
+  "novedades_ca": ["El joc també és en català, anglès i francès.", "Avisos per a l’adult: s’hi juga sempre acompanyat, mai a soles.", "Els tallers també es poden fer sense webs."],
+  "novedades_en": ["The game is also in Catalan, English and French.", "Notices for the adult: always play together, never alone.", "The workshops can also be done without websites."],
+  "novedades_fr": ["Le jeu existe aussi en catalan, en anglais et en français.", "Avertissements pour l’adulte : on joue toujours accompagné, jamais seul.", "Les ateliers peuvent aussi se faire sans site."]
 }

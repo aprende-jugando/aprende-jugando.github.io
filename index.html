@@ -30,10 +30,10 @@ article img{display:block;width:100%;height:auto;border-radius:14px;margin-botto
 .ctl input,.ctl button{font:600 16px Gabarito,system-ui,sans-serif;min-height:44px;border:2px solid var(--raya);border-radius:10px;padding:8px 16px;background:var(--pap);color:var(--ink)}
 .ctl input{flex:1 1 220px}.ctl button{cursor:pointer}.ctl [aria-pressed=true]{background:var(--ink);color:var(--pap)}
 article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px 48px;padding:32px 0;border-top:3px solid var(--raya);margin-top:28px}
-article p{font-size:19px;margin:12px 0 22px}article .por{font-size:16px;margin:-12px 0 22px}
+article p{font-size:19px;margin:12px 0 22px}article .aviso{background:#17203f;color:#ffc931;border-radius:12px;padding:14px 18px;font-weight:700;margin:0 0 26px}article .por{font-size:16px;margin:-12px 0 22px}
 dl{margin:0}dl div{display:grid;grid-template-columns:10em minmax(0,1fr);gap:16px;padding:11px 0;border-bottom:1px solid color-mix(in srgb,var(--raya) 35%,transparent)}dl div:first-child{padding-top:0}dt{font-weight:700}dd{margin:0}
 .como{background:#1f49c9;color:#fff}.como .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px}.como h2{font-size:26px;margin-bottom:8px}
-footer{background:#17203f;color:#fff4d2;font-size:16px}footer.band{padding-block:28px}footer p{max-width:75ch}
+footer{background:#17203f;color:#fff4d2;font-size:16px}footer.band{padding-block:28px}footer p{max-width:75ch}footer a{display:inline-block;padding:10px 0;color:#ffc931}
 @media(max-width:1000px){dl div{grid-template-columns:minmax(0,1fr);gap:0}}
 @media(max-width:680px){.hero .in,article,.como .in{grid-template-columns:minmax(0,1fr)}.txt{padding-bottom:0}.hero svg{max-width:440px;margin:auto}}
 </style></head><body>
@@ -67,13 +67,13 @@ footer{background:#17203f;color:#fff4d2;font-size:16px}footer.band{padding-block
 <div><h2>Sin cuenta ni anuncios</h2><p>Esta web no te pide el correo ni ningún otro dato, y no usa cookies.</p></div>
 <div><h2>Para pasarla</h2><p>Si algo te sirve, envía el enlace a quien le pueda venir bien.</p></div>
 </div></section></main>
-<footer class="band"><div class="in"><p><b>Creado por Zibert.</b></p><p>El servicio que aloja la web puede registrar datos técnicos de la visita, como la dirección IP. Las webs externas a las que enlaza cada herramienta tienen sus propias condiciones.</p></div></footer>
+<footer class="band"><div class="in"><p><b>Creado por Zibert.</b></p><p><a href="privacidad/">Uso con adultos, privacidad y aviso legal</a></p><p>El servicio que aloja la web puede registrar datos técnicos de la visita, como la dirección IP. Las webs externas a las que enlaza cada herramienta tienen sus propias condiciones.</p></div></footer>
 <script src="herramientas.js"></script>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),
  norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 let tema='Todas';
-const ficha=h=>`<article><div>${h.imagen?`<img src="${esc(h.imagen)}" alt="" width="1200" height="630">`:''}<h3>${esc(h.nombre)}</h3><p>${esc(h.resumen)}</p>${h.autor?`<p class="por">Creado por ${esc(h.autor)}</p>`:''}<a class="btn" href="${esc(h.enlace)}">Abrir ${esc(h.nombre)}</a>${h.descarga?` <a class="btn sec" href="${esc(h.enlace)}" download="${esc(h.descarga)}">Descargar gratis</a>`:''}</div><dl>${h.datos.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></article>`;
+const ficha=h=>`<article><div>${h.imagen?`<img src="${esc(h.imagen)}" alt="" width="1200" height="630">`:''}<h3>${esc(h.nombre)}</h3><p>${esc(h.resumen)}</p>${h.aviso?`<p class="aviso">${esc(h.aviso)}</p>`:''}${h.autor?`<p class="por">Creado por ${esc(h.autor)}</p>`:''}<a class="btn" href="${esc(h.enlace)}">Abrir ${esc(h.nombre)}</a>${h.descarga?` <a class="btn sec" href="${esc(h.enlace)}" download="${esc(h.descarga)}">Descargar gratis</a>`:''}</div><dl>${h.datos.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></article>`;
 const pinta=()=>{const q=norm($('q').value.trim());
  $('lista').innerHTML=HERRAMIENTAS.filter(h=>(tema==='Todas'||h.tema===tema)&&norm([h.nombre,h.tema,h.resumen,...h.datos.flat()].join(' ')).includes(q)).map(ficha).join('')||'<p style="margin-top:24px">No hay ninguna herramienta con esa búsqueda.</p>';
  $('temas').innerHTML=['Todas',...new Set(HERRAMIENTAS.map(h=>h.tema))].map(t=>`<button type="button" aria-pressed="${t===tema}" data-t="${esc(t)}">${esc(t)}</button>`).join('')};
