@@ -9,6 +9,7 @@ const HERRAMIENTAS = [
     enlace: "ruta-de-la-ia/index.html",
     descarga: "Ruta de la IA.html", // nombre del archivo al descargarlo; quita esta línea si no se puede descargar
     autor: "Zibert",
+    imagen: "imagenes/ruta-de-la-ia.png", // 1200 x 630; opcional
     resumen: "Un juego para que niños y niñas aprendan a usar la inteligencia artificial con cabeza, acompañados de un adulto.",
     datos: [
       ["Para quién", "De 8 a 14 años, con tres niveles según la edad"],
