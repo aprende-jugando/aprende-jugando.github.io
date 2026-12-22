@@ -143,6 +143,7 @@ button:focus-visible,input:focus-visible{outline:4px solid #ffb703;outline-offse
 .dibs{display:grid;grid-template-columns:repeat(auto-fit,minmax(56px,1fr));gap:8px}#ageGate .dibs button{font-size:30px;padding:4px;text-align:center;min-height:56px;border-radius:16px}
 .jug{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}#ageGate .jug button{text-align:center;padding:10px 6px}#ageGate .jug button b{font-size:20px;overflow-wrap:anywhere}.jug span{font-size:42px;line-height:1.1;display:block}
 #ageChip{max-width:calc(100vw - 24px)}
+#ageGate .ver{border-top:2px solid #eadfc6;margin-top:20px;padding-top:14px}#ageGate .ver p{margin:0 0 8px}#ageGate .ver ul,#ageGate .ver ol{margin:8px 0;padding-left:24px}#ageGate .ver li{margin:4px 0}#ageGate button:disabled{opacity:.5}
 </style></head><body>
 <style>
 #ageGate{position:fixed;inset:0;z-index:9999;background:rgba(20,22,46,.82);display:flex;align-items:center;justify-content:center;padding:16px;font-family:Nunito,system-ui,sans-serif}
@@ -156,6 +157,7 @@ button:focus-visible,input:focus-visible{outline:4px solid #ffb703;outline-offse
 #ageChip{position:fixed;right:12px;bottom:12px;z-index:9000;border:0;border-radius:99px;background:#1d1f3a;color:#fff;font:800 15px Nunito,sans-serif;padding:10px 16px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25)}
 </style>
 <script>
+const VERSION={"numero": 3, "fecha": "2026-12-22", "novedades": ["El juego dice qué versión tienes y puede buscar si hay otra más nueva."]};
 // JUGADORES: apodo, dibujo, edad y avance de cada niño. Todo queda en el navegador.
 // El jugador "j1" usa las claves de siempre, así que quien ya había jugado conserva su avance.
 // Los demás usan las mismas claves con "~id" al final. CLAVE(k) da la del jugador activo.
@@ -228,14 +230,28 @@ function panel(){
  if(!yo)return ficha(null);
  ventana('<h2 id="jt">Jugadores</h2><p>Toca a quien vaya a jugar. Cada uno tiene su propio avance.</p>'+lista(true)+'<div class="row">'+(R.l.length<MAX?'<button class="sec" id="jm" type="button">➕ Jugador nuevo</button>':'')+'<button class="sec" id="jc" type="button">📂 Cargar partida</button></div>'+
   '<h3 style="margin-top:20px">'+esc(yo.d)+' '+esc(yo.n)+'</h3><div class="row" style="margin-top:8px"><button class="sec" id="je" type="button">🎂 Cambiar edad</button><button class="sec" id="jp" type="button">✏️ Apodo y dibujo</button><button class="sec" id="jb" type="button">🗑️ Borrar jugador</button></div>'+
-  '<div id="jgu"><p style="margin:14px 0 8px">Para seguir en otro dispositivo, guarda la partida, lleva el archivo allí y pulsa «Cargar partida». El archivo contiene su apodo, su avance y lo que ha escrito en el juego.</p><button class="go" id="js" type="button">💾 Guardar partida</button></div><div id="ja" aria-live="polite"></div><div class="row"><button class="back" id="jx" type="button">Cerrar</button></div>',true);
- ponLista();if(q('#jm'))q('#jm').onclick=function(){nuevo(panel)};q('#jc').onclick=function(){carga(panel)};q('#jp').onclick=function(){ficha(yo,panel)};q('#jx').onclick=cierra;q('#js').onclick=guarda;
+  '<div id="jgu"><p style="margin:14px 0 8px">Para seguir en otro dispositivo, guarda la partida, lleva el archivo allí y pulsa «Cargar partida». El archivo contiene su apodo, su avance y lo que ha escrito en el juego.</p><button class="go" id="js" type="button">💾 Guardar partida</button></div><div id="ja" aria-live="polite"></div><div class="ver"><p><b>Versión '+VERSION.numero+'</b> · '+fecha(VERSION.fecha)+'</p><div id="jbv"><div class="row" style="margin:0 0 8px"><button class="sec" id="jw" type="button">🔄 Buscar versión nueva</button></div><p class="peq">El juego solo se conecta para mirarlo si pulsas este botón. No envía el apodo ni la partida.</p></div><div id="jvr" aria-live="polite"></div></div><div class="row"><button class="back" id="jx" type="button">Cerrar</button></div>',true);
+ ponLista();if(q('#jm'))q('#jm').onclick=function(){nuevo(panel)};q('#jc').onclick=function(){carga(panel)};q('#jp').onclick=function(){ficha(yo,panel)};q('#jx').onclick=cierra;q('#js').onclick=guarda;q('#jw').onclick=buscaVersion;
  q('#je').onclick=function(){soloEdad(false)};
  q('#jb').onclick=function(){var b=q('#jb');if(!b.dataset.s){b.dataset.s=1;b.textContent='¿Seguro? Se borra todo su avance. Pulsa otra vez';return}
   BASES.forEach(function(k){try{localStorage.removeItem(clave(k,yo.id))}catch(e){}});R.l=R.l.filter(function(j){return j!==yo});R.act=R.l.length?R.l[0].id:'j1';try{guardaReg();if(!R.l.length)localStorage.removeItem(REG);sessionStorage.removeItem('rutaIA-elegido')}catch(e){}location.reload()}}
 function soloEdad(suelta){ventana('<h2 id="jt">¿Cuántos años tienes?</h2><p>'+(suelta?'Este navegador no deja guardar datos: puedes jugar, pero el avance se pierde al cerrar.':'Cada edad guarda su avance aparte. Si vuelves a esta, seguirás donde estabas.')+'</p>'+edades(t===null?-1:+t)+'<div id="ja"></div>'+(suelta?'':'<div class="row"><button class="sec" id="jv" type="button">Volver</button></div>'),!suelta);
  if(!suelta)q('#jv').onclick=panel;
  todos('[data-t]',function(b){b.onclick=function(){if(suelta){location.hash='edad='+b.dataset.t;return location.reload()}try{pon(CLAVE(KE),b.dataset.t)}catch(e){return sinSitio()}recarga()}})}
+
+// ---------- versión. El número está en version.json: se sube en la web a la vez que el juego
+var WEB='https://aprende-jugando.github.io/';
+function fecha(f){var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(f)||[];return m[1]?+m[3]+' de '+['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][m[2]-1]+' de '+m[1]:''}
+function buscaVersion(){var b=q('#jw'),r=q('#jvr'),corta=new AbortController(),fin=setTimeout(function(){corta.abort()},8000);
+ function di(x,c){if(!r.isConnected)return;b.disabled=false;b.textContent='🔄 Buscar versión nueva';r.innerHTML='<div class="msg '+c+'">'+x+'</div>';r.scrollIntoView({block:'nearest'})}
+ b.disabled=true;b.textContent='Buscando…';r.innerHTML='';
+ fetch(WEB+'ruta-de-la-ia/version.json',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:corta.signal}).then(function(x){if(!x.ok)throw 0;return x.json()}).then(function(v){
+  if(!v||!Number.isInteger(v.numero))throw 0;
+  if(v.numero<=VERSION.numero)return di('¡Tienes la última versión! No hay que hacer nada.','good');
+  var n=Array.isArray(v.novedades)?v.novedades.filter(function(x){return typeof x==='string'}).slice(0,6):[],t='<b>Hay una versión nueva: la '+v.numero+'.</b>'+(n.length?'<ul>'+n.map(function(x){return '<li>'+esc(x.slice(0,200))+'</li>'}).join('')+'</ul>':'<br>');
+  if(location.origin+'/'===WEB){di(t+'Recarga la página para tenerla. El avance no se pierde.<div class="row"><button class="go" id="jre" type="button">Recargar</button></div>','warn');if(q('#jre'))q('#jre').onclick=function(){location.reload()};return}
+  di(t+'Para cambiar sin perder el avance:<ol><li>Pulsa «Guardar partida», aquí arriba. Si jugáis varios, guardad la de cada uno.</li><li>Descarga el juego nuevo en <a href="'+WEB+'" target="_blank" rel="noopener noreferrer">aprende-jugando.github.io</a>.</li><li>Abre el archivo nuevo. Si no aparece tu avance, pulsa «Cargar partida».</li></ol>No borres el juego viejo hasta ver que todo está en el nuevo.','warn')
+ }).catch(function(){di(navigator.onLine===false?'Ahora no hay internet. Puedes seguir jugando y mirarlo otro día.':'No he podido mirarlo. Comprueba que hay internet y prueba más tarde. Puedes seguir jugando igual.','warn')}).then(function(){clearTimeout(fin)})}
 
 // ---------- guardar y cargar en un archivo
 function guarda(){var o={juego:'ruta-de-la-ia',version:1,u:yo.u,apodo:yo.n,dibujo:yo.d,datos:{}};BASES.forEach(function(k){var v=lee(CLAVE(k));if(v!==null)o.datos[k]=v});
