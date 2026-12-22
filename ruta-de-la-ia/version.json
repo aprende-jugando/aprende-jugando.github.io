@@ -1,28 +1,32 @@
 {
-  "numero": 7,
+  "numero": 8,
   "fecha": "2026-12-22",
   "novedades": [
-    "Más seguridad: el juego solo puede ejecutar su propio código. Avisos más claros al guardar la partida y enlaces a las condiciones de cada web.",
-    "La voz en castellano es siempre de España. Si falta en el dispositivo, el juego explica cómo instalarla.",
-    "Puntos: más si aciertas a la primera.",
-    "La tienda de Tuerca: cambia tus puntos por colores, gorros, gafas y dibujos."
+    "Preguntas: si fallas, ves la buena y por qué, y después vuelve la misma idea con otra situación.",
+    "Puntos: el máximo si aciertas, la mitad si aciertas tras un fallo, y fallar resta.",
+    "Tienda nueva: ropa, cascos, pelucas, zapatos, mascotas y zona premium. Lo que ya tenías se conserva.",
+    "Para padres: poner los puntos a cero o empezar el juego de nuevo.",
+    "Se puede jugar entero con el teclado."
   ],
   "novedades_ca": [
-    "Més seguretat: el joc només pot executar el seu propi codi. Avisos més clars en desar la partida i enllaços a les condicions de cada web.",
-    "La veu en castellà és sempre d’Espanya. Si en falta alguna al dispositiu, el joc explica com instal·lar-la.",
-    "Punts: més si l’encertes a la primera.",
-    "La botiga d’en Cargol: canvia els punts per colors, gorres, ulleres i dibuixos."
+    "Preguntes: si falles, veus la bona i per què, i després torna la mateixa idea amb una altra situació.",
+    "Punts: el màxim si encertes, la meitat si encertes després d’un error, i fallar resta.",
+    "Botiga nova: roba, cascos, perruques, sabates, mascotes i zona prèmium. El que ja tenies es conserva.",
+    "Per a pares i mares: posar els punts a zero o començar el joc de nou.",
+    "S’hi pot jugar del tot amb el teclat."
   ],
   "novedades_en": [
-    "Safer: the game can only run its own code. Clearer notices when you save a game, and links to each website’s terms.",
-    "If your device has no voice for the game’s language, the game explains how to install one.",
-    "Points: you get more if you’re right first time.",
-    "Bolt’s shop: swap your points for colours, hats, glasses and pictures."
+    "Questions: if you get one wrong, you see the right answer and why, then the same idea comes back in a different situation.",
+    "Points: the maximum if you’re right, half if you get it after a mistake, and wrong answers take points away.",
+    "New shop: clothes, helmets, wigs, shoes, pets and a premium area. You keep what you already had.",
+    "For parents: reset points to zero or start the game again.",
+    "The whole game can be played with the keyboard."
   ],
   "novedades_fr": [
-    "Plus de sécurité : le jeu ne peut exécuter que son propre code. Des avis plus clairs à l’enregistrement et des liens vers les conditions de chaque site.",
-    "S’il manque une voix dans la langue du jeu, le jeu explique comment l’installer.",
-    "Des points : plus si tu réussis du premier coup.",
-    "La boutique de Boulon : échange tes points contre des couleurs, des chapeaux, des lunettes et des dessins."
+    "Questions : si tu te trompes, tu vois la bonne réponse et pourquoi, puis la même idée revient dans une autre situation.",
+    "Points : le maximum si tu réussis, la moitié si tu réussis après une erreur, et se tromper en fait perdre.",
+    "Nouvelle boutique : vêtements, casques, perruques, chaussures, animaux et espace premium. Tu gardes ce que tu avais déjà.",
+    "Pour les parents : remettre les points à zéro ou recommencer le jeu.",
+    "On peut jouer entièrement au clavier."
   ]
 }
