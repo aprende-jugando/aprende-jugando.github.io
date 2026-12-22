@@ -1,28 +1,28 @@
 {
-  "numero": 5,
+  "numero": 6,
   "fecha": "2026-12-22",
   "novedades": [
+    "La voz en castellano es siempre de España. Si falta en el dispositivo, el juego explica cómo instalarla.",
     "Puntos: más si aciertas a la primera.",
     "La tienda de Tuerca: cambia tus puntos por colores, gorros, gafas y dibujos.",
-    "«Léemelo» ya no lee los iconos y se para al tocar fuera del texto.",
-    "Al volver al mapa, sigues en la parada donde estabas."
+    "«Léemelo» ya no lee los iconos y se para al tocar fuera del texto."
   ],
   "novedades_ca": [
+    "La veu en castellà és sempre d’Espanya. Si en falta alguna al dispositiu, el joc explica com instal·lar-la.",
     "Punts: més si l’encertes a la primera.",
     "La botiga d’en Cargol: canvia els punts per colors, gorres, ulleres i dibuixos.",
-    "«Llegeix-m’ho» ja no llegeix les icones i s’atura si toques fora del text.",
-    "En tornar al mapa, continues a la parada on eres."
+    "«Llegeix-m’ho» ja no llegeix les icones i s’atura si toques fora del text."
   ],
   "novedades_en": [
+    "If your device has no voice for the game’s language, the game explains how to install one.",
     "Points: you get more if you’re right first time.",
     "Bolt’s shop: swap your points for colours, hats, glasses and pictures.",
-    "“Read it to me” no longer reads the icons and stops when you tap outside the text.",
-    "When you go back to the map, you’re at the stop where you were."
+    "“Read it to me” no longer reads the icons and stops when you tap outside the text."
   ],
   "novedades_fr": [
+    "S’il manque une voix dans la langue du jeu, le jeu explique comment l’installer.",
     "Des points : plus si tu réussis du premier coup.",
     "La boutique de Boulon : échange tes points contre des couleurs, des chapeaux, des lunettes et des dessins.",
-    "« Lis-le-moi » ne lit plus les icônes et s’arrête quand on touche en dehors du texte.",
-    "En revenant à la carte, tu retrouves l’étape où tu étais."
+    "« Lis-le-moi » ne lit plus les icônes et s’arrête quand on touche en dehors du texte."
   ]
 }

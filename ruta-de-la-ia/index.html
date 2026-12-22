@@ -184,7 +184,7 @@ header .idi{margin:12px 0 0;justify-content:inherit}
 #ageChip{position:fixed;right:12px;bottom:12px;z-index:9000;border:0;border-radius:99px;background:#1d1f3a;color:#fff;font:800 15px Nunito,sans-serif;padding:10px 16px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25)}
 </style>
 <script>
-const VERSION={"numero":5,"fecha":"2026-12-22","novedades":["Puntos: más si aciertas a la primera.","La tienda de Tuerca: cambia tus puntos por colores, gorros, gafas y dibujos.","«Léemelo» ya no lee los iconos y se para al tocar fuera del texto.","Al volver al mapa, sigues en la parada donde estabas."],"novedades_ca":["Punts: més si l’encertes a la primera.","La botiga d’en Cargol: canvia els punts per colors, gorres, ulleres i dibuixos.","«Llegeix-m’ho» ja no llegeix les icones i s’atura si toques fora del text.","En tornar al mapa, continues a la parada on eres."],"novedades_en":["Points: you get more if you’re right first time.","Bolt’s shop: swap your points for colours, hats, glasses and pictures.","“Read it to me” no longer reads the icons and stops when you tap outside the text.","When you go back to the map, you’re at the stop where you were."],"novedades_fr":["Des points : plus si tu réussis du premier coup.","La boutique de Boulon : échange tes points contre des couleurs, des chapeaux, des lunettes et des dessins.","« Lis-le-moi » ne lit plus les icônes et s’arrête quand on touche en dehors du texte.","En revenant à la carte, tu retrouves l’étape où tu étais."]},DISPONIBLES=["es","ca","en","fr"];
+const VERSION={"numero":6,"fecha":"2026-12-22","novedades":["La voz en castellano es siempre de España. Si falta en el dispositivo, el juego explica cómo instalarla.","Puntos: más si aciertas a la primera.","La tienda de Tuerca: cambia tus puntos por colores, gorros, gafas y dibujos.","«Léemelo» ya no lee los iconos y se para al tocar fuera del texto."],"novedades_ca":["La veu en castellà és sempre d’Espanya. Si en falta alguna al dispositiu, el joc explica com instal·lar-la.","Punts: més si l’encertes a la primera.","La botiga d’en Cargol: canvia els punts per colors, gorres, ulleres i dibuixos.","«Llegeix-m’ho» ja no llegeix les icones i s’atura si toques fora del text."],"novedades_en":["If your device has no voice for the game’s language, the game explains how to install one.","Points: you get more if you’re right first time.","Bolt’s shop: swap your points for colours, hats, glasses and pictures.","“Read it to me” no longer reads the icons and stops when you tap outside the text."],"novedades_fr":["S’il manque une voix dans la langue du jeu, le jeu explique comment l’installer.","Des points : plus si tu réussis du premier coup.","La boutique de Boulon : échange tes points contre des couleurs, des chapeaux, des lunettes et des dessins.","« Lis-le-moi » ne lit plus les icônes et s’arrête quand on touche en dehors du texte."]},DISPONIBLES=["es","ca","en","fr"];
 // Con el juego descargado (file://), Chrome a veces pierde lo que se acaba de guardar si se recarga enseguida.
 // Por eso se lleva una copia en la sesión y, al volver, se repone.
 var MIAS=/^(rutaIA|tramoEdadIA|repasoIA)/;
@@ -1425,15 +1425,33 @@ return {
 })();
 // LÉEMELO. Lee solo letras y números, nunca los iconos, con una voz del idioma del juego que esté en el dispositivo.
 const VOZ=(function(){
-const REGION={es:/ES$/i,ca:/ES$/i,en:/GB$/i,fr:/FR$/i}[IDIOMA],HAY='speechSynthesis' in window;
+const HAY='speechSynthesis' in window;
+// Acento de cada idioma. En castellano solo vale el de España: si falta, se avisa en vez de leer con otro
+const ACENTO={es:'es',ca:'es',en:'gb',fr:'fr'}[IDIOMA],SOLO=IDIOMA==='es',PIDE='español de España';
+// Voces de broma que traen los iPhone y los Mac: se dejan para el final
+const RARAS=/^(Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley)\b/;
 let turno=0,leyendo=null,cola=[],toque=null;
-function voz(){try{return speechSynthesis.getVoices().filter(v=>v.lang.slice(0,2).toLowerCase()===IDIOMA&&v.localService).sort((a,b)=>REGION.test(b.lang)-REGION.test(a.lang))[0]}catch(e){}}
+// Los móviles escriben el idioma de varias formas: es-ES, es_ES, spa_ESP, es-ES-x-…
+function partes(l){const p=String(l).replace(/_/g,'-').split('-'),a=p[0].toLowerCase(),r=(p.slice(1).find(x=>/^([a-z]{2}|[a-z]{3})$/i.test(x))||'').toLowerCase();
+ return [{spa:'es',cat:'ca',eng:'en',fra:'fr',fre:'fr'}[a]||a,{esp:'es',gbr:'gb',fra:'fr'}[r]||r]}
+function todas(){try{return HAY?speechSynthesis.getVoices():[]}catch(e){return []}}
+function voz(){const bien=v=>partes(v.lang)[1]===ACENTO?2:0,serie=v=>RARAS.test(v.name||'')?0:1;
+ return todas().filter(v=>v.localService&&partes(v.lang)[0]===IDIOMA&&(!SOLO||bien(v))).sort((a,b)=>bien(b)+serie(b)-bien(a)-serie(a))[0]}
+const etiqueta=v=>{const [a,r]=partes(v.lang);return r?a+'-'+r.toUpperCase():a};
+const instalar=()=>`<p><b>Android:</b> Ajustes, Accesibilidad, «Salida de conversión de texto a voz». Elige ${PIDE} como idioma y, si aparece «Instalar datos de voz», instálalo. Los nombres cambian un poco según la marca.</p><p><b>Otros dispositivos:</b> busca «voz» en los ajustes y descarga una voz en ${PIDE}.</p><p>Después, cierra el navegador del todo y vuelve a abrir el juego.</p>`;
 // Quita emojis, flechas y adornos. Devuelve una lista de frases cortas
 function limpia(t){return t.replace(/[\p{Extended_Pictographic}\p{So}\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}\u2190-\u21FF\uFE0F\u200D\u20E3_]/gu,' ').replace(/\s·\s/g,', ').replace(/([.!?…]) +/g,'$1\n').split('\n').map(x=>x.replace(/\s+/g,' ').replace(/^[\s,.:]+/,'').trim()).filter(x=>/[\p{L}\p{N}]/u.test(x))}
-function pinta(){const b=document.getElementById('lee');if(!b)return;b.hidden=!voz();b.textContent=leyendo?'⏹️ Parar la voz':'🗣️ Léemelo';b.setAttribute('aria-pressed',!!leyendo)}
-function para(){turno++;leyendo=null;cola=[];if(HAY)try{speechSynthesis.cancel()}catch(e){}pinta()}
-function lee(sitios){const v=voz(),mio=(para(),turno),l=limpia(sitios.map(s=>{const e=document.querySelector(s);return e?e.innerText:''}).join('\n'));if(!v||!l.length)return;
- leyendo=sitios;cola=l.map((t,i)=>{const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=.95;if(i===l.length-1)u.onend=u.onerror=()=>{if(mio===turno){leyendo=null;cola=[];pinta()}};return u});cola.forEach(u=>speechSynthesis.speak(u));pinta()}
+function marca(){const v=voz(),b=document.getElementById('lee');
+ if(b){b.hidden=!todas().length;b.textContent=leyendo?'⏹️ Parar la voz':v?'🗣️ Léemelo':'🔇 Falta la voz';b.setAttribute('aria-pressed',!!leyendo);if(v)quitaAviso()}}
+function pinta(){marca();const v=voz(),n=document.getElementById('vozn');
+ if(n){n.innerHTML=(v?`<p>El juego lee con la voz «${nombre(v)}» (${etiqueta(v)}). Si suena con otro acento, instala la voz en ${PIDE}:</p>`:`<p>Este navegador no tiene instalada ninguna voz en ${PIDE}. Para instalarla:</p>`)+instalar()+(v?'<div class="row"><button class="sec" id="vozp" type="button">🔊 Probar la voz</button></div>':'');const p=document.getElementById('vozp');if(p)p.onclick=()=>habla(['Hola, soy Tuerca. Así suena mi voz.'],['#vozn'])}}
+const nombre=v=>String(v.name||'').replace(/[&<>"]/g,'');
+function quitaAviso(){const a=document.getElementById('avoz');if(a)a.remove()}
+function aviso(){if(document.getElementById('avoz'))return quitaAviso();const a=document.createElement('div');a.id='avoz';a.className='msg warn';a.innerHTML=`<p><b>🧑 Para el adulto:</b> este dispositivo no tiene instalada ninguna voz en ${PIDE}. El juego funciona igual sin ella.</p>`+instalar();document.querySelector('.top').after(a)}
+function para(){turno++;leyendo=null;cola=[];if(HAY)try{speechSynthesis.cancel()}catch(e){}marca()}
+function lee(sitios){habla(limpia(sitios.map(s=>{const e=document.querySelector(s);return e?e.innerText:''}).join('\n')),sitios)}
+function habla(l,sitios){const v=voz();para();const mio=turno;if(!v||!l.length)return;
+ leyendo=sitios;cola=l.map((t,i)=>{const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=etiqueta(v);u.rate=.95;if(i===l.length-1)u.onend=u.onerror=()=>{if(mio===turno){leyendo=null;cola=[];marca()}};return u});cola.forEach(u=>speechSynthesis.speak(u));marca()}
 // ¿El dedo está encima de unas letras de las que se están leyendo?
 function enLetras(e){const t=e.target;if(!(t instanceof Element)||!leyendo.some(s=>t.closest(s))||t.closest('button,a,input,textarea,label,summary'))return false;
  return [...t.childNodes].some(n=>{if(n.nodeType!==3||!/\S/.test(n.data))return false;const r=document.createRange();r.selectNodeContents(n);return [...r.getClientRects()].some(q=>e.clientX>=q.left-6&&e.clientX<=q.right+6&&e.clientY>=q.top-4&&e.clientY<=q.bottom+4)})}
@@ -1446,7 +1464,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&leyendo)pa
 addEventListener('pagehide',para);
 if(HAY)try{speechSynthesis.addEventListener('voiceschanged',pinta)}catch(e){}
 return {para,limpia,boton:'<button class="redondo" id="lee" type="button" hidden>🗣️ Léemelo</button>',
- enlaza(sitios){pinta();const b=document.getElementById('lee');if(b)b.onclick=()=>leyendo?para():lee(sitios)}};
+ enlaza(sitios){pinta();const b=document.getElementById('lee');if(b)b.onclick=()=>leyendo?para():voz()?lee(sitios):aviso()},
+ nota:'<details><summary><b>La voz que lee</b></summary><div id="vozn"></div></details>',pinta};
 })();
 // PUNTOS Y TIENDA. Los puntos se apuntan una sola vez por actividad y edad, así que repetir no suma sin fin.
 // "rutaIA-premios" = {p:{'0:g:cinta':30,...}, c:{gorra:1,...}, x:{cabeza:'gorra',...}}: puntos, cosas compradas y puestas.
@@ -1827,6 +1846,7 @@ function home(){
  <p><b>Misiones.</b> Son 14 juegos cortos, cada uno distinto. Están abiertos desde el principio, salvo el último, que pide ocho superados. Cada misión da dos estrellas: una por el juego y otra por un reto en familia, casi siempre lejos de la pantalla, que marca el adulto. No somos educadores: es un juego hecho en casa para aprender juntos. Si algo se hace difícil, bajad de edad con el botón de la esquina; el progreso de cada edad se guarda aparte.</p>
  <p><b>Para hablarlo con calma:</b> «La llamada misteriosa» trata de voces imitadas. Avisad antes de hacer el simulacro para que nadie se asuste. En España, el 017 de INCIBE atiende dudas de ciberseguridad.</p>
  ${PREMIOS.reglas()}
+ ${VOZ.nota}
  <p><b>Rondas.</b></p>
  <p>Cada ronda tiene tres paradas en orden: el cofre (preparar una buena petición con las llaves QUÉ, PARA QUIÉN y CÓMO${T===2?', más DEBE':''}), la guardiana (privacidad y uso responsable) y el taller, donde el niño lleva su petición a la práctica con un adulto. Las webs que piden cuenta las maneja siempre el adulto, con la suya, y todos los talleres se pueden hacer también sin web. El taller solo se completa cuando un adulto marca que lo habéis hecho juntos. Si falla una pregunta, se le explica por qué y se le pone otro ejemplo; al segundo fallo, una pista y un tercer ejemplo; al tercero sigue y la pregunta aparece aquí abajo.</p>
  <p><b>Webs y edades mínimas</b></p>${LISTAWEBS()}
@@ -1836,7 +1856,7 @@ function home(){
  <p>Creado por Zibert.</p>
  <div class="row"><button class="sec" id="reset" type="button">Borrar el progreso de esta edad</button></div></details>`;
  app.innerHTML=h;
- MIS.enlazar(id=>{view=null;render();NAV.enseña('[data-mis="'+id+'"]')});PREMIOS.enlaza(abreTienda);
+ MIS.enlazar(id=>{view=null;render();NAV.enseña('[data-mis="'+id+'"]')});PREMIOS.enlaza(abreTienda);VOZ.pinta();
  app.querySelectorAll('.stop').forEach(b=>b.onclick=()=>{view=+b.dataset.i;render();scrollTo({top:0})});
  const rc=$('rclr');if(rc)rc.onclick=()=>{try{localStorage.removeItem(REVK)}catch(e){}render()};
  $('reset').onclick=()=>{const b=$('reset');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='¿Seguro? Pulsa otra vez';return}S=blank();save();MIS.borrar();try{localStorage.removeItem(REVK)}catch(e){}render()};
@@ -2358,15 +2378,33 @@ return {
 })();
 // LÉEMELO. Lee solo letras y números, nunca los iconos, con una voz del idioma del juego que esté en el dispositivo.
 const VOZ=(function(){
-const REGION={es:/ES$/i,ca:/ES$/i,en:/GB$/i,fr:/FR$/i}[IDIOMA],HAY='speechSynthesis' in window;
+const HAY='speechSynthesis' in window;
+// Acento de cada idioma. En castellano solo vale el de España: si falta, se avisa en vez de leer con otro
+const ACENTO={es:'es',ca:'es',en:'gb',fr:'fr'}[IDIOMA],SOLO=IDIOMA==='es',PIDE='català';
+// Voces de broma que traen los iPhone y los Mac: se dejan para el final
+const RARAS=/^(Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley)\b/;
 let turno=0,leyendo=null,cola=[],toque=null;
-function voz(){try{return speechSynthesis.getVoices().filter(v=>v.lang.slice(0,2).toLowerCase()===IDIOMA&&v.localService).sort((a,b)=>REGION.test(b.lang)-REGION.test(a.lang))[0]}catch(e){}}
+// Los móviles escriben el idioma de varias formas: es-ES, es_ES, spa_ESP, es-ES-x-…
+function partes(l){const p=String(l).replace(/_/g,'-').split('-'),a=p[0].toLowerCase(),r=(p.slice(1).find(x=>/^([a-z]{2}|[a-z]{3})$/i.test(x))||'').toLowerCase();
+ return [{spa:'es',cat:'ca',eng:'en',fra:'fr',fre:'fr'}[a]||a,{esp:'es',gbr:'gb',fra:'fr'}[r]||r]}
+function todas(){try{return HAY?speechSynthesis.getVoices():[]}catch(e){return []}}
+function voz(){const bien=v=>partes(v.lang)[1]===ACENTO?2:0,serie=v=>RARAS.test(v.name||'')?0:1;
+ return todas().filter(v=>v.localService&&partes(v.lang)[0]===IDIOMA&&(!SOLO||bien(v))).sort((a,b)=>bien(b)+serie(b)-bien(a)-serie(a))[0]}
+const etiqueta=v=>{const [a,r]=partes(v.lang);return r?a+'-'+r.toUpperCase():a};
+const instalar=()=>`<p><b>Android:</b> Configuració, Accessibilitat, «Sortida de text a veu». Tria ${PIDE} com a idioma i, si hi surt «Instal·la les dades de veu», fes-ho. Els noms canvien una mica segons la marca.</p><p><b>Altres dispositius:</b> busca «veu» a la configuració i baixa una veu en ${PIDE}.</p><p>Després, tanca del tot el navegador i torna a obrir el joc.</p>`;
 // Quita emojis, flechas y adornos. Devuelve una lista de frases cortas
 function limpia(t){return t.replace(/[\p{Extended_Pictographic}\p{So}\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}\u2190-\u21FF\uFE0F\u200D\u20E3_]/gu,' ').replace(/\s·\s/g,', ').replace(/([.!?…]) +/g,'$1\n').split('\n').map(x=>x.replace(/\s+/g,' ').replace(/^[\s,.:]+/,'').trim()).filter(x=>/[\p{L}\p{N}]/u.test(x))}
-function pinta(){const b=document.getElementById('lee');if(!b)return;b.hidden=!voz();b.textContent=leyendo?'⏹️ Atura la veu':'🗣️ Llegeix-m’ho';b.setAttribute('aria-pressed',!!leyendo)}
-function para(){turno++;leyendo=null;cola=[];if(HAY)try{speechSynthesis.cancel()}catch(e){}pinta()}
-function lee(sitios){const v=voz(),mio=(para(),turno),l=limpia(sitios.map(s=>{const e=document.querySelector(s);return e?e.innerText:''}).join('\n'));if(!v||!l.length)return;
- leyendo=sitios;cola=l.map((t,i)=>{const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=.95;if(i===l.length-1)u.onend=u.onerror=()=>{if(mio===turno){leyendo=null;cola=[];pinta()}};return u});cola.forEach(u=>speechSynthesis.speak(u));pinta()}
+function marca(){const v=voz(),b=document.getElementById('lee');
+ if(b){b.hidden=!todas().length;b.textContent=leyendo?'⏹️ Atura la veu':v?'🗣️ Llegeix-m’ho':'🔇 Falta la veu';b.setAttribute('aria-pressed',!!leyendo);if(v)quitaAviso()}}
+function pinta(){marca();const v=voz(),n=document.getElementById('vozn');
+ if(n){n.innerHTML=(v?`<p>El joc llegeix amb la veu «${nombre(v)}» (${etiqueta(v)}). Si sona amb un altre accent, instal·la la veu en ${PIDE}:</p>`:`<p>Aquest navegador no té instal·lada cap veu en ${PIDE}. Per instal·lar-la:</p>`)+instalar()+(v?'<div class="row"><button class="sec" id="vozp" type="button">🔊 Prova la veu</button></div>':'');const p=document.getElementById('vozp');if(p)p.onclick=()=>habla(['Hola, soc en Cargol. Així sona la meva veu.'],['#vozn'])}}
+const nombre=v=>String(v.name||'').replace(/[&<>"]/g,'');
+function quitaAviso(){const a=document.getElementById('avoz');if(a)a.remove()}
+function aviso(){if(document.getElementById('avoz'))return quitaAviso();const a=document.createElement('div');a.id='avoz';a.className='msg warn';a.innerHTML=`<p><b>🧑 Per a l’adult:</b> aquest dispositiu no té instal·lada cap veu en ${PIDE}. El joc funciona igual sense.</p>`+instalar();document.querySelector('.top').after(a)}
+function para(){turno++;leyendo=null;cola=[];if(HAY)try{speechSynthesis.cancel()}catch(e){}marca()}
+function lee(sitios){habla(limpia(sitios.map(s=>{const e=document.querySelector(s);return e?e.innerText:''}).join('\n')),sitios)}
+function habla(l,sitios){const v=voz();para();const mio=turno;if(!v||!l.length)return;
+ leyendo=sitios;cola=l.map((t,i)=>{const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=etiqueta(v);u.rate=.95;if(i===l.length-1)u.onend=u.onerror=()=>{if(mio===turno){leyendo=null;cola=[];marca()}};return u});cola.forEach(u=>speechSynthesis.speak(u));marca()}
 // ¿El dedo está encima de unas letras de las que se están leyendo?
 function enLetras(e){const t=e.target;if(!(t instanceof Element)||!leyendo.some(s=>t.closest(s))||t.closest('button,a,input,textarea,label,summary'))return false;
  return [...t.childNodes].some(n=>{if(n.nodeType!==3||!/\S/.test(n.data))return false;const r=document.createRange();r.selectNodeContents(n);return [...r.getClientRects()].some(q=>e.clientX>=q.left-6&&e.clientX<=q.right+6&&e.clientY>=q.top-4&&e.clientY<=q.bottom+4)})}
@@ -2379,7 +2417,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&leyendo)pa
 addEventListener('pagehide',para);
 if(HAY)try{speechSynthesis.addEventListener('voiceschanged',pinta)}catch(e){}
 return {para,limpia,boton:'<button class="redondo" id="lee" type="button" hidden>🗣️ Llegeix-m’ho</button>',
- enlaza(sitios){pinta();const b=document.getElementById('lee');if(b)b.onclick=()=>leyendo?para():lee(sitios)}};
+ enlaza(sitios){pinta();const b=document.getElementById('lee');if(b)b.onclick=()=>leyendo?para():voz()?lee(sitios):aviso()},
+ nota:'<details><summary><b>La veu que llegeix</b></summary><div id="vozn"></div></details>',pinta};
 })();
 // PUNTOS Y TIENDA. Los puntos se apuntan una sola vez por actividad y edad, así que repetir no suma sin fin.
 // "rutaIA-premios" = {p:{'0:g:cinta':30,...}, c:{gorra:1,...}, x:{cabeza:'gorra',...}}: puntos, cosas compradas y puestas.
@@ -2760,6 +2799,7 @@ function home(){
  <p><b>Missions.</b> Són 14 jocs curts, cadascun diferent. Estan oberts des del principi, tret de l’últim, que en demana vuit de superats. Cada missió dona dues estrelles: una pel joc i una altra per un repte en família, gairebé sempre lluny de la pantalla, que marca l’adult. No som educadors: és un joc fet a casa per aprendre junts. Si alguna cosa es fa difícil, baixeu d’edat amb el botó de la cantonada; el progrés de cada edat es desa a part.</p>
  <p><b>Per parlar-ne amb calma:</b> «La trucada misteriosa» tracta de veus imitades. Aviseu abans de fer el simulacre perquè ningú s’espanti. A Espanya, el 017 de l’INCIBE atén dubtes de ciberseguretat.</p>
  ${PREMIOS.reglas()}
+ ${VOZ.nota}
  <p><b>Rondes.</b></p>
  <p>Cada ronda té tres parades en ordre: el cofre (preparar una bona petició amb les claus QUÈ, PER A QUI i COM${T===2?', més HA DE':''}), la guardiana (privacitat i ús responsable) i el taller, on l’infant porta la seva petició a la pràctica amb un adult. Els webs amb compte els fa anar sempre l’adult, amb el seu, i tots els tallers es poden fer també sense web. El taller només es completa quan un adult marca que ho heu fet junts. Si falla una pregunta, se li explica per què i se li posa un altre exemple; a la segona errada, una pista i un tercer exemple; a la tercera continua i la pregunta apareix aquí sota.</p>
  <p><b>Webs i edats mínimes</b></p>${LISTAWEBS()}
@@ -2769,7 +2809,7 @@ function home(){
  <p>Creat per Zibert.</p>
  <div class="row"><button class="sec" id="reset" type="button">Esborra el progrés d’aquesta edat</button></div></details>`;
  app.innerHTML=h;
- MIS.enlazar(id=>{view=null;render();NAV.enseña('[data-mis="'+id+'"]')});PREMIOS.enlaza(abreTienda);
+ MIS.enlazar(id=>{view=null;render();NAV.enseña('[data-mis="'+id+'"]')});PREMIOS.enlaza(abreTienda);VOZ.pinta();
  app.querySelectorAll('.stop').forEach(b=>b.onclick=()=>{view=+b.dataset.i;render();scrollTo({top:0})});
  const rc=$('rclr');if(rc)rc.onclick=()=>{try{localStorage.removeItem(REVK)}catch(e){}render()};
  $('reset').onclick=()=>{const b=$('reset');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Segur? Torna a prémer';return}S=blank();save();MIS.borrar();try{localStorage.removeItem(REVK)}catch(e){}render()};
@@ -3291,15 +3331,33 @@ return {
 })();
 // LÉEMELO. Lee solo letras y números, nunca los iconos, con una voz del idioma del juego que esté en el dispositivo.
 const VOZ=(function(){
-const REGION={es:/ES$/i,ca:/ES$/i,en:/GB$/i,fr:/FR$/i}[IDIOMA],HAY='speechSynthesis' in window;
+const HAY='speechSynthesis' in window;
+// Acento de cada idioma. En castellano solo vale el de España: si falta, se avisa en vez de leer con otro
+const ACENTO={es:'es',ca:'es',en:'gb',fr:'fr'}[IDIOMA],SOLO=IDIOMA==='es',PIDE='British English';
+// Voces de broma que traen los iPhone y los Mac: se dejan para el final
+const RARAS=/^(Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley)\b/;
 let turno=0,leyendo=null,cola=[],toque=null;
-function voz(){try{return speechSynthesis.getVoices().filter(v=>v.lang.slice(0,2).toLowerCase()===IDIOMA&&v.localService).sort((a,b)=>REGION.test(b.lang)-REGION.test(a.lang))[0]}catch(e){}}
+// Los móviles escriben el idioma de varias formas: es-ES, es_ES, spa_ESP, es-ES-x-…
+function partes(l){const p=String(l).replace(/_/g,'-').split('-'),a=p[0].toLowerCase(),r=(p.slice(1).find(x=>/^([a-z]{2}|[a-z]{3})$/i.test(x))||'').toLowerCase();
+ return [{spa:'es',cat:'ca',eng:'en',fra:'fr',fre:'fr'}[a]||a,{esp:'es',gbr:'gb',fra:'fr'}[r]||r]}
+function todas(){try{return HAY?speechSynthesis.getVoices():[]}catch(e){return []}}
+function voz(){const bien=v=>partes(v.lang)[1]===ACENTO?2:0,serie=v=>RARAS.test(v.name||'')?0:1;
+ return todas().filter(v=>v.localService&&partes(v.lang)[0]===IDIOMA&&(!SOLO||bien(v))).sort((a,b)=>bien(b)+serie(b)-bien(a)-serie(a))[0]}
+const etiqueta=v=>{const [a,r]=partes(v.lang);return r?a+'-'+r.toUpperCase():a};
+const instalar=()=>`<p><b>Android:</b> Settings, Accessibility, “Text-to-speech output”. Choose ${PIDE} as the language and, if you see “Install voice data”, install it. The names vary a little between brands.</p><p><b>Other devices:</b> search for “voice” in the settings and download a ${PIDE} voice.</p><p>Then close the browser completely and open the game again.</p>`;
 // Quita emojis, flechas y adornos. Devuelve una lista de frases cortas
 function limpia(t){return t.replace(/[\p{Extended_Pictographic}\p{So}\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}\u2190-\u21FF\uFE0F\u200D\u20E3_]/gu,' ').replace(/\s·\s/g,', ').replace(/([.!?…]) +/g,'$1\n').split('\n').map(x=>x.replace(/\s+/g,' ').replace(/^[\s,.:]+/,'').trim()).filter(x=>/[\p{L}\p{N}]/u.test(x))}
-function pinta(){const b=document.getElementById('lee');if(!b)return;b.hidden=!voz();b.textContent=leyendo?'⏹️ Stop the voice':'🗣️ Read it to me';b.setAttribute('aria-pressed',!!leyendo)}
-function para(){turno++;leyendo=null;cola=[];if(HAY)try{speechSynthesis.cancel()}catch(e){}pinta()}
-function lee(sitios){const v=voz(),mio=(para(),turno),l=limpia(sitios.map(s=>{const e=document.querySelector(s);return e?e.innerText:''}).join('\n'));if(!v||!l.length)return;
- leyendo=sitios;cola=l.map((t,i)=>{const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=.95;if(i===l.length-1)u.onend=u.onerror=()=>{if(mio===turno){leyendo=null;cola=[];pinta()}};return u});cola.forEach(u=>speechSynthesis.speak(u));pinta()}
+function marca(){const v=voz(),b=document.getElementById('lee');
+ if(b){b.hidden=!todas().length;b.textContent=leyendo?'⏹️ Stop the voice':v?'🗣️ Read it to me':'🔇 No voice';b.setAttribute('aria-pressed',!!leyendo);if(v)quitaAviso()}}
+function pinta(){marca();const v=voz(),n=document.getElementById('vozn');
+ if(n){n.innerHTML=(v?`<p>The game reads with the voice “${nombre(v)}” (${etiqueta(v)}). If the accent sounds different, install a ${PIDE} voice:</p>`:`<p>This browser has no ${PIDE} voice installed. To install one:</p>`)+instalar()+(v?'<div class="row"><button class="sec" id="vozp" type="button">🔊 Test the voice</button></div>':'');const p=document.getElementById('vozp');if(p)p.onclick=()=>habla(['Hello, I’m Bolt. This is what my voice sounds like.'],['#vozn'])}}
+const nombre=v=>String(v.name||'').replace(/[&<>"]/g,'');
+function quitaAviso(){const a=document.getElementById('avoz');if(a)a.remove()}
+function aviso(){if(document.getElementById('avoz'))return quitaAviso();const a=document.createElement('div');a.id='avoz';a.className='msg warn';a.innerHTML=`<p><b>🧑 For the adult:</b> this device has no ${PIDE} voice installed. The game works just as well without it.</p>`+instalar();document.querySelector('.top').after(a)}
+function para(){turno++;leyendo=null;cola=[];if(HAY)try{speechSynthesis.cancel()}catch(e){}marca()}
+function lee(sitios){habla(limpia(sitios.map(s=>{const e=document.querySelector(s);return e?e.innerText:''}).join('\n')),sitios)}
+function habla(l,sitios){const v=voz();para();const mio=turno;if(!v||!l.length)return;
+ leyendo=sitios;cola=l.map((t,i)=>{const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=etiqueta(v);u.rate=.95;if(i===l.length-1)u.onend=u.onerror=()=>{if(mio===turno){leyendo=null;cola=[];marca()}};return u});cola.forEach(u=>speechSynthesis.speak(u));marca()}
 // ¿El dedo está encima de unas letras de las que se están leyendo?
 function enLetras(e){const t=e.target;if(!(t instanceof Element)||!leyendo.some(s=>t.closest(s))||t.closest('button,a,input,textarea,label,summary'))return false;
  return [...t.childNodes].some(n=>{if(n.nodeType!==3||!/\S/.test(n.data))return false;const r=document.createRange();r.selectNodeContents(n);return [...r.getClientRects()].some(q=>e.clientX>=q.left-6&&e.clientX<=q.right+6&&e.clientY>=q.top-4&&e.clientY<=q.bottom+4)})}
@@ -3312,7 +3370,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&leyendo)pa
 addEventListener('pagehide',para);
 if(HAY)try{speechSynthesis.addEventListener('voiceschanged',pinta)}catch(e){}
 return {para,limpia,boton:'<button class="redondo" id="lee" type="button" hidden>🗣️ Read it to me</button>',
- enlaza(sitios){pinta();const b=document.getElementById('lee');if(b)b.onclick=()=>leyendo?para():lee(sitios)}};
+ enlaza(sitios){pinta();const b=document.getElementById('lee');if(b)b.onclick=()=>leyendo?para():voz()?lee(sitios):aviso()},
+ nota:'<details><summary><b>The reading voice</b></summary><div id="vozn"></div></details>',pinta};
 })();
 // PUNTOS Y TIENDA. Los puntos se apuntan una sola vez por actividad y edad, así que repetir no suma sin fin.
 // "rutaIA-premios" = {p:{'0:g:cinta':30,...}, c:{gorra:1,...}, x:{cabeza:'gorra',...}}: puntos, cosas compradas y puestas.
@@ -3692,6 +3751,7 @@ function home(){
  <p><b>Missions.</b> There are 14 short games, each one different. They are open from the start, except the last one, which needs eight completed. Each mission gives two stars: one for the game and one for a family challenge, nearly always away from the screen, which the adult ticks off. We aren’t teachers: this is a home-made game for learning together. If something gets too hard, choose a younger age with the button in the corner; the progress for each age is saved separately.</p>
  <p><b>To talk about calmly:</b> “The mystery call” is about imitated voices. Tell everyone before you do the role-play so that nobody gets scared. If something online worries your child, a child helpline can help: find yours at childhelplineinternational.org.</p>
  ${PREMIOS.reglas()}
+ ${VOZ.nota}
  <p><b>Rounds.</b></p>
  <p>Each round has three stops, in order: the treasure chest (preparing a good request with the keys WHAT, WHO FOR and HOW${T===2?', plus MUST':''}), the guardian (privacy and responsible use) and the workshop, where the child puts the request into practice with an adult. Any website that needs an account is always used by the adult, with their own account, and every workshop can also be done without a website. The workshop is only completed when an adult confirms that you did it together. If the child misses a question, the game explains why and gives another example; after a second miss, a hint and a third example; after the third, the game moves on and the question is listed below.</p>
  <p><b>Websites and minimum ages</b></p>${LISTAWEBS()}
@@ -3701,7 +3761,7 @@ function home(){
  <p>Created by Zibert.</p>
  <div class="row"><button class="sec" id="reset" type="button">Delete the progress for this age</button></div></details>`;
  app.innerHTML=h;
- MIS.enlazar(id=>{view=null;render();NAV.enseña('[data-mis="'+id+'"]')});PREMIOS.enlaza(abreTienda);
+ MIS.enlazar(id=>{view=null;render();NAV.enseña('[data-mis="'+id+'"]')});PREMIOS.enlaza(abreTienda);VOZ.pinta();
  app.querySelectorAll('.stop').forEach(b=>b.onclick=()=>{view=+b.dataset.i;render();scrollTo({top:0})});
  const rc=$('rclr');if(rc)rc.onclick=()=>{try{localStorage.removeItem(REVK)}catch(e){}render()};
  $('reset').onclick=()=>{const b=$('reset');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Sure? Press again';return}S=blank();save();MIS.borrar();try{localStorage.removeItem(REVK)}catch(e){}render()};
@@ -4223,15 +4283,33 @@ return {
 })();
 // LÉEMELO. Lee solo letras y números, nunca los iconos, con una voz del idioma del juego que esté en el dispositivo.
 const VOZ=(function(){
-const REGION={es:/ES$/i,ca:/ES$/i,en:/GB$/i,fr:/FR$/i}[IDIOMA],HAY='speechSynthesis' in window;
+const HAY='speechSynthesis' in window;
+// Acento de cada idioma. En castellano solo vale el de España: si falta, se avisa en vez de leer con otro
+const ACENTO={es:'es',ca:'es',en:'gb',fr:'fr'}[IDIOMA],SOLO=IDIOMA==='es',PIDE='français de France';
+// Voces de broma que traen los iPhone y los Mac: se dejan para el final
+const RARAS=/^(Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley)\b/;
 let turno=0,leyendo=null,cola=[],toque=null;
-function voz(){try{return speechSynthesis.getVoices().filter(v=>v.lang.slice(0,2).toLowerCase()===IDIOMA&&v.localService).sort((a,b)=>REGION.test(b.lang)-REGION.test(a.lang))[0]}catch(e){}}
+// Los móviles escriben el idioma de varias formas: es-ES, es_ES, spa_ESP, es-ES-x-…
+function partes(l){const p=String(l).replace(/_/g,'-').split('-'),a=p[0].toLowerCase(),r=(p.slice(1).find(x=>/^([a-z]{2}|[a-z]{3})$/i.test(x))||'').toLowerCase();
+ return [{spa:'es',cat:'ca',eng:'en',fra:'fr',fre:'fr'}[a]||a,{esp:'es',gbr:'gb',fra:'fr'}[r]||r]}
+function todas(){try{return HAY?speechSynthesis.getVoices():[]}catch(e){return []}}
+function voz(){const bien=v=>partes(v.lang)[1]===ACENTO?2:0,serie=v=>RARAS.test(v.name||'')?0:1;
+ return todas().filter(v=>v.localService&&partes(v.lang)[0]===IDIOMA&&(!SOLO||bien(v))).sort((a,b)=>bien(b)+serie(b)-bien(a)-serie(a))[0]}
+const etiqueta=v=>{const [a,r]=partes(v.lang);return r?a+'-'+r.toUpperCase():a};
+const instalar=()=>`<p><b>Android :</b> Paramètres, Accessibilité, « Synthèse vocale ». Choisissez ${PIDE} comme langue et, si « Installer les données vocales » apparaît, installez-les. Les noms changent un peu selon la marque.</p><p><b>Autres appareils :</b> cherchez « voix » dans les réglages et téléchargez une voix en ${PIDE}.</p><p>Ensuite, fermez complètement le navigateur et rouvrez le jeu.</p>`;
 // Quita emojis, flechas y adornos. Devuelve una lista de frases cortas
 function limpia(t){return t.replace(/[\p{Extended_Pictographic}\p{So}\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}\u2190-\u21FF\uFE0F\u200D\u20E3_]/gu,' ').replace(/\s·\s/g,', ').replace(/([.!?…]) +/g,'$1\n').split('\n').map(x=>x.replace(/\s+/g,' ').replace(/^[\s,.:]+/,'').trim()).filter(x=>/[\p{L}\p{N}]/u.test(x))}
-function pinta(){const b=document.getElementById('lee');if(!b)return;b.hidden=!voz();b.textContent=leyendo?'⏹️ Arrêter la voix':'🗣️ Lis-le-moi';b.setAttribute('aria-pressed',!!leyendo)}
-function para(){turno++;leyendo=null;cola=[];if(HAY)try{speechSynthesis.cancel()}catch(e){}pinta()}
-function lee(sitios){const v=voz(),mio=(para(),turno),l=limpia(sitios.map(s=>{const e=document.querySelector(s);return e?e.innerText:''}).join('\n'));if(!v||!l.length)return;
- leyendo=sitios;cola=l.map((t,i)=>{const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=.95;if(i===l.length-1)u.onend=u.onerror=()=>{if(mio===turno){leyendo=null;cola=[];pinta()}};return u});cola.forEach(u=>speechSynthesis.speak(u));pinta()}
+function marca(){const v=voz(),b=document.getElementById('lee');
+ if(b){b.hidden=!todas().length;b.textContent=leyendo?'⏹️ Arrêter la voix':v?'🗣️ Lis-le-moi':'🔇 Voix manquante';b.setAttribute('aria-pressed',!!leyendo);if(v)quitaAviso()}}
+function pinta(){marca();const v=voz(),n=document.getElementById('vozn');
+ if(n){n.innerHTML=(v?`<p>Le jeu lit avec la voix « ${nombre(v)} » (${etiqueta(v)}). Si l’accent est différent, installez une voix en ${PIDE} :</p>`:`<p>Ce navigateur n’a aucune voix installée en ${PIDE}. Pour en installer une :</p>`)+instalar()+(v?'<div class="row"><button class="sec" id="vozp" type="button">🔊 Tester la voix</button></div>':'');const p=document.getElementById('vozp');if(p)p.onclick=()=>habla(['Bonjour, je suis Boulon. Voilà à quoi ressemble ma voix.'],['#vozn'])}}
+const nombre=v=>String(v.name||'').replace(/[&<>"]/g,'');
+function quitaAviso(){const a=document.getElementById('avoz');if(a)a.remove()}
+function aviso(){if(document.getElementById('avoz'))return quitaAviso();const a=document.createElement('div');a.id='avoz';a.className='msg warn';a.innerHTML=`<p><b>🧑 Pour l’adulte :</b> cet appareil n’a aucune voix installée en ${PIDE}. Le jeu fonctionne très bien sans.</p>`+instalar();document.querySelector('.top').after(a)}
+function para(){turno++;leyendo=null;cola=[];if(HAY)try{speechSynthesis.cancel()}catch(e){}marca()}
+function lee(sitios){habla(limpia(sitios.map(s=>{const e=document.querySelector(s);return e?e.innerText:''}).join('\n')),sitios)}
+function habla(l,sitios){const v=voz();para();const mio=turno;if(!v||!l.length)return;
+ leyendo=sitios;cola=l.map((t,i)=>{const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=etiqueta(v);u.rate=.95;if(i===l.length-1)u.onend=u.onerror=()=>{if(mio===turno){leyendo=null;cola=[];marca()}};return u});cola.forEach(u=>speechSynthesis.speak(u));marca()}
 // ¿El dedo está encima de unas letras de las que se están leyendo?
 function enLetras(e){const t=e.target;if(!(t instanceof Element)||!leyendo.some(s=>t.closest(s))||t.closest('button,a,input,textarea,label,summary'))return false;
  return [...t.childNodes].some(n=>{if(n.nodeType!==3||!/\S/.test(n.data))return false;const r=document.createRange();r.selectNodeContents(n);return [...r.getClientRects()].some(q=>e.clientX>=q.left-6&&e.clientX<=q.right+6&&e.clientY>=q.top-4&&e.clientY<=q.bottom+4)})}
@@ -4244,7 +4322,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&leyendo)pa
 addEventListener('pagehide',para);
 if(HAY)try{speechSynthesis.addEventListener('voiceschanged',pinta)}catch(e){}
 return {para,limpia,boton:'<button class="redondo" id="lee" type="button" hidden>🗣️ Lis-le-moi</button>',
- enlaza(sitios){pinta();const b=document.getElementById('lee');if(b)b.onclick=()=>leyendo?para():lee(sitios)}};
+ enlaza(sitios){pinta();const b=document.getElementById('lee');if(b)b.onclick=()=>leyendo?para():voz()?lee(sitios):aviso()},
+ nota:'<details><summary><b>La voix qui lit</b></summary><div id="vozn"></div></details>',pinta};
 })();
 // PUNTOS Y TIENDA. Los puntos se apuntan una sola vez por actividad y edad, así que repetir no suma sin fin.
 // "rutaIA-premios" = {p:{'0:g:cinta':30,...}, c:{gorra:1,...}, x:{cabeza:'gorra',...}}: puntos, cosas compradas y puestas.
@@ -4624,6 +4703,7 @@ function home(){
  <p><b>Missions.</b> Ce sont 14 jeux courts, tous différents. Ils sont ouverts dès le début, sauf le dernier, qui demande d’en avoir réussi huit. Chaque mission donne deux étoiles : une pour le jeu et une autre pour un défi en famille, presque toujours loin de l’écran, que l’adulte valide. Nous ne sommes pas éducateurs : c’est un jeu fait à la maison pour apprendre ensemble. Si quelque chose devient difficile, descendez d’un âge avec le bouton dans le coin ; la progression de chaque âge est enregistrée à part.</p>
  <p><b>Pour en parler tranquillement :</b> « L’appel mystérieux » parle de voix imitées. Prévenez avant de faire la simulation pour que personne n’ait peur. En France, le 3018 aide les jeunes et leurs parents face au harcèlement et aux violences numériques.</p>
  ${PREMIOS.reglas()}
+ ${VOZ.nota}
  <p><b>Tours.</b></p>
  <p>Chaque tour comporte trois étapes dans l’ordre : le coffre (préparer une bonne demande avec les clés QUOI, POUR QUI et COMMENT${T===2?', plus DOIT':''}), la gardienne (vie privée et usage responsable) et l’atelier, où l’enfant met sa demande en pratique avec un adulte. Les sites qui demandent un compte sont toujours utilisés par l’adulte, avec le sien, et tous les ateliers peuvent aussi se faire sans site. L’atelier n’est terminé que lorsqu’un adulte confirme que vous l’avez fait ensemble. Si l’enfant se trompe, le jeu explique pourquoi et propose un autre exemple ; à la deuxième erreur, un indice et un troisième exemple ; à la troisième, on continue et la question apparaît ci-dessous.</p>
  <p><b>Sites et âges minimums</b></p>${LISTAWEBS()}
@@ -4633,7 +4713,7 @@ function home(){
  <p>Créé par Zibert.</p>
  <div class="row"><button class="sec" id="reset" type="button">Effacer la progression de cet âge</button></div></details>`;
  app.innerHTML=h;
- MIS.enlazar(id=>{view=null;render();NAV.enseña('[data-mis="'+id+'"]')});PREMIOS.enlaza(abreTienda);
+ MIS.enlazar(id=>{view=null;render();NAV.enseña('[data-mis="'+id+'"]')});PREMIOS.enlaza(abreTienda);VOZ.pinta();
  app.querySelectorAll('.stop').forEach(b=>b.onclick=()=>{view=+b.dataset.i;render();scrollTo({top:0})});
  const rc=$('rclr');if(rc)rc.onclick=()=>{try{localStorage.removeItem(REVK)}catch(e){}render()};
  $('reset').onclick=()=>{const b=$('reset');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='C’est sûr ? Appuie encore une fois';return}S=blank();save();MIS.borrar();try{localStorage.removeItem(REVK)}catch(e){}render()};
