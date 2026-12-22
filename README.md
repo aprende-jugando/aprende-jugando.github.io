@@ -2,7 +2,7 @@
 
 Herramientas gratuitas que se abren en el navegador, sin registro.
 
-Web: https://aprende-jugando.github.io/herramientas/
+Web: https://aprende-jugando.github.io/
 
 - **Ruta de la IA**: juego para aprender a usar la inteligencia artificial, de 8 a 14 años, con un adulto.
 
