@@ -126,6 +126,16 @@ button:focus-visible,input:focus-visible{outline:4px solid #ffb703;outline-offse
 /* dentro de una misión: más sitio para jugar */
 .jugando header,.jugando #ageChip{display:none}#jg{overflow-x:clip}.go:disabled,.sec:disabled{opacity:.4;box-shadow:none}
 @media(max-width:480px){.cand{font-size:19px}.top{gap:8px}.jugando main{padding-top:12px}}
+/* ---------- Jugadores ---------- */
+#ageGate{overflow-y:auto;align-items:flex-start}#ageGate .box{margin:auto}
+#ageGate .row button,#ageGate button.go{display:inline-block;width:auto;min-height:48px;border:0;border-radius:16px;padding:10px 18px;font-weight:800;font-size:16px;text-align:center}
+#ageGate button.go{background:#ffd23f}#ageGate button.sec{background:#eef0f6}#ageGate button.back{background:#1d1f3a;color:#fff}
+#ageGate button[aria-pressed=true],#ageGate button[aria-current]{border-color:#1d1f3a;background:#fff3c4}
+#ageGate button:focus-visible,#ageGate input:focus-visible{outline:4px solid #ffb703;outline-offset:2px}
+#ageGate [hidden]{display:none}#ageGate .peq{font-size:15px;margin:14px 0 0}#ageGate h3{font:800 24px "Baloo 2",Nunito,sans-serif}
+.dibs{display:grid;grid-template-columns:repeat(auto-fit,minmax(56px,1fr));gap:8px}#ageGate .dibs button{font-size:30px;padding:4px;text-align:center;min-height:56px;border-radius:16px}
+.jug{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}#ageGate .jug button{text-align:center;padding:10px 6px}#ageGate .jug button b{font-size:20px;overflow-wrap:anywhere}.jug span{font-size:42px;line-height:1.1;display:block}
+#ageChip{max-width:calc(100vw - 24px)}
 </style></head><body>
 <style>
 #ageGate{position:fixed;inset:0;z-index:9999;background:rgba(20,22,46,.82);display:flex;align-items:center;justify-content:center;padding:16px;font-family:Nunito,system-ui,sans-serif}
@@ -139,27 +149,127 @@ button:focus-visible,input:focus-visible{outline:4px solid #ffb703;outline-offse
 #ageChip{position:fixed;right:12px;bottom:12px;z-index:9000;border:0;border-radius:99px;background:#1d1f3a;color:#fff;font:800 15px Nunito,sans-serif;padding:10px 16px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25)}
 </style>
 <script>
+// JUGADORES: apodo, dibujo, edad y avance de cada niño. Todo queda en el navegador.
+// El jugador "j1" usa las claves de siempre, así que quien ya había jugado conserva su avance.
+// Los demás usan las mismas claves con "~id" al final. CLAVE(k) da la del jugador activo.
 (function(){
- var K='tramoEdadIA',N=['8 a 10 años','10 a 12 años','12 a 14 años'];
- var t=null,h=(location.hash.match(/edad=([012])/)||[])[1];try{t=localStorage.getItem(K)}catch(e){}
- if(h!=null)t=h;
- t=(t==='0'||t==='1'||t==='2')?+t:null;
- window.TRAMO=t===null?0:t;
- function gate(){
-  var d=document.createElement('div');d.id='ageGate';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
-  d.innerHTML='<div class="box"><h2>¿Cuántos años tienes?</h2><p>El juego cambia los textos y los retos según la edad. Se puede cambiar cuando quieras con el botón de abajo a la derecha.</p><div class="ages">'+
-   '<button data-t="0"><b>8 a 10 años</b>Frases para elegir, textos cortos y muchas pistas.</button>'+
-   '<button data-t="1"><b>10 a 12 años</b>Más vocabulario, menos pistas y casos más difíciles.</button>'+
-   '<button data-t="2"><b>12 a 14 años</b>Como usar una IA de verdad: escribir tú, comprobar fuentes y cuidar tus datos.</button>'+
-   '</div></div>';
-  document.body.appendChild(d);
-  d.querySelectorAll('button').forEach(function(b){b.onclick=function(){try{localStorage.setItem(K,b.dataset.t)}catch(e){}location.hash='edad='+b.dataset.t;location.reload()}});
-  d.querySelector('button').focus();
- }
- window.addEventListener('DOMContentLoaded',function(){
-  var c=document.createElement('button');c.id='ageChip';c.type='button';c.textContent='Edad: '+N[window.TRAMO]+' · cambiar';c.onclick=gate;document.body.appendChild(c);
-  if(t===null)gate();
- });
+var REG='rutaIA-jugadores',KE='tramoEdadIA',MAX=8,N=['8 a 10 años','10 a 12 años','12 a 14 años'];
+var DIB=['🦊','🐙','🦖','🐼','🦄','🐸','🚀','⚽','🎸','🌵','🍕','👾'],BASES=[KE];
+[0,1,2].forEach(function(t){BASES.push('rutaIA-t'+t,'repasoIA-t'+t,'rutaIA-mis-t'+t)});
+var hay=false;try{localStorage.setItem('rutaIA-prueba','1');localStorage.removeItem('rutaIA-prueba');hay=true}catch(e){}
+function lee(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function pon(k,v){localStorage.setItem(k,v)}
+function clave(k,id){return id==='j1'?k:k+'~'+id}
+function azar(){return Date.now().toString(36)+Math.random().toString(36).slice(2,10)}
+function esc(x){return String(x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function edadOk(t){return t==='0'||t==='1'||t==='2'}
+var R=null;try{R=JSON.parse(lee(REG)||'null')}catch(e){}
+if(!R||!Array.isArray(R.l))R={act:'',l:[]};
+R.l=R.l.filter(function(j){return j&&/^j\d+$/.test(j.id)&&j.n});
+function de(id){return R.l.filter(function(j){return j.id===id})[0]}
+if(!de(R.act))R.act=R.l.length?R.l[0].id:'j1';
+function guardaReg(){pon(REG,JSON.stringify(R))}
+var yo=de(R.act)||null,antes=!yo&&BASES.some(function(k){return lee(k)!==null});
+window.CLAVE=function(k){return clave(k,R.act)};
+window.APODO=yo?yo.n:'';
+var h=(location.hash.match(/edad=([012])/)||[])[1],t=lee(clave(KE,R.act));
+if(!edadOk(t))t=edadOk(h)?h:null;
+window.TRAMO=t===null?0:+t;
+
+// ---------- ventana
+var caja=null,previo=null;
+function cierra(){if(caja){caja.remove();caja=null;if(previo&&previo.focus)previo.focus()}}
+function ventana(html,puedeCerrar){
+ if(!caja){previo=document.activeElement;caja=document.createElement('div');caja.id='ageGate';caja.setAttribute('role','dialog');caja.setAttribute('aria-modal','true');caja.setAttribute('aria-labelledby','jt');document.body.appendChild(caja);
+  caja.addEventListener('keydown',function(e){if(e.key==='Escape'&&caja.dataset.c==='1')return cierra();if(e.key!=='Tab')return;var f=[].filter.call(caja.querySelectorAll('button,input'),function(x){return !x.disabled&&x.offsetParent});if(!f.length)return;var a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}})}
+ caja.dataset.c=puedeCerrar?'1':'';caja.innerHTML='<div class="box">'+html+'</div>';caja.scrollTop=0;
+ var p=caja.querySelector('[data-foco]')||caja.querySelector('button,input');if(p)p.focus();return caja}
+function q(s){return caja.querySelector(s)}
+function todos(s,f){[].forEach.call(caja.querySelectorAll(s),f)}
+function aviso(x,bien){q('#ja').innerHTML='<div class="msg '+(bien?'good':'bad')+'">'+x+'</div>';q('#ja').scrollIntoView({block:'nearest'})}
+function sinSitio(){aviso('No se ha podido guardar: el navegador está sin espacio o no deja guardar datos.')}
+function recarga(){try{sessionStorage.setItem('rutaIA-elegido','1')}catch(e){}try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}location.reload()}
+function cambia(id){R.act=id;try{guardaReg()}catch(e){return sinSitio()}recarga()}
+function nuevoId(){var n=1;while(de('j'+n))n++;return 'j'+n}
+function apodoMal(v){if(!v)return 'Escribe un apodo.';if(/@|\d{5,}/.test(v))return 'Eso parece un correo o un teléfono. Inventa un apodo.';if(v.split(/\s+/).length>2)return 'Eso parece un nombre completo. Inventa un apodo corto.';if(R.l.some(function(j){return j.n.toLowerCase()===v.toLowerCase()&&j!==edita}))return 'Ya hay alguien con ese apodo. Elige otro.';return ''}
+function edades(sel){return '<div class="ages">'+[['Frases para elegir, textos cortos y muchas pistas.'],['Más vocabulario, menos pistas y casos más difíciles.'],['Como usar una IA de verdad: escribir tú, comprobar fuentes y cuidar tus datos.']].map(function(d,i){return '<button type="button" data-t="'+i+'" aria-pressed="'+(sel===i)+'"><b>'+N[i]+'</b>'+d[0]+'</button>'}).join('')+'</div>'}
+
+// ---------- crear o cambiar un jugador
+var edita=null;
+function ficha(j,volver){edita=j||null;var d=j?j.d:DIB.filter(function(x){return !R.l.some(function(y){return y.d===x})})[0]||DIB[0],primera=!R.l.length;
+ ventana('<h2 id="jt">'+(j?'Cambiar apodo y dibujo':primera?'¡Hola! ¿Quién juega?':'Jugador nuevo')+'</h2>'+
+  (antes?'<p>Ya hay una partida empezada aquí. Ponle un apodo a quien la estaba jugando: <b>no se pierde nada</b>.</p>':'')+
+  '<label for="jn"><b>Tu apodo</b> (inventado, no tu nombre de verdad)</label><input type="text" id="jn" data-foco maxlength="16" autocomplete="off" placeholder="Por ejemplo: Rayo" value="'+(j?esc(j.n):'')+'">'+
+  '<p style="margin:14px 0 6px"><b>Tu dibujo</b></p><div class="dibs">'+DIB.map(function(x,i){return '<button type="button" data-d="'+x+'" aria-label="Dibujo '+(i+1)+'" aria-pressed="'+(x===d)+'">'+x+'</button>'}).join('')+'</div><div id="ja" aria-live="polite"></div>'+
+  '<div class="row"><button class="go" id="jo" type="button">'+(j||(antes&&t!==null)?'Guardar':'Seguir')+'</button>'+(volver?'<button class="sec" id="jv" type="button">Volver</button>':'')+(primera?'<button class="sec" id="jc" type="button">Cargar una partida</button>':'')+'</div>'+(primera?'<p class="peq">Se queda solo en este navegador. Sin cuentas y sin enviar nada.</p>':''),!!volver);
+ todos('[data-d]',function(b){b.onclick=function(){d=b.dataset.d;todos('[data-d]',function(x){x.setAttribute('aria-pressed',x===b)})}});
+ if(volver)q('#jv').onclick=volver;if(primera)q('#jc').onclick=function(){carga(function(){ficha(null)})};
+ q('#jn').onkeydown=function(e){if(e.key==='Enter')q('#jo').click()};
+ q('#jo').onclick=function(){var v=q('#jn').value.trim().replace(/\s+/g,' '),m=apodoMal(v);if(m)return aviso(m);
+  if(j){j.n=v;j.d=d;try{guardaReg()}catch(e){return sinSitio()}return recarga()}
+  if(antes&&t!==null)return crea(v,d,null);
+  ventana('<h2 id="jt">'+d+' '+esc(v)+', ¿cuántos años tienes?</h2><p>El juego cambia los textos y los retos según la edad. Se puede cambiar cuando quieras.</p>'+edades(-1)+'<div id="ja"></div>');todos('[data-t]',function(b){b.onclick=function(){crea(v,d,b.dataset.t)}})}}
+function crea(n,d,edad){var id=R.l.length?nuevoId():'j1';try{if(edad!==null)pon(clave(KE,id),edad);R.l.push({id:id,n:n,d:d,u:azar()});R.act=id;guardaReg()}catch(e){R.l=R.l.filter(function(j){return j.id!==id});return sinSitio()}recarga()}
+
+// ---------- panel
+function lista(b){return '<div class="jug">'+R.l.map(function(j){var e=lee(clave(KE,j.id));return '<button type="button" data-j="'+j.id+'"'+(b&&j.id===R.act?' aria-current="true"':'')+'><span>'+esc(j.d)+'</span><b>'+esc(j.n)+'</b><small>'+(edadOk(e)?N[e]:'')+(b&&j.id===R.act?' · jugando':'')+'</small></button>'}).join('')+'</div>'}
+function quien(){ventana('<h2 id="jt">¿Quién juega hoy?</h2>'+lista(false)+'<div id="ja"></div><div class="row"><button class="sec" id="jm" type="button">Jugador nuevo</button></div>');ponLista();q('#jm').onclick=function(){nuevo(quien)};if(R.l.length>=MAX)q('#jm').hidden=true}
+function ponLista(){todos('[data-j]',function(b){b.onclick=function(){if(b.dataset.j===R.act){try{sessionStorage.setItem('rutaIA-elegido','1')}catch(e){}cierra()}else cambia(b.dataset.j)}})}
+function nuevo(v){ficha(null,v)}
+function panel(){
+ if(!hay)return soloEdad(true);
+ if(!yo)return ficha(null);
+ ventana('<h2 id="jt">Jugadores</h2><p>Toca a quien vaya a jugar. Cada uno tiene su propio avance.</p>'+lista(true)+'<div class="row">'+(R.l.length<MAX?'<button class="sec" id="jm" type="button">➕ Jugador nuevo</button>':'')+'<button class="sec" id="jc" type="button">📂 Cargar partida</button></div>'+
+  '<h3 style="margin-top:20px">'+esc(yo.d)+' '+esc(yo.n)+'</h3><div class="row" style="margin-top:8px"><button class="sec" id="je" type="button">🎂 Cambiar edad</button><button class="sec" id="jp" type="button">✏️ Apodo y dibujo</button><button class="sec" id="jb" type="button">🗑️ Borrar jugador</button></div>'+
+  '<div id="jgu"><p style="margin:14px 0 8px">Para seguir en otro dispositivo, guarda la partida, lleva el archivo allí y pulsa «Cargar partida». El archivo contiene su apodo, su avance y lo que ha escrito en el juego.</p><button class="go" id="js" type="button">💾 Guardar partida</button></div><div id="ja" aria-live="polite"></div><div class="row"><button class="back" id="jx" type="button">Cerrar</button></div>',true);
+ ponLista();if(q('#jm'))q('#jm').onclick=function(){nuevo(panel)};q('#jc').onclick=function(){carga(panel)};q('#jp').onclick=function(){ficha(yo,panel)};q('#jx').onclick=cierra;q('#js').onclick=guarda;
+ q('#je').onclick=function(){soloEdad(false)};
+ q('#jb').onclick=function(){var b=q('#jb');if(!b.dataset.s){b.dataset.s=1;b.textContent='¿Seguro? Se borra todo su avance. Pulsa otra vez';return}
+  BASES.forEach(function(k){try{localStorage.removeItem(clave(k,yo.id))}catch(e){}});R.l=R.l.filter(function(j){return j!==yo});R.act=R.l.length?R.l[0].id:'j1';try{guardaReg();if(!R.l.length)localStorage.removeItem(REG);sessionStorage.removeItem('rutaIA-elegido')}catch(e){}location.reload()}}
+function soloEdad(suelta){ventana('<h2 id="jt">¿Cuántos años tienes?</h2><p>'+(suelta?'Este navegador no deja guardar datos: puedes jugar, pero el avance se pierde al cerrar.':'Cada edad guarda su avance aparte. Si vuelves a esta, seguirás donde estabas.')+'</p>'+edades(t===null?-1:+t)+'<div id="ja"></div>'+(suelta?'':'<div class="row"><button class="sec" id="jv" type="button">Volver</button></div>'),!suelta);
+ if(!suelta)q('#jv').onclick=panel;
+ todos('[data-t]',function(b){b.onclick=function(){if(suelta){location.hash='edad='+b.dataset.t;return location.reload()}try{pon(CLAVE(KE),b.dataset.t)}catch(e){return sinSitio()}recarga()}})}
+
+// ---------- guardar y cargar en un archivo
+function guarda(){var o={juego:'ruta-de-la-ia',version:1,u:yo.u,apodo:yo.n,dibujo:yo.d,datos:{}};BASES.forEach(function(k){var v=lee(CLAVE(k));if(v!==null)o.datos[k]=v});
+ var a=document.createElement('a'),n=yo.n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'').toLowerCase()||'jugador',f=new Date();
+ a.download='partida-'+n+'-'+f.getFullYear()+'-'+('0'+(f.getMonth()+1)).slice(-2)+'-'+('0'+f.getDate()).slice(-2)+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},10000);
+ aviso('Partida guardada en «'+esc(a.download)+'». Búscala en Descargas.',true)}
+// Un archivo puede venir estropeado o cambiado: solo se acepta lo que el juego sabe leer.
+function obj(x){return x&&typeof x==='object'&&!Array.isArray(x)?x:{}}
+function plano(x){var r={};x=obj(x);Object.keys(x).slice(0,200).forEach(function(k){var v=x[k];if(!/^[\w-]{1,60}$/.test(k)||k==='__proto__')return;if(typeof v==='string')r[k]=v.slice(0,2000);else if(v===true||v===false||(typeof v==='number'&&isFinite(v)))r[k]=v});return r}
+function hondo(x){var r={};x=obj(x);Object.keys(x).slice(0,50).forEach(function(k){if(/^[\w-]{1,60}$/.test(k)&&k!=='__proto__')r[k]=plano(x[k])});return r}
+function limpia(k,txt){if(typeof txt!=='string')return null;if(k===KE)return edadOk(txt)?txt:null;var o;try{o=JSON.parse(txt)}catch(e){return null}
+ if(k.indexOf('repasoIA')===0)return Array.isArray(o)?JSON.stringify(o.slice(-60).map(plano)):null;
+ o=obj(o);if(k.indexOf('rutaIA-mis')===0)return JSON.stringify({g:plano(o.g),f:plano(o.f),mudo:o.mudo?1:0});
+ return JSON.stringify({done:plano(o.done),att:plano(o.att),key:hondo(o.key),prompt:plano(o.prompt),own:plano(o.own),adult:hondo(o.adult),ans:plano(o.ans),lima:plano(o.lima)})}
+function carga(volver){
+ ventana('<h2 id="jt">Cargar una partida</h2><p>Elige el archivo que guardaste en el otro dispositivo. Se llama «partida-…json».</p><input type="file" id="jf" data-foco aria-label="Archivo de la partida"><div id="ja" aria-live="polite"></div><div id="jd"></div><div class="row"><button class="sec" id="jv" type="button">Volver</button></div>',true);
+ caja.dataset.c=R.l.length?'1':'';q('#jv').onclick=volver;
+ q('#jf').onchange=function(){var f=this.files[0];q('#jd').innerHTML='';q('#ja').innerHTML='';if(!f)return;if(f.size>2e6)return aviso('Ese archivo es demasiado grande para ser una partida.');
+  var r=new FileReader();r.onerror=function(){aviso('No se ha podido leer el archivo.')};r.onload=function(){if(!caja||!q('#jd'))return;var o;try{o=JSON.parse(r.result)}catch(e){}o=obj(o);
+   if(o.juego!=='ruta-de-la-ia'||typeof o.apodo!=='string'||!o.apodo.trim())return aviso('Ese archivo no es una partida de Ruta de la IA.');
+   if(o.version!==1)return aviso('Esa partida es de una versión más nueva del juego. Actualiza el juego en este dispositivo.');
+   var d={};Object.keys(obj(o.datos)).forEach(function(k){if(BASES.indexOf(k)<0)return;var v=limpia(k,o.datos[k]);if(v!==null)d[k]=v});
+   if(!edadOk(d[KE]))return aviso('La partida está incompleta o estropeada.');
+   var p={n:o.apodo.trim().slice(0,16),d:DIB.indexOf(o.dibujo)>=0?o.dibujo:DIB[0],u:typeof o.u==='string'&&/^\w{6,40}$/.test(o.u)?o.u:azar()},ya=R.l.filter(function(j){return j.u===p.u})[0];
+   q('#jd').innerHTML='<div class="msg good">Partida de '+esc(p.d)+' '+esc(p.n)+' ('+N[d[KE]]+').</div>'+(ya?'<p>'+esc(ya.n)+' ya está en este dispositivo. Si sustituyes su partida, el avance que tiene aquí se pierde.</p>':antes?'<p>La partida que ya había aquí no se borra: después podrás ponerle un apodo.</p>':'')+'<div class="row">'+(ya?'<button class="go" id="jr" type="button">Sustituir su partida</button>':'')+(R.l.length+(antes?1:0)<MAX?'<button class="'+(ya?'sec':'go')+'" id="ji" type="button">'+(ya?'Añadir como otro jugador':'Cargar partida')+'</button>':'')+'</div>'+(!ya&&R.l.length>=MAX?'<p>Ya hay '+MAX+' jugadores. Borra uno para cargar esta partida.</p>':'');
+   if(ya)q('#jr').onclick=function(){mete(ya.id,p,d)};
+   if(q('#ji'))q('#ji').onclick=function(){if(ya)p.u=azar();var b=p.n,i=2;while(R.l.some(function(j){return j.n.toLowerCase()===p.n.toLowerCase()}))p.n=b.slice(0,13)+' '+i++;
+    if(antes&&!R.l.length)R.l.push({id:'j1',n:'Primer jugador',d:'🦊',u:azar()});mete(nuevoId(),p,d)}};r.readAsText(f)}}
+function mete(id,p,d){var copia={},reg=lee(REG);BASES.forEach(function(k){copia[k]=lee(clave(k,id))});
+ try{BASES.forEach(function(k){if(d[k]!=null)pon(clave(k,id),d[k]);else localStorage.removeItem(clave(k,id))});var j=de(id);if(!j){j={id:id};R.l.push(j)}j.n=p.n;j.d=p.d;j.u=p.u;R.act=id;guardaReg()}
+ catch(e){BASES.forEach(function(k){try{copia[k]===null?localStorage.removeItem(clave(k,id)):pon(clave(k,id),copia[k])}catch(x){}});try{R=JSON.parse(reg)||{act:'j1',l:[]}}catch(x){R={act:'j1',l:[]}}return sinSitio()}
+ recarga()}
+
+window.addEventListener('DOMContentLoaded',function(){
+ var c=document.createElement('button');c.id='ageChip';c.type='button';c.textContent=(yo?yo.d+' '+yo.n+' · ':'')+N[window.TRAMO]+' · cambiar';c.onclick=panel;document.body.appendChild(c);
+ var el=null;try{el=sessionStorage.getItem('rutaIA-elegido')}catch(e){}
+ if(!hay){if(t===null)soloEdad(true)}
+ else if(!yo)ficha(null);
+ else if(t===null)soloEdad(false);
+ else if(R.l.length>1&&!el)quien();
+});
 })();
 </script>
 
@@ -537,7 +647,7 @@ pasos:['🛑 Paro','🗣️ Se lo cuento a un adulto','📞 Comprobamos por otro
 
 // MISIONES: motor y juegos. Guarda el progreso en "rutaIA-mis-t0|1|2" (aparte de las rondas).
 const MIS=(function(){
-const T=window.TRAMO||0,KEY='rutaIA-mis-t'+T,$=id=>document.getElementById(id),app=$('app');
+const T=window.TRAMO||0,KEY=CLAVE('rutaIA-mis-t'+T),$=id=>document.getElementById(id),app=$('app');
 const esc=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -777,7 +887,7 @@ final(box,fin){const D=DM.final[T],cod=Array.from({length:4},()=>1+(Math.random(
    $('fo').onsubmit=e=>{e.preventDefault();if($('pa').value.trim().toUpperCase()===w){di(['¡AVISA! Si algo te da mala espina, avisa.','¡COMPRUEBA! La palabra favorita de cualquier detective.','¡CONTRASTA! Una fuente no basta para lo importante.'][T],'bien');$('fo').querySelectorAll('input,button').forEach(x=>x.disabled=true);lleva($('sg'))}else di('No se abre. Revisa letra a letra.','mal')}}
   else if(k===3){const P=DM.pasos,pu=[];const pin=()=>{c.innerHTML=`<h3>Candado 4: llega un mensaje raro</h3><p>«¡Date prisa! Mándame una foto y no se lo digas a nadie.» Toca los pasos en orden.</p><div class="opts">${mz.filter(i=>!pu.includes(i)).map(i=>`<button class="opt" type="button" data-i="${i}">${P[i]}</button>`).join('')}</div><div class="linea">${pu.map(i=>`<div>${P[i]}</div>`).join('')}</div><div id="sg"></div>`;c.querySelectorAll('.opt').forEach(z=>z.onclick=()=>{if(+z.dataset.i!==pu.length)return di('Ese paso va después. ¿Qué es lo primero que no puede esperar?','mal');pu.push(+z.dataset.i);son('ok');pin();if(pu.length===4){di('¡Perfecto! Ese orden te sirve para toda la vida.','bien');lleva($('sg'))}})};const mz=shuf([0,1,2,3]);pin()}
   else{di('¡Los cuatro candados, abiertos! Escribe el código para sacarme de aquí.','bien');c.innerHTML='<form class="row" id="fo"><input type="text" inputmode="numeric" id="pa" maxlength="4" autocomplete="off" aria-label="Código de cuatro cifras" placeholder="Código de 4 cifras" style="font-size:30px;text-align:center"><button class="go" type="submit">Abrir la puerta</button></form>';$('fo').onsubmit=e=>{e.preventDefault();if($('pa').value.trim()===cod.join(''))diploma();else di('Ese no es. Mira los números de los candados, de izquierda a derecha.','mal')}}}
- function diploma(){box.innerHTML='<h3 style="margin-top:16px">Tu diploma</h3><p>Escribe un apodo. No se guarda ni se envía a ningún sitio.</p><div class="row"><input type="text" id="ap" maxlength="24" autocomplete="off" aria-label="Apodo" placeholder="Por ejemplo: Capitana Pixel"></div><canvas id="cv" width="1200" height="800" class="dip" style="margin-top:12px" role="img" aria-label="Diploma"></canvas><div class="row"><button class="sec" id="ba" type="button">⬇️ Guardar la imagen</button><button class="sec" id="im" type="button">🖨️ Imprimir</button></div>';
+ function diploma(){box.innerHTML=`<h3 style="margin-top:16px">Tu diploma</h3><p>Escribe un apodo. No se envía a ningún sitio.</p><div class="row"><input type="text" id="ap" maxlength="24" autocomplete="off" aria-label="Apodo" placeholder="Por ejemplo: Capitana Pixel" value="${esc(window.APODO||'')}"></div><canvas id="cv" width="1200" height="800" class="dip" style="margin-top:12px" role="img" aria-label="Diploma"></canvas><div class="row"><button class="sec" id="ba" type="button">⬇️ Guardar la imagen</button><button class="sec" id="im" type="button">🖨️ Imprimir</button></div>`;
   const cv=$('cv'),x=cv.getContext('2d'),F='"Baloo 2",Nunito,sans-serif';const d=()=>{x.fillStyle='#fff8e8';x.fillRect(0,0,1200,800);x.strokeStyle='#ffd23f';x.lineWidth=28;x.strokeRect(24,24,1152,752);x.strokeStyle='#1d1f3a';x.lineWidth=5;x.strokeRect(50,50,1100,700);x.textAlign='center';x.fillStyle='#1d1f3a';x.font='800 84px '+F;x.fillText('Diploma',600,160);x.font='600 32px '+F;x.fillText('Tuerca certifica que',600,225);x.fillStyle='#5f3dc4';let t=$('ap').value.trim()||'________________',s=84;do{x.font='800 '+s+'px '+F;s-=4}while(x.measureText(t).width>1000);x.fillText(t,600,325);x.fillStyle='#1d1f3a';x.font='600 32px '+F;['sabe usar la inteligencia artificial con cabeza:','pide con claridad, comprueba lo que lee,','guarda sus secretos y avisa cuando algo no encaja.'].forEach((l,i)=>x.fillText(l,600,400+i*46));x.font='70px serif';x.fillText('🤖 ⭐ 🏅',600,610);x.font='600 26px '+F;x.textAlign='left';x.fillText('Fecha: '+new Date().toLocaleDateString('es-ES'),110,705);x.textAlign='right';x.fillText('Firma del adulto: ______________',1090,705)};
   d();try{document.fonts.ready.then(d)}catch(e){}$('ap').oninput=d;$('ba').onclick=()=>{const a=document.createElement('a');a.download='diploma-ruta-de-la-ia.png';a.href=cv.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove()};
   $('im').onclick=()=>{let q=$('impr');if(q)q.remove();q=document.createElement('div');q.id='impr';q.innerHTML='<img alt="Diploma" src="'+cv.toDataURL('image/png')+'">';document.body.appendChild(q);q.firstChild.decode().then(()=>{print();q.remove()})};fin()}
@@ -787,7 +897,7 @@ return {tarjetas,enlazar,estrellas,borrar,abrir};
 })();
 
 {
-const T=window.TRAMO||0, SET=T===0?'A':'B', KEY='rutaIA-t'+T, REVK='repasoIA-t'+T;
+const T=window.TRAMO||0, SET=T===0?'A':'B', KEY=CLAVE('rutaIA-t'+T), REVK=CLAVE('repasoIA-t'+T);
 const TN=['8 a 10 años','10 a 12 años','12 a 14 años'][T];
 const app=document.getElementById('app'),$=id=>document.getElementById(id);
 const esc=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
@@ -824,7 +934,7 @@ function home(){
  <p><b>Rondas.</b></p>
  <p>Cada ronda tiene tres paradas en orden: el cofre (preparar una buena petición con las llaves QUÉ, PARA QUIÉN y CÓMO${T===2?', más DEBE':''}), la guardiana (privacidad y uso responsable) y el taller, donde el niño lleva su petición a una herramienta real. El taller solo se completa cuando un adulto marca que lo habéis hecho juntos. Si falla una pregunta, se le explica por qué y se le pone otro ejemplo; al segundo fallo, una pista y un tercer ejemplo; al tercero sigue y la pregunta aparece aquí abajo.</p>
  <ul><li><b>AutoDraw</b> y <b>Teachable Machine</b> (Google): sin cuenta.</li><li><b>Gemini</b>: en España no se puede usar con cuentas de niños; cuenta del adulto.</li><li><b>Canva</b>: menores de 13 solo con Canva Educación.</li><li><b>CapCut</b>: 13 años y permiso parental hasta los 18. Alternativa: Clipchamp.</li><li><b>Google Flow</b>: 18 años; cuenta del adulto.</li></ul>
- <p>Requisitos comprobados en diciembre de 2026; pueden cambiar. Nada de este juego se conecta a ninguna IA y el progreso se guarda solo en este navegador.</p>
+ <p>Requisitos comprobados en diciembre de 2026; pueden cambiar. Nada de este juego se conecta a ninguna IA y el progreso se guarda solo en este navegador. Con el botón de la esquina cada niño o niña tiene su jugador, y podéis guardar su partida en un archivo para seguir en otro dispositivo.</p>
  ${rv.length?'<p><b>Preguntas en las que se ha atascado:</b></p>'+rv.map(x=>`<div class="rp"><b>${esc(x.g)} · ${esc(x.n)}</b><br>${esc(x.q)}<br>Respuesta buena: «${esc(x.ok)}»</div>`).join('')+'<div class="row"><button class="sec" id="rclr" type="button">Borrar la lista</button></div>':'<p><b>Preguntas en las que se ha atascado:</b> ninguna.</p>'}
  <p>Creado por Zibert.</p>
  <div class="row"><button class="sec" id="reset" type="button">Borrar todo el progreso</button></div></details>`;

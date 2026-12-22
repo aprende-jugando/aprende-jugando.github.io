@@ -16,7 +16,7 @@ const HERRAMIENTAS = [
       ["Cómo es", "Misiones cortas con Tuerca, el robot, y rondas para crear de verdad: un animal inventado, la portada de un cuento o un vídeo"],
       ["Hace falta un adulto", "Para los retos en familia y los talleres, que usan webs como Gemini, Canva o CapCut, algunas con la cuenta del adulto"],
       ["Si la descargas", "Es un solo archivo. Ábrelo con doble clic en el ordenador; el juego va sin internet, los talleres no"],
-      ["Qué guarda", "El progreso, solo en el navegador de tu dispositivo"]
+      ["Qué guarda", "El apodo y el avance de cada jugador, solo en su navegador. La partida se puede guardar en un archivo para seguir en otro dispositivo"]
     ]
   }
 ];
