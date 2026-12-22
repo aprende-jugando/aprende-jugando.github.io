@@ -1,0 +1,22 @@
+// LISTA DE HERRAMIENTAS DE LA WEB
+// Para añadir una: 1) sube su carpeta (con un index.html dentro) junto a este archivo,
+// 2) copia un bloque { ... }, pégalo debajo y cambia los textos.
+// Con 4 o más herramientas aparecen solos el buscador y los filtros por tema.
+const HERRAMIENTAS = [
+  {
+    nombre: "Ruta de la IA",
+    tema: "Aprender",
+    enlace: "ruta-de-la-ia/index.html",
+    descarga: "Ruta de la IA.html", // nombre del archivo al descargarlo; quita esta línea si no se puede descargar
+    autor: "Zibert",
+    resumen: "Un juego para que niños y niñas aprendan a usar la inteligencia artificial con cabeza, acompañados de un adulto.",
+    datos: [
+      ["Para quién", "De 8 a 14 años, con tres niveles según la edad"],
+      ["Qué se aprende", "A pedir bien las cosas a una IA, a proteger los datos personales y a revisar el resultado"],
+      ["Cómo es", "Misiones cortas con Tuerca, el robot, y rondas para crear de verdad: un animal inventado, la portada de un cuento o un vídeo"],
+      ["Hace falta un adulto", "Para los retos en familia y los talleres, que usan webs como Gemini, Canva o CapCut, algunas con la cuenta del adulto"],
+      ["Si la descargas", "Es un solo archivo. Ábrelo con doble clic en el ordenador; el juego va sin internet, los talleres no"],
+      ["Qué guarda", "El progreso, solo en el navegador de tu dispositivo"]
+    ]
+  }
+];
