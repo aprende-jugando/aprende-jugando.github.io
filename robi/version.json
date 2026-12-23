@@ -1,8 +1,16 @@
 {
-  "numero": 2,
+  "numero": 3,
   "fecha": "2026-12-23",
   "novedades": [
-    "El juego ahora se llama «Tuerca vuelve a casa». Las partidas se conservan.",
-    "«Empezar de nuevo» está más lejos de las flechas y pregunta antes de borrar el plan."
+    "Ahora también en catalán, inglés y francés. El idioma se elige en la primera pantalla o en el botón «?»."
+  ],
+  "novedades_ca": [
+    "Ara també en català, anglès i francès. L’idioma es tria a la primera pantalla o amb el botó «?»."
+  ],
+  "novedades_en": [
+    "Now also in Catalan, English and French. Choose the language on the first screen or with the “?” button."
+  ],
+  "novedades_fr": [
+    "Maintenant aussi en catalan, en anglais et en français. La langue se choisit sur le premier écran ou avec le bouton « ? »."
   ]
 }

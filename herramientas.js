@@ -50,10 +50,10 @@ const HERRAMIENTAS = [
     datos: [
       ["Cómo es", "50 retos en cinco partes, de fácil a difícil, con pistas por si te atascas"],
       ["Qué se practica", "A pensar un plan antes de actuar, a repetir órdenes y a corregir los fallos"],
-      ["Idioma", "Español"],
+      ["Idiomas", "Español, català, English y français"],
       ["Internet", "No hace falta, salvo si pulsas «Buscar versión nueva». Es un solo archivo: descárgalo y ábrelo con doble clic en el ordenador"],
       ["Jugadores", "Hasta 12 en el mismo dispositivo, cada uno con su partida"],
-      ["Qué guarda", "El nombre o apodo, el color del gorro y las estrellas, solo en el navegador del dispositivo. La partida se puede guardar en un archivo"],
+      ["Qué guarda", "El idioma, el nombre o apodo, el color del gorro y las estrellas, solo en el navegador del dispositivo. La partida se puede guardar en un archivo"],
       ["Condiciones", "Se puede jugar, descargar y compartir gratis y sin cambios, diciendo que lo ha creado Zibert"]
     ]
   }
