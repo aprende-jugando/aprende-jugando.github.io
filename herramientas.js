@@ -30,11 +30,11 @@ const HERRAMIENTAS = [
     autor: "Zibert",
     resumen: "Un juego de puzles: empuja cajas, tapa el agua y gira puertas para llevar a la ardilla Nuez a su madriguera.",
     datos: [
-      ["Cómo es", "50 niveles en diez mundos, de fácil a difícil. Si te atascas, el juego te enseña la solución"],
+      ["Cómo es", "50 niveles en diez mundos, de fácil a difícil. Con las estrellas se ganan puntos para vestir a Nuez, sin dinero. Si te atascas, el juego te enseña la solución"],
       ["Idiomas", "Español, català, English y français"],
       ["Internet", "Funciona sin internet. Es un solo archivo: descárgalo y ábrelo con doble clic en el ordenador. Solo se conecta si pulsas «Buscar versión nueva»"],
       ["Jugadores", "Hasta 12 en el mismo dispositivo, cada uno con su partida"],
-      ["Qué guarda", "El idioma, el nombre o apodo, el color elegido y los niveles hechos, solo en el navegador del dispositivo. La partida se puede guardar en un archivo"],
+      ["Qué guarda", "El idioma, el nombre o apodo, el color elegido, los niveles hechos y las cosas de la tienda, solo en el navegador del dispositivo. La partida se puede guardar en un archivo"],
       ["Condiciones", "Se puede jugar, descargar y compartir gratis y sin cambios, diciendo que lo ha creado Zibert"]
     ]
   },

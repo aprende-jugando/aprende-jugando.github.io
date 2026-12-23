@@ -1,20 +1,24 @@
 {
-  "numero": 4,
+  "numero": 5,
   "fecha": "2026-12-23",
   "novedades": [
-    "El juego está en castellano, catalán, inglés y francés. El idioma se cambia al principio o en «?».",
-    "En el móvil, Empezar de nuevo queda lejos de las flechas. Si lo pulsas sin querer, Deshacer recupera lo que llevabas."
+    "Puntos y tienda: las estrellas dan puntos para vestir a Nuez. Los niveles que ya tenías hechos también cuentan.",
+    "Hay 30 cosas en cinco secciones. En cada una, la especial se desbloquea al tener las demás.",
+    "Ver solución y Siguiente nivel van en azul oscuro."
   ],
   "novedades_ca": [
-    "El joc està en castellà, català, anglès i francès. L’idioma es canvia al principi o a «?».",
-    "Al mòbil, Torna a començar queda lluny de les fletxes. Si el prems sense voler, Desfés recupera el que portaves."
+    "Punts i botiga: les estrelles donen punts per vestir Nuez. Els nivells que ja tenies fets també compten.",
+    "Hi ha 30 coses en cinc seccions. A cada una, l’especial es desbloqueja quan tens les altres.",
+    "Mostra la solució i Nivell següent són de color blau fosc."
   ],
   "novedades_en": [
-    "The game is in Spanish, Catalan, English and French. Change the language on the first screen or under “?”.",
-    "On phones, Start again is now away from the arrows. If you press it by accident, Undo brings back your moves."
+    "Points and a shop: stars give you points to dress Nuez. Levels you had already done count too.",
+    "There are 30 things in five sections. In each one, the special item unlocks when you have the others.",
+    "Show solution and Next level are now dark blue."
   ],
   "novedades_fr": [
-    "Le jeu est en espagnol, catalan, anglais et français. La langue se change au début ou dans « ? ».",
-    "Sur mobile, Recommencer est loin des flèches. Si tu appuies dessus sans le vouloir, Annuler rétablit ta partie."
+    "Points et boutique : les étoiles donnent des points pour habiller Nuez. Les niveaux déjà réussis comptent aussi.",
+    "Il y a 30 articles dans cinq rayons. Dans chacun, l’article spécial se débloque quand tu as les autres.",
+    "Voir la solution et Niveau suivant sont en bleu foncé."
   ]
 }

@@ -3,7 +3,7 @@
      Para modificarlo, venderlo o ganar dinero con él hace falta permiso.
      Este archivo se genera con fuente/construir.js: los cambios se hacen en la carpeta "fuente". -->
 <html lang="es"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-c1SybNoAQtVSWw/w9KX4vtiCJ3GWyXUzbQBJBiPAPWE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src https://aprende-jugando.github.io/empuja-nuez/version.json; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bGOYONoplEgwytB3nkCLvQ7ZZXXA5ebHLHX9YUEhdK8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src https://aprende-jugando.github.io/empuja-nuez/version.json; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1d6b4a">
 <title>¡Empuja, Nuez!</title>
 <meta name="description" content="Juego de puzles gratis: empuja cajas, gira puertas y lleva a la ardilla Nuez a su madriguera. 50 niveles, sin registro, sin anuncios y funciona sin internet.">
@@ -23,6 +23,7 @@ button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:tran
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--tinta)}
 .btn:disabled{opacity:.5;cursor:default}
 .fuerte{background:var(--sol)}
+.azul{background:#1c3d8f;color:#fff}
 .redondo{width:48px;padding:0;font-size:22px;display:grid;place-items:center;flex:none}.redondo svg{width:26px;height:26px}
 .barra .btn{flex:none}
 .enlace{background:none;border:0;padding:12px 4px;text-decoration:underline;text-underline-offset:4px}
@@ -49,7 +50,19 @@ fieldset{border:0;padding:0;margin:0}#colores{display:grid;grid-template-columns
 
 #p-mapa .barra{position:sticky;top:0;background:var(--tinta);z-index:2}
 .quien{display:flex;align-items:center;gap:8px;padding:2px 14px 2px 6px;overflow:hidden;max-width:42%}.quien svg{width:38px;flex:none}.quien span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#total{font-weight:700;text-align:center;line-height:1.15}
+#total{font-weight:700;text-align:center;padding:12px 14px;background:var(--tinta)}
+#b-tienda{display:flex;align-items:center;gap:7px;padding:2px 14px 2px 8px;font-size:20px;background:var(--sol)}#b-tienda svg,#saldo svg,#p-gana svg{width:30px;height:30px;flex:none}
+
+#p-tienda{max-width:760px;margin:auto;padding-bottom:28px}#p-tienda h1{font-size:22px;text-align:center}
+#saldo{flex:none;display:flex;align-items:center;gap:6px;font-size:22px;font-weight:800}
+#probador{display:flex;align-items:center;gap:18px;margin:4px 14px 16px;padding:14px;border:3px solid var(--tinta);border-radius:20px;background:var(--papel);color:var(--tinta);position:sticky;top:8px;z-index:2}
+#espejo{width:clamp(120px,34vw,190px);flex:none}#trato{flex:1;display:grid;gap:8px;justify-items:start}#trato h2{font-size:23px}#trato p{line-height:1.25}#trato p:empty{display:none}#probador :focus-visible{outline-color:#1f49c9;box-shadow:none}
+#secciones{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 14px}#secciones button{min-height:44px;padding:6px 14px;border:3px solid var(--tinta);border-radius:12px;background:var(--papel);color:var(--tinta);font-weight:700}#secciones [aria-pressed=true]{background:var(--sol)}
+#estante{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0 14px}
+#estante button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 8px 12px;border:3px solid var(--tinta);border-radius:16px;background:#efe4ff;color:var(--tinta);line-height:1.15;text-align:center;box-shadow:0 5px 0 var(--tinta)}
+#estante svg{width:92px;margin-bottom:4px}#estante small{font-size:16px;font-weight:600}#estante [aria-pressed=true]{background:#fff;outline:4px solid var(--sol)}
+#estante .especial{background:#ffe9a3}#estante .cerrada svg{filter:grayscale(1) brightness(.55);opacity:.75}
+#p-gana{display:flex;justify-content:center;align-items:center;gap:8px;font-weight:700;margin-top:10px}
 .mundo{padding:22px 18px 28px;background:var(--f)}.mundo>div,.mundo>h2{max-width:640px;margin:auto}.mundo h2{font-size:27px;margin-bottom:14px}
 .rejilla{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 .rejilla button{aspect-ratio:1/1;max-height:104px;width:100%;border:3px solid var(--tinta);border-radius:16px;background:var(--s);color:var(--tinta);font-weight:800;font-size:clamp(22px,6vw,30px);line-height:1;box-shadow:0 5px 0 var(--tinta);padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;scroll-margin:160px}
@@ -82,6 +95,9 @@ fieldset{border:0;padding:0;margin:0}#colores{display:grid;grid-template-columns
 @media(max-height:620px) and (max-aspect-ratio:1/1){#cruz{grid-template:repeat(3,46px)/repeat(3,46px)}#acciones{gap:9px}#extras .btn{min-height:36px;font-size:16px}.barra{padding-block:7px}}
 /* En móviles bajos, el aviso se quita al empezar a mover y el tablero crece. */
 @media(max-height:700px) and (max-aspect-ratio:1/1){.empezado #aviso{display:none}}
+@media(max-width:480px){#estante{grid-template-columns:1fr 1fr}}
+@media(max-width:360px){.est svg{width:13px}#p-tienda h1{font-size:17px}#p-tienda .barra{gap:8px}#p-tienda .btn{padding-inline:12px}}
+@media(max-height:600px){#probador{position:static}}
 @media(max-width:700px){#p-jugadores{grid-template-columns:1fr}}
 
 dialog{border:4px solid var(--tinta);border-radius:22px;background:var(--papel);color:var(--tinta);max-width:min(560px,calc(100vw - 28px));padding:24px;max-height:calc(100dvh - 28px);overflow:auto}
@@ -105,8 +121,14 @@ dialog :focus-visible{outline-color:#1f49c9;box-shadow:none}
 </main>
 
 <main id="p-mapa" class="pantalla" hidden>
-  <header class="barra"><button class="btn quien" id="b-quien" data-ta="cambiarJugador"><svg viewBox="-6 -4 112 104" aria-hidden="true"></svg><span></span></button><p id="total"></p><button class="btn redondo" data-abre="v-info" data-ta="info">?</button></header>
-  <h1 class="oculto" data-t="niveles"></h1><div id="mundos"></div><p class="firma pie-mapa">¡Empuja, Nuez! · <span data-t="firma"></span></p>
+  <header class="barra"><button class="btn quien" id="b-quien" data-ta="cambiarJugador"><svg viewBox="-14 -23 128 126" aria-hidden="true"></svg><span></span></button><button class="btn" id="b-tienda"></button><button class="btn redondo" data-abre="v-info" data-ta="info">?</button></header>
+  <h1 class="oculto" data-t="niveles"></h1><p id="total"></p><div id="mundos"></div><p class="firma pie-mapa">¡Empuja, Nuez! · <span data-t="firma"></span></p>
+</main>
+
+<main id="p-tienda" class="pantalla" hidden>
+  <header class="barra"><button class="btn" id="b-detienda" data-t="niveles"></button><h1 data-t="tienda"></h1><p id="saldo"></p></header>
+  <div id="probador"><svg id="espejo" viewBox="-14 -23 128 126" aria-hidden="true"></svg><div id="trato" role="status"></div></div>
+  <div id="secciones" role="group" data-ta="secciones"></div><div id="estante"></div>
 </main>
 
 <main id="p-juego" class="pantalla" hidden>
@@ -114,7 +136,7 @@ dialog :focus-visible{outline-color:#1f49c9;box-shadow:none}
   <p id="aviso" role="status"></p>
   <div id="marco"><svg id="tablero" role="img"></svg></div>
   <div id="mandos">
-    <div id="extras"><button class="btn" id="b-reiniciar" data-t="reiniciar"></button><button class="btn" id="b-ayuda" data-t="solucion"></button></div>
+    <div id="extras"><button class="btn" id="b-reiniciar" data-t="reiniciar"></button><button class="btn azul" id="b-ayuda" data-t="solucion"></button></div>
     <p id="pasos"></p>
     <div id="cruz" role="group" data-ta="mover"><button data-d="0" data-ta="arriba"></button><button data-d="3" data-ta="izquierda"></button><button data-d="1" data-ta="derecha"></button><button data-d="2" data-ta="abajo"></button></div>
     <div id="acciones"><button class="btn fuerte" id="b-cambiar" data-t="cambiar"></button><button class="btn" id="b-deshacer" data-t="deshacer"></button></div>
@@ -123,10 +145,10 @@ dialog :focus-visible{outline-color:#1f49c9;box-shadow:none}
   <p id="voz" class="oculto" aria-live="polite"></p>
 </main>
 
-<dialog id="v-gana" aria-labelledby="t-gana"><h2 id="t-gana"></h2><p class="estrellas" id="e-gana"></p><p id="x-gana"></p><div class="fila"><button class="btn fuerte" id="b-siguiente" data-t="siguiente"></button><button class="btn" id="b-repetir" data-t="repetir"></button><button class="btn" id="b-amapa" data-t="niveles"></button></div></dialog>
+<dialog id="v-gana" aria-labelledby="t-gana"><h2 id="t-gana"></h2><p class="estrellas" id="e-gana"></p><p id="x-gana"></p><p id="p-gana"></p><div class="fila"><button class="btn azul" id="b-siguiente" data-t="siguiente"></button><button class="btn" id="b-repetir" data-t="repetir"></button><button class="btn" id="b-amapa" data-t="niveles"></button></div></dialog>
 <dialog id="v-pregunta" aria-labelledby="t-pregunta"><h2 id="t-pregunta"></h2><p id="x-pregunta"></p><div class="fila"><button class="btn fuerte" id="b-si"></button><button class="btn" data-cierra data-t="cancelar"></button></div></dialog>
 <dialog id="v-info" aria-labelledby="t-info"><div class="idiomas" role="group" data-ta="idioma"></div><h2 id="t-info" data-t="como"></h2>
-  <ul><li data-t="como1"></li><li data-t="como2"></li><li data-t="como3"></li><li data-t="como4"></li><li data-t="como5"></li></ul>
+  <ul><li data-t="como1"></li><li data-t="como2"></li><li data-t="como3"></li><li data-t="como4"></li><li data-t="como5"></li><li data-t="como6"></li></ul>
   <p data-t="teclas"></p>
   <h2 data-t="version"></h2><p id="n-version"></p><p><button class="btn" id="b-version" data-t="buscar"></button></p><div id="r-version" role="status"></div>
   <h2 data-t="privacidad"></h2>
@@ -136,7 +158,7 @@ dialog :focus-visible{outline-color:#1f49c9;box-shadow:none}
 <noscript>Este juego necesita JavaScript. · Aquest joc necessita JavaScript. · This game needs JavaScript. · Ce jeu a besoin de JavaScript.</noscript>
 <script>
 "use strict";
-const MUESTRA = false, VERSION = {"numero":4,"fecha":"2026-12-23"};
+const MUESTRA = false, VERSION = {"numero":5,"fecha":"2026-12-23"};
 // Todos los textos del juego. Cada fila: [castellano de España, catalán, inglés, francés]. {0} y {1} son huecos que rellena el programa.
 // Los nombres y avisos de los mundos están en mundos.js; las novedades, en version.json.
 // "¡Empuja, Nuez!", Nuez y Pincho son nombres propios y no se traducen.
@@ -160,7 +182,7 @@ const TEXTOS = {
   borrarA: ['Borrar a {0}', 'Esborra: {0}', 'Delete {0}', 'Supprimer : {0}'],
   borrar: ['Borrar', 'Esborra', 'Delete', 'Supprimer'],
   borrarSeguro: ['¿Borrar a {0}?', 'Vols esborrar aquest jugador: {0}?', 'Delete {0}?', 'Supprimer ce joueur : {0} ?'],
-  borrarTexto: ['Se borran sus niveles y sus estrellas. No se puede deshacer.', 'S’esborren els seus nivells i les seves estrelles. No es pot desfer.', 'All their levels and stars will be deleted. This can’t be undone.', 'Ses niveaux et ses étoiles seront supprimés. C’est définitif.'],
+  borrarTexto: ['Se borran sus niveles, sus estrellas y sus cosas de la tienda. No se puede deshacer.', 'S’esborren els seus nivells, les seves estrelles i les seves coses de la botiga. No es pot desfer.', 'All their levels, stars and shop items will be deleted. This can’t be undone.', 'Ses niveaux, ses étoiles et ses articles de la boutique seront supprimés. C’est définitif.'],
   cancelar: ['Cancelar', 'Cancel·la', 'Cancel', 'Annuler'],
   cerrar: ['Cerrar', 'Tanca', 'Close', 'Fermer'],
 
@@ -199,7 +221,7 @@ const TEXTOS = {
   madriguera: ['Madriguera: {0}.', 'Cau: {0}.', 'Burrow: {0}.', 'Terrier : {0}.'],
 
   verPregunta: ['¿Ver la solución?', 'Vols veure la solució?', 'Show the solution?', 'Voir la solution ?'],
-  verTexto: ['El nivel empieza de nuevo y el juego lo resuelve paso a paso. Puedes pararlo y seguir tú cuando quieras. Con ayuda no se ganan estrellas.', 'El nivell torna a començar i el joc el resol pas a pas. Pots aturar-lo i continuar tu quan vulguis. Amb ajuda no es guanyen estrelles.', 'The level starts again and the game solves it step by step. You can stop it and take over whenever you like. You don’t win stars with help.', 'Le niveau recommence et le jeu le résout pas à pas. Tu peux l’arrêter et continuer quand tu veux. Avec de l’aide, on ne gagne pas d’étoiles.'],
+  verTexto: ['El nivel empieza de nuevo y el juego lo resuelve paso a paso. Puedes pararlo y seguir tú cuando quieras. Con ayuda no se ganan estrellas, y las que ganes después en este nivel valen la mitad de puntos.', 'El nivell torna a començar i el joc el resol pas a pas. Pots aturar-lo i continuar tu quan vulguis. Amb ajuda no es guanyen estrelles, i les que guanyis després en aquest nivell valen la meitat de punts.', 'The level starts again and the game solves it step by step. You can stop it and take over whenever you like. You don’t win stars with help, and any stars you win later on this level are worth half the points.', 'Le niveau recommence et le jeu le résout pas à pas. Tu peux l’arrêter et continuer quand tu veux. Avec de l’aide, on ne gagne pas d’étoiles, et celles que tu gagnes ensuite dans ce niveau valent la moitié des points.'],
   ganaTodo: ['¡Los {0} niveles!', 'Els {0} nivells!', 'All {0} levels!', 'Les {0} niveaux !'],
   ganaDos: ['¡Los dos en casa!', 'Tots dos a casa!', 'Both home!', 'Tous les deux à la maison !'],
   gana: ['¡Nuez está en casa!', 'Nuez ja és a casa!', 'Nuez is home!', 'Nuez est à la maison !'],
@@ -215,7 +237,26 @@ const TEXTOS = {
   como3: ['Las cajas se empujan y tapan el agua. Las puertas giran al empujar un brazo de lado.', 'Les caixes s’empenyen i tapen l’aigua. Les portes giren quan n’empenys un braç de costat.', 'You can push crates, and they fill the water. Gates turn when you push an arm from the side.', 'Les caisses se poussent et bouchent l’eau. Les portes tournent quand tu pousses un bras de côté.'],
   como4: ['Si te atascas, usa Deshacer. También recupera lo hecho si empiezas de nuevo sin querer. Con Ver solución el juego te enseña cómo se hace.', 'Si t’encalles, fes servir Desfés. També recupera el que has fet si tornes a començar sense voler. Amb Mostra la solució el joc t’ensenya com es fa.', 'If you get stuck, use Undo. It also brings back your moves if you start again by accident. With Show solution, the game shows you how it’s done.', 'Si tu es bloqué, utilise Annuler. Ce bouton rétablit aussi ta partie si tu recommences sans le vouloir. Avec Voir la solution, le jeu te montre comment faire.'],
   como5: ['Cuantos menos pasos, más estrellas. Puedes dejar hasta dos niveles sin resolver y seguir adelante.', 'Com menys passos, més estrelles. Pots deixar fins a dos nivells sense resoldre i continuar endavant.', 'The fewer steps, the more stars. You can leave up to two levels unsolved and keep going.', 'Moins tu fais de pas, plus tu gagnes d’étoiles. Tu peux laisser jusqu’à deux niveaux non résolus et continuer.'],
+  como6: ['Cada estrella da 10 puntos, y 20 desde el nivel 26. Se gastan en la tienda de Nuez. Repetir un nivel solo suma si ganas más estrellas. En cada sección hay algo especial, que se desbloquea al tener todo lo demás.', 'Cada estrella dona 10 punts, i 20 a partir del nivell 26. Es gasten a la botiga de Nuez. Repetir un nivell només suma si guanyes més estrelles. A cada secció hi ha una cosa especial, que es desbloqueja quan tens tota la resta.', 'Each star gives 10 points, or 20 from level 26 on. Spend them in Nuez’s shop. Playing a level again only adds points if you win more stars. Each section has something special that unlocks when you have everything else in it.', 'Chaque étoile donne 10 points, et 20 à partir du niveau 26. Dépense-les dans la boutique de Nuez. Refaire un niveau ne rapporte que si tu gagnes plus d’étoiles. Chaque rayon a un article spécial, qui se débloque quand tu as tout le reste.'],
   teclas: ['Teclas: Z deshace, R empieza de nuevo y la barra espaciadora cambia de animal.', 'Tecles: Z desfà, R torna a començar i la barra espaiadora canvia d’animal.', 'Keys: Z undoes, R starts again and the space bar switches animals.', 'Touches : Z annule, R recommence et la barre d’espace change d’animal.'],
+
+  tienda: ['La tienda de Nuez', 'La botiga de Nuez', 'Nuez’s shop', 'La boutique de Nuez'],
+  secciones: ['Secciones de la tienda', 'Seccions de la botiga', 'Shop sections', 'Rayons de la boutique'],
+  puntos: ['puntos', 'punts', 'points', 'points'],
+  nPuntos: ['{0} puntos', '{0} punts', '{0} points', '{0} points'],
+  tienes: ['Tienes {0} puntos', 'Tens {0} punts', 'You have {0} points', 'Tu as {0} points'],
+  ganaPuntos: ['Ganas {0} puntos. Tienes {1}.', 'Guanyes {0} punts. En tens {1}.', 'You win {0} points. You have {1}.', 'Tu gagnes {0} points. Tu en as {1}.'],
+  sinPuntos: ['Este nivel ya te dio sus puntos. Con más estrellas, da más.', 'Aquest nivell ja et va donar els punts. Amb més estrelles, en dona més.', 'This level already gave you its points. More stars give more points.', 'Ce niveau t’a déjà donné ses points. Plus d’étoiles, plus de points.'],
+  asiVa: ['Así va Nuez', 'Així va Nuez', 'Nuez right now', 'Nuez en ce moment'],
+  elige: ['Toca algo para ver cómo le queda.', 'Toca una cosa per veure com li queda.', 'Tap something to try it on.', 'Touche un article pour l’essayer.'],
+  puesto: ['Puesto', 'Posat', 'Wearing', 'Porté'], tuyo: ['Ya es tuyo', 'Ja és teu', 'Yours', 'À toi'], cerradoEspecial: ['Especial: bloqueado', 'Especial: bloquejat', 'Special: locked', 'Spécial : bloqué'],
+  loLleva: ['Nuez lo lleva puesto.', 'Nuez ho porta posat.', 'Nuez is wearing it.', 'Nuez le porte.'],
+  yaTuyo: ['Ya es tuyo.', 'Ja és teu.', 'It’s already yours.', 'C’est déjà à toi.'],
+  yaAbierto: ['¡Especial desbloqueado!', 'Especial desbloquejat!', 'Special unlocked!', 'Article spécial débloqué !'],
+  poner: ['Poner', 'Posa', 'Put on', 'Mettre'], quitar: ['Quitar', 'Treu', 'Take off', 'Enlever'],
+  comprar: ['Comprar por {0} puntos', 'Compra per {0} punts', 'Buy for {0} points', 'Acheter pour {0} points'],
+  faltan: ['Cuesta {0} puntos. Te faltan {1}.', 'Costa {0} punts. Te’n falten {1}.', 'It costs {0} points. You need {1} more.', 'Prix : {0} points. Il t’en manque {1}.'],
+  comoAbrir: ['Se desbloquea al tener todo lo demás de esta sección. Cosas que te faltan: {0}.', 'Es desbloqueja quan tens tota la resta d’aquesta secció. Coses que et falten: {0}.', 'It unlocks when you have everything else in this section. Things still to get: {0}.', 'Il se débloque quand tu as tout le reste de ce rayon. Articles qui te manquent : {0}.'],
 
   version: ['Versión', 'Versió', 'Version', 'Version'],
   versionN: ['Versión {0}, del {1}.', 'Versió {0}. Data: {1}.', 'Version {0}, {1}.', 'Version {0} du {1}.'],
@@ -233,8 +274,8 @@ const TEXTOS = {
 
   privacidad: ['Privacidad', 'Privacitat', 'Privacy', 'Confidentialité'],
   priv1: ['El juego funciona sin internet. Solo se conecta si pulsas «Buscar versión nueva»: entonces consulta un archivo de la web del juego, sin enviar el nombre ni la partida. Como en cualquier visita a una web, el servicio que la aloja puede ver la dirección IP.', 'El joc funciona sense internet. Només es connecta si prems «Busca una versió nova»: aleshores consulta un fitxer del web del joc, sense enviar el nom ni la partida. Com en qualsevol visita a un web, el servei que l’allotja pot veure l’adreça IP.', 'The game works without internet. It only connects if you press “Look for a new version”: it then reads a file on the game’s website, without sending your name or your game. As with any visit to a website, the hosting service can see the IP address.', 'Le jeu fonctionne sans internet. Il ne se connecte que si tu appuies sur « Chercher une nouvelle version » : il consulte alors un fichier du site du jeu, sans envoyer le nom ni la partie. Comme pour toute visite d’un site, le service qui l’héberge peut voir l’adresse IP.'],
-  priv2: ['No tiene anuncios, ni cookies, ni compras, ni enlaces a webs de otros.', 'No té anuncis, ni galetes, ni compres, ni enllaços a webs d’altres.', 'It has no ads, no cookies, no purchases and no links to other people’s websites.', 'Il n’a ni publicités, ni cookies, ni achats, ni liens vers les sites d’autres personnes.'],
-  priv3: ['Guarda en este navegador el nombre o apodo, el color, el idioma, los niveles hechos y la partida a medias. No se envía a nadie.', 'Desa en aquest navegador el nom o sobrenom, el color, l’idioma, els nivells fets i la partida a mitges. No s’envia a ningú.', 'It saves the name or nickname, the colour, the language, the levels done and the unfinished game in this browser. Nothing is sent to anyone.', 'Il enregistre dans ce navigateur le prénom ou surnom, la couleur, la langue, les niveaux réussis et la partie en cours. Rien n’est envoyé à personne.'],
+  priv2: ['No tiene anuncios, ni cookies, ni compras con dinero, ni enlaces a webs de otros.', 'No té anuncis, ni galetes, ni compres amb diners, ni enllaços a webs d’altres.', 'It has no ads, no cookies, no real-money purchases and no links to other people’s websites.', 'Il n’a ni publicités, ni cookies, ni achats avec de l’argent, ni liens vers les sites d’autres personnes.'],
+  priv3: ['Guarda en este navegador el nombre o apodo, el color, el idioma, los niveles hechos, si has visto su solución, las cosas de la tienda y la partida a medias. No se envía a nadie.', 'Desa en aquest navegador el nom o sobrenom, el color, l’idioma, els nivells fets, si n’has vist la solució, les coses de la botiga i la partida a mitges. No s’envia a ningú.', 'It saves the name or nickname, the colour, the language, the levels done, whether you saw their solution, the things from the shop and the unfinished game in this browser. Nothing is sent to anyone.', 'Il enregistre dans ce navigateur le prénom ou surnom, la couleur, la langue, les niveaux réussis, si tu as vu leur solution, les articles de la boutique et la partie en cours. Rien n’est envoyé à personne.'],
   priv4: ['Usa un apodo, mejor que tu nombre completo. Quien use este mismo navegador puede ver los jugadores.', 'Fes servir un sobrenom, millor que el teu nom complet. Qui faci servir aquest mateix navegador pot veure els jugadors.', 'Use a nickname rather than your full name. Anyone who uses this same browser can see the players.', 'Utilise un surnom plutôt que ton nom complet. Toute personne qui utilise ce même navigateur peut voir les joueurs.'],
   priv5: ['Para borrar tus datos, borra el jugador. Si se limpian los datos del navegador, las partidas se pierden: guarda una copia en un archivo.', 'Per esborrar les teves dades, esborra el jugador. Si es netegen les dades del navegador, les partides es perden: desa’n una còpia en un fitxer.', 'To delete your data, delete the player. If the browser’s data is cleared, the games are lost: save a copy to a file.', 'Pour effacer tes données, supprime le joueur. Si les données du navigateur sont effacées, les parties sont perdues : enregistre une copie dans un fichier.'],
   priv6: ['Si abres el juego desde una web, el servicio que la aloja puede registrar datos técnicos de la visita, como la dirección IP. Si lo descargas y lo abres desde tu ordenador, solo al buscar una versión nueva.', 'Si obres el joc des d’un web, el servei que l’allotja pot registrar dades tècniques de la visita, com l’adreça IP. Si el baixes i l’obres des del teu ordinador, només en buscar una versió nova.', 'If you open the game from a website, the hosting service may record technical data about the visit, such as the IP address. If you download it and open it on your computer, this only happens when you look for a new version.', 'Si tu ouvres le jeu depuis un site, le service qui l’héberge peut enregistrer des données techniques de la visite, comme l’adresse IP. Si tu le télécharges et l’ouvres sur ton ordinateur, cela n’arrive que lorsque tu cherches une nouvelle version.'],
@@ -543,6 +584,81 @@ const Dibujos = (() => {
   return { fondo, caja, balsa, brazos, poste, nuez, pincho, PELOS };
 })();
 
+// La tienda de Nuez: qué se vende, cuánto cuesta y cómo se dibuja puesto. Solo se paga con puntos del juego, nunca con dinero.
+// No cambiar los id: están en las partidas guardadas. En cada sección, la última cosa es la especial: se desbloquea al tener las demás.
+const Tienda = (() => {
+  const T = '#17203f', L = `stroke="${T}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"`;
+  const PRECIOS = [30, 40, 50, 60, 70, 130]; // en este orden dentro de cada sección
+  const ojos = f => f(38) + f(62), pies = f => f(40) + f(64);
+  const estrella = (x, y, r, c, linea = L) => `<path d="M${Array.from({ length: 10 }, (_, i) => { const a = Math.PI * (i / 5 - .5), q = i % 2 ? r * .48 : r; return (x + q * Math.cos(a)).toFixed(1) + ' ' + (y + q * Math.sin(a)).toFixed(1); }).join('L')}z" fill="${c}" ${linea}/>`;
+  const brillo = (x, y, r) => `<path d="M${x} ${y - r}Q${x} ${y} ${x + r} ${y}Q${x} ${y} ${x} ${y + r}Q${x} ${y} ${x - r} ${y}Q${x} ${y} ${x} ${y - r}z" fill="#fff" stroke="${T}" stroke-width="1.5"/>`;
+  const ARCO = ['#e5432b', '#ff922b', '#ffc931', '#37b24d', '#339af0', '#7048e8'];
+  const PELO = '#5a2f16';
+
+  // Cada cosa: [id, [castellano, catalán, inglés, francés], dibujo por delante, dibujo por detrás].
+  // Nuez mide 100 de lado: la cabeza va de 23 a 77 y de 16 a 64, los ojos están a la altura 42 y los pies, a la 94.
+  const SECCIONES = [
+    { id: 'pelo', nombre: ['Peinados', 'Pentinats', 'Hairstyles', 'Coiffures'], cosas: [
+      ['flequillo', ['Flequillo', 'Serrell', 'Fringe', 'Frange'], `<path d="M25 33Q26 11 50 11T75 33Q68 24 63 31Q58 22 51 31Q44 22 38 31Q32 24 25 33z" fill="${PELO}" ${L}/>`],
+      ['rizos', ['Rizos', 'Rínxols', 'Curls', 'Boucles'], `<g fill="#c2571f" ${L}><circle cx="29" cy="25" r="9"/><circle cx="71" cy="25" r="9"/><circle cx="39" cy="15" r="10"/><circle cx="61" cy="15" r="10"/><circle cx="50" cy="20" r="10"/></g><path d="M36 15q3-4 6 0M58 15q3-4 6 0M47 20q3-4 6 0" fill="none" stroke="#ffd9a8" stroke-width="3" stroke-linecap="round"/>`],
+      ['cresta', ['Cresta', 'Cresta', 'Mohican', 'Crête'], `<path d="M38 26L33 4 43 12 46-8 53 9 63-5 61 13 70 6 62 26Q50 20 38 26z" fill="#37b24d" ${L}/><path d="M46 18l1-10M54 18l3-9" stroke="#b2f2bb" stroke-width="3" stroke-linecap="round"/>`],
+      ['coletas', ['Coletas', 'Cuetes', 'Pigtails', 'Couettes'], `<g fill="#ffc931" ${L}><path d="M27 32Q28 12 50 12T73 32Q62 20 50 21T27 32z"/><path d="M22 34Q4 34 5 60Q12 54 16 62Q26 50 24 38zM78 34Q96 34 95 60Q88 54 84 62Q74 50 76 38z"/></g><g fill="#e64980" ${L}><circle cx="23" cy="34" r="5"/><circle cx="77" cy="34" r="5"/></g>`],
+      ['mono', ['Moño con lazo', 'Monyo amb llaç', 'Bun with a bow', 'Chignon à nœud'], `<circle cx="50" cy="2" r="13" fill="${PELO}" ${L}/><path d="M42 1q8-8 15 0M44 7q6-5 11 0" fill="none" stroke="#a8683c" stroke-width="3" stroke-linecap="round"/><path d="M26 32Q28 13 50 13T74 32Q62 19 50 20T26 32z" fill="${PELO}" ${L}/><path d="M50 14L35 7V22zM50 14L65 7V22z" fill="#339af0" ${L}/><circle cx="50" cy="14" r="4" fill="#fff" ${L}/>`],
+      ['arcoiris', ['Melena arcoíris', 'Cabellera arc de Sant Martí', 'Rainbow mane', 'Crinière arc-en-ciel'],
+        [T, ''].map(borde => [-1, 1].map(l => ARCO.map((c, i) => `<path d="M${50 + l * 2} ${22 - i * 4.6}Q${50 + l * (23 + i * 4.6)} ${20 - i * 4.6} ${50 + l * (25 + i * 4.6)} ${46 - i}T${50 + l * (24 + i * 5)} ${82 - i * 2}" fill="none" stroke="${borde || c}" stroke-width="${borde ? 11 : 5.6}" stroke-linecap="round"/>`).join('')).join('')).join('') + brillo(88, 6, 10) + brillo(10, 10, 8) + brillo(95, 62, 8)]
+    ] },
+    { id: 'gorro', nombre: ['Gorros', 'Barrets', 'Hats', 'Chapeaux'], cosas: [
+      ['gorra', ['Gorra', 'Gorra', 'Cap', 'Casquette'], `<path d="M27 23Q28-3 51-3T75 23z" fill="#339af0" ${L}/><path d="M60 17Q88 14 93 25Q80 29 62 25H27Q26 20 28 18z" fill="#1c5fb0" ${L}/><circle cx="51" cy="-3" r="4" fill="#fff" ${L}/><path d="M42 11h18" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`],
+      ['lana', ['Gorro de lana', 'Gorro de llana', 'Woolly hat', 'Bonnet de laine'], `<path d="M26 20Q28-6 50-6T74 20z" fill="#e5432b" ${L}/><path d="M31 9L38 3 45 9 52 3 59 9 66 3 70 9" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><rect x="22" y="15" width="56" height="13" rx="6" fill="#fff4d2" ${L}/><circle cx="50" cy="-8" r="8" fill="#fff4d2" ${L}/>`],
+      ['paja', ['Sombrero de paja', 'Barret de palla', 'Straw hat', 'Chapeau de paille'], `<ellipse cx="50" cy="20" rx="43" ry="9" fill="#ffd86b" ${L}/><path d="M30 18Q30-6 50-6T70 18Q50 25 30 18z" fill="#ffd86b" ${L}/><path d="M30 12Q50 19 70 12V18Q50 25 30 18z" fill="#e5432b" ${L}/><path d="M42-1v8M50-2v10M58-1v8" stroke="#d99a1d" stroke-width="3" stroke-linecap="round"/>`],
+      ['pirata', ['Sombrero pirata', 'Barret de pirata', 'Pirate hat', 'Chapeau de pirate'], `<path d="M14 23Q16 6 30 4Q38-11 50-11T70 4Q84 6 86 23Q50 10 14 23z" fill="#343a5c" ${L}/><path d="M19 18Q50 5 81 18" fill="none" stroke="#ffc931" stroke-width="3"/><circle cx="50" cy="-1" r="6" fill="#fff"/><path d="M47 3h6v4h-6z" fill="#fff"/><circle cx="47.6" cy="-1" r="1.7" fill="${T}"/><circle cx="52.4" cy="-1" r="1.7" fill="${T}"/>`],
+      ['mago', ['Sombrero de maga', 'Barret de maga', 'Wizard hat', 'Chapeau de magie'], `<path d="M28 21L46-6Q50-13 63-12Q57-7 60 0L73 21Q50 28 28 21z" fill="#5f3dc4" ${L}/><ellipse cx="50" cy="21" rx="38" ry="7" fill="#5f3dc4" ${L}/>${estrella(50, 9, 7, '#ffc931', '')}${estrella(40, 15, 3.5, '#fff', '')}${estrella(61, 14, 3.5, '#fff', '')}`],
+      ['corona', ['Corona real', 'Corona reial', 'Royal crown', 'Couronne royale'], `<path d="M27 23L20-5 36 6 50-13 64 6 80-5 73 23Q50 29 27 23z" fill="#ffc931" ${L}/><path d="M29 16Q50 22 71 16" fill="none" stroke="#fff3bf" stroke-width="4"/><g ${L}><circle cx="20" cy="-5" r="5" fill="#339af0"/><circle cx="80" cy="-5" r="5" fill="#339af0"/><circle cx="50" cy="-13" r="6" fill="#e5432b"/><path d="M50 1l7 8-7 8-7-8z" fill="#e64980"/></g><circle cx="34" cy="13" r="3.4" fill="#37b24d"/><circle cx="66" cy="13" r="3.4" fill="#37b24d"/>${brillo(91, 8, 9)}${brillo(9, 11, 8)}`]
+    ] },
+    { id: 'gafas', nombre: ['Gafas', 'Ulleres', 'Glasses', 'Lunettes'], cosas: [
+      ['redondas', ['Gafas redondas', 'Ulleres rodones', 'Round glasses', 'Lunettes rondes'], `<path d="M48 41h4M28 40l-5-3M72 40l5-3" ${L}/>` + ojos(x => `<circle cx="${x}" cy="42" r="10.5" fill="#fff" fill-opacity=".35" stroke="${T}" stroke-width="4"/>`)],
+      ['sol', ['Gafas de sol', 'Ulleres de sol', 'Sunglasses', 'Lunettes de soleil'], `<path d="M23 35H77" ${L}/>` + ojos(x => `<path d="M${x - 11} 35h22v7q0 10-11 10t-11-10z" fill="#343a5c" ${L}/><path d="M${x - 5} 40l5 5" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`)],
+      ['corazon', ['Gafas de corazón', 'Ulleres de cor', 'Heart glasses', 'Lunettes cœur'], `<path d="M47 40h6" ${L}/>` + ojos(x => `<path d="M${x} 55L${x - 11} 43Q${x - 13} 32 ${x - 5} 32Q${x} 32 ${x} 37Q${x} 32 ${x + 5} 32Q${x + 13} 32 ${x + 11} 43z" fill="#e64980" ${L}/><path d="M${x - 6} 38v3" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`)],
+      ['buceo', ['Gafas de buceo', 'Ulleres de busseig', 'Diving mask', 'Masque de plongée'], `<path d="M23 38h6M71 38h6" stroke="${T}" stroke-width="8"/><rect x="26" y="29" width="48" height="25" rx="11" fill="#ffc931" ${L}/><rect x="31" y="33" width="38" height="17" rx="7" fill="#c5f0ff" stroke="${T}" stroke-width="3"/><circle cx="41" cy="42" r="5" fill="${T}"/><circle cx="59" cy="42" r="5" fill="${T}"/><path d="M78 52V20Q78 12 86 12" fill="none" stroke="${T}" stroke-width="10" stroke-linecap="round"/><path d="M78 52V20Q78 12 86 12" fill="none" stroke="#e5432b" stroke-width="4" stroke-linecap="round"/>`],
+      ['antifaz', ['Antifaz', 'Antifaç', 'Mask', 'Loup'], `<path fill-rule="evenodd" d="M22 34Q36 26 50 34Q64 26 78 34Q78 54 62 54Q54 54 50 47Q46 54 38 54Q22 54 22 34zM33 42a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0-13 0zM54 42a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0-13 0z" fill="#e5432b" ${L}/>`],
+      ['estrellas', ['Gafas de estrella', 'Ulleres d’estrella', 'Star glasses', 'Lunettes étoile'], `<path d="M46 41h8" ${L}/>` + ojos(x => estrella(x, 42, 16, '#ffc931', `stroke="${T}" stroke-width="3" stroke-linejoin="round"`) + estrella(x, 42, 9, '#7048e8', '') + `<path d="M${x - 3} 39l3 3" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`) + brillo(84, 26, 9) + brillo(15, 55, 7)]
+    ] },
+    { id: 'cuello', nombre: ['Cuello', 'Coll', 'Neck', 'Cou'], cosas: [
+      ['panuelo', ['Pañuelo', 'Mocador', 'Bandana', 'Foulard'], `<path d="M31 62Q52 72 73 62L70 69 53 87 35 69z" fill="#e5432b" ${L}/><g fill="#fff"><circle cx="45" cy="71" r="2.4"/><circle cx="60" cy="71" r="2.4"/><circle cx="53" cy="78" r="2.4"/></g>`],
+      ['pajarita', ['Pajarita', 'Corbatí', 'Bow tie', 'Nœud papillon'], `<path d="M52 69L34 60V79zM52 69L70 60V79z" fill="#339af0" ${L}/><circle cx="52" cy="69" r="5" fill="#1c5fb0" ${L}/>`],
+      ['bufanda', ['Bufanda', 'Bufanda', 'Scarf', 'Écharpe'], `<path d="M60 68L74 90 63 94 53 72z" fill="#37b24d" ${L}/><path d="M61 80l10-4" stroke="#fff4d2" stroke-width="5"/><path d="M28 60Q52 72 75 60Q79 68 73 72Q52 81 32 72Q25 68 28 60z" fill="#37b24d" ${L}/><path d="M40 67l-1 8M52 69v8M64 67l1 7" stroke="#fff4d2" stroke-width="5"/>`],
+      ['flores', ['Collar de flores', 'Collaret de flors', 'Flower garland', 'Collier de fleurs'], [[30, 64, '#e64980'], [38, 72, '#ffc931'], [48, 77, '#fff'], [58, 77, '#e64980'], [67, 71, '#ffc931'], [74, 63, '#fff']].map(([x, y, c]) => `<g fill="${c}" stroke="${T}" stroke-width="2.5"><circle cx="${x}" cy="${y - 4}" r="4"/><circle cx="${x + 4}" cy="${y}" r="4"/><circle cx="${x}" cy="${y + 4}" r="4"/><circle cx="${x - 4}" cy="${y}" r="4"/></g><circle cx="${x}" cy="${y}" r="3" fill="#d9702b"/>`).join('')],
+      ['medalla', ['Medalla', 'Medalla', 'Medal', 'Médaille'], `<path d="M36 62L52 78 68 62" fill="none" stroke="${T}" stroke-width="11" stroke-linejoin="round"/><path d="M36 62L52 78 68 62" fill="none" stroke="#339af0" stroke-width="5"/><circle cx="52" cy="82" r="10" fill="#ffc931" ${L}/>${estrella(52, 82, 5.5, '#fff', '')}`],
+      ['capa', ['Capa de estrellas', 'Capa d’estrelles', 'Starry cape', 'Cape étoilée'], `<path d="M30 61Q52 74 74 61L76 68Q52 82 28 68z" fill="#ffc931" ${L}/>${estrella(52, 70, 10, '#e5432b', `stroke="${T}" stroke-width="2.5" stroke-linejoin="round"`)}${brillo(95, 60, 8)}`,
+        `<path d="M32 56Q-2 68-7 99Q8 92 20 99Q34 92 52 99Q70 92 84 99Q96 92 108 99Q102 68 72 56z" fill="#3b2a9e" ${L}/><path d="M-3 93Q8 87 20 93Q34 87 52 93Q70 87 84 93Q96 87 104 93" fill="none" stroke="#ffc931" stroke-width="4"/>${estrella(86, 76, 6, '#ffc931', '')}${estrella(93, 87, 4, '#fff', '')}${estrella(8, 84, 5, '#ffc931', '')}`]
+    ] },
+    { id: 'zapatos', nombre: ['Zapatos', 'Sabates', 'Shoes', 'Chaussures'], cosas: [
+      ['deportivas', ['Deportivas', 'Vambes', 'Trainers', 'Baskets'], pies(x => `<path d="M${x - 10} 99V88Q${x - 4} 84 ${x + 1} 87Q${x + 3} 92 ${x + 12} 93V99z" fill="#339af0" ${L}/><path d="M${x - 9} 98H${x + 11}" stroke="#fff" stroke-width="3"/><path d="M${x - 3} 90l4 3" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`)],
+      ['agua', ['Botas de agua', 'Botes d’aigua', 'Wellies', 'Bottes de pluie'], pies(x => `<path d="M${x - 9} 99V80H${x + 4}V90Q${x + 12} 91 ${x + 12} 99z" fill="#ffc931" ${L}/><path d="M${x - 8} 84h11" stroke="#d98c00" stroke-width="4"/>`)],
+      ['conejo', ['Zapatillas de conejo', 'Sabatilles de conill', 'Bunny slippers', 'Chaussons lapin'], pies(x => `<path d="M${x - 4} 89Q${x - 10} 76 ${x - 4} 76T${x} 88M${x + 3} 88Q${x + 1} 76 ${x + 7} 76T${x + 6} 90" fill="#ffb3cf" ${L}/><ellipse cx="${x + 1}" cy="94" rx="12" ry="7" fill="#fff" ${L}/><circle cx="${x - 3}" cy="93" r="1.7" fill="${T}"/><circle cx="${x + 5}" cy="93" r="1.7" fill="${T}"/><circle cx="${x + 1}" cy="96" r="1.8" fill="#e64980"/>`)],
+      ['patines', ['Patines', 'Patins', 'Roller skates', 'Patins à roulettes'], pies(x => `<path d="M${x - 9} 94V79H${x + 3}V86Q${x + 11} 87 ${x + 11} 94z" fill="#e64980" ${L}/><path d="M${x - 4} 84h6" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="${x - 6}" cy="98" r="4" fill="#ffc931" ${L}/><circle cx="${x + 7}" cy="98" r="4" fill="#ffc931" ${L}/>`)],
+      ['aletas', ['Aletas', 'Aletes', 'Flippers', 'Palmes'], pies(x => `<path d="M${x - 5} 86H${x + 5}L${x + 13} 99Q${x + 6} 96 ${x} 100Q${x - 6} 96 ${x - 13} 99z" fill="#37b24d" ${L}/><path d="M${x - 2} 90l-4 6M${x + 2} 90l4 6" stroke="#b2f2bb" stroke-width="2.5" stroke-linecap="round"/>`)],
+      ['aladas', ['Botas aladas de oro', 'Botes alades d’or', 'Golden winged boots', 'Bottes ailées en or'], `<path d="M31 88Q14 90 9 74Q17 78 20 76Q12 73 12 65Q22 74 33 76zM73 88Q90 90 95 74Q87 78 84 76Q92 73 92 65Q82 74 71 76z" fill="#fff" ${L}/>` + pies(x => `<path d="M${x - 9} 99V78H${x + 5}V89Q${x + 13} 90 ${x + 13} 99z" fill="#ffc931" ${L}/><path d="M${x - 8} 82h12" stroke="#fff3bf" stroke-width="4"/><circle cx="${x - 2}" cy="90" r="3.2" fill="#e5432b"/>`) + brillo(101, 88, 7) + brillo(3, 92, 7)]
+    ] }
+  ];
+  const COSAS = {};
+  for (const s of SECCIONES) s.cosas = s.cosas.map(([id, nombre, delante, detras = ''], i) => COSAS[id] = { id, seccion: s.id, nombre, precio: PRECIOS[i], especial: i === s.cosas.length - 1, delante, detras });
+
+  // Las estrellas dan los puntos, así que repetir un nivel no suma nada si no se ganan más estrellas.
+  // Las que se ganan después de haber visto la solución de ese nivel valen la mitad. "visto" es cuántas había antes de verla.
+  const porEstrella = n => n < NIVELES.length / 2 ? 10 : 20;
+  const puntosNivel = (n, estrellas, visto) => porEstrella(n) * (visto === null || estrellas <= visto ? estrellas : visto + (estrellas - visto) / 2);
+  const gastado = j => j.ropa.reduce((t, id) => t + COSAS[id].precio, 0);
+  const abierta = (j, c) => !c.especial || SECCIONES.find(s => s.id === c.seccion).cosas.every(o => o.especial || j.ropa.includes(o.id));
+
+  // Nuez con lo que lleva puesto: { seccion: id }. El gorro va encima del pelo.
+  function nuez(color, puesto = {}) {
+    const lleva = ['zapatos', 'cuello', 'gafas', 'pelo', 'gorro'].map(s => COSAS[puesto[s]]).filter(Boolean);
+    return (COSAS[puesto.cuello]?.detras || '') + Dibujos.nuez(color) + lleva.map(c => c.delante).join('');
+  }
+  return { SECCIONES, COSAS, puntosNivel, gastado, abierta, nuez };
+})();
+
 // Jugadores y partidas. Todo se guarda en este navegador (localStorage) y nada sale del dispositivo.
 // No cambiar CLAVE ni el orden de los niveles: se perderían las partidas guardadas.
 const Partidas = (() => {
@@ -559,7 +675,11 @@ const Partidas = (() => {
     const mejor = Array.from({ length: TOTAL }, (_, i) => Array.isArray(j.mejor) ? entero(j.mejor[i], 0, 99999, null) : null);
     let sitio = null;
     if (j.sitio && typeof j.sitio === 'object' && typeof j.sitio.mov === 'string' && /^[URDLS]{0,5000}$/.test(j.sitio.mov) && entero(j.sitio.n, 0, TOTAL - 1, -1) >= 0) sitio = { n: j.sitio.n, mov: j.sitio.mov, ayuda: j.sitio.ayuda === true };
-    return { nombre, color: entero(j.color, 0, 5, 0), mejor, sitio };
+    // Lo que tenían las versiones anteriores a la tienda: un nivel hecho con ayuda (0) cuenta como solución vista.
+    const visto = mejor.map((p, i) => entero(Array.isArray(j.visto) ? j.visto[i] : null, 0, 2, p === 0 ? 0 : null));
+    const ropa = Object.keys(Tienda.COSAS).filter(id => Array.isArray(j.ropa) && j.ropa.includes(id)), puesto = {};
+    for (const { id: s } of Tienda.SECCIONES) { const id = ropa.find(id => id === j.puesto?.[s]); if (id && Tienda.COSAS[id].seccion === s) puesto[s] = id; }
+    return { nombre, color: entero(j.color, 0, 5, 0), mejor, sitio, visto, ropa, puesto };
   }
   function limpiar(d) {
     const jugadores = (Array.isArray(d?.jugadores) ? d.jugadores : []).slice(0, MAX).map(limpiarJugador).filter(Boolean);
@@ -626,6 +746,8 @@ const estrellas = (n, pasos) => pasos === null || pasos === 0 ? 0 : pasos <= Mat
 const hechos = j => j.mejor.filter(p => p !== null).length;
 const abierto = (j, n) => MUESTRA || j.mejor[n] !== null || n < hechos(j) + 3;
 const suma = j => j.mejor.reduce((t, p, n) => t + estrellas(n, p), 0);
+const puntos = j => j.mejor.reduce((t, p, n) => t + Tienda.puntosNivel(n, estrellas(n, p), j.visto[n]), 0);
+const saldo = j => Math.max(0, puntos(j) - Tienda.gastado(j));
 
 // ---------- Sonidos, hechos en el momento ----------
 let audio = null;
@@ -646,7 +768,7 @@ function suena(tipo) {
 // ---------- Pantallas ----------
 function ver(cual, color) {
   pararDemo(); soltar();
-  for (const p of ['jugadores', 'mapa', 'juego']) $('p-' + p).hidden = p !== cual;
+  for (const p of ['jugadores', 'mapa', 'tienda', 'juego']) $('p-' + p).hidden = p !== cual;
   document.body.style.background = color; scrollTo(0, 0);
 }
 function pregunta(titulo, texto, boton, hacer) {
@@ -654,15 +776,16 @@ function pregunta(titulo, texto, boton, hacer) {
   $('b-si').onclick = () => { $('v-pregunta').close(); hacer(); };
   $('v-pregunta').showModal();
 }
-const cara = (svg, color) => { svg.innerHTML = Dibujos.nuez(color); };
+const cara = (svg, j) => { svg.innerHTML = Tienda.nuez(j.color, j.puesto); };
+const moneda = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffc931" stroke="#17203f" stroke-width="2"/><path d="M7 11h10c0 4-3 6-5 7-2-1-5-3-5-7zM12 6c3 0 5 1.6 5 4H7c0-2.4 2-4 5-4z" fill="#9a5a24"/></svg>';
 
 function verJugadores() {
   const { jugadores } = Partidas.datos; $('quienes').hidden = !jugadores.length; $('error').textContent = Partidas.guardar() ? '' : T('noGuarda');
   $('lista').replaceChildren(...jugadores.map((j, i) => {
     const li = document.createElement('li');
-    li.innerHTML = '<button class="btn ficha"><svg viewBox="-6 -4 112 104" aria-hidden="true"></svg><span><b></b><small></small></span></button><button class="btn redondo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m-5-5l5 5 5-5M4 20h16" fill="none" stroke="#17203f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="btn redondo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15" fill="none" stroke="#17203f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+    li.innerHTML = '<button class="btn ficha"><svg viewBox="-14 -23 128 126" aria-hidden="true"></svg><span><b></b><small></small></span></button><button class="btn redondo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m-5-5l5 5 5-5M4 20h16" fill="none" stroke="#17203f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="btn redondo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15" fill="none" stroke="#17203f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
     const [jugar, copia, borrar] = li.children;
-    cara(jugar.querySelector('svg'), j.color); jugar.querySelector('b').textContent = j.nombre; jugar.querySelector('small').textContent = T('hechos', hechos(j), TOTAL);
+    cara(jugar.querySelector('svg'), j); jugar.querySelector('b').textContent = j.nombre; jugar.querySelector('small').textContent = T('hechos', hechos(j), TOTAL);
     jugar.onclick = () => { Partidas.elegir(i); verMapa(); };
     copia.setAttribute('aria-label', T('guardarDe', j.nombre)); copia.title = T('guardar'); copia.onclick = () => descargar(j);
     borrar.setAttribute('aria-label', T('borrarA', j.nombre)); borrar.title = T('borrar'); borrar.onclick = () => pregunta(T('borrarSeguro', j.nombre), T('borrarTexto'), T('borrar'), () => { Partidas.borrar(i); verJugadores(); });
@@ -670,7 +793,7 @@ function verJugadores() {
   }));
   const libre = [0, 1, 2, 3, 4, 5].find(c => !jugadores.some(j => j.color === c)) ?? 0;
   $('colores').innerHTML = Dibujos.PELOS.map((_, i) => `<label><input type="radio" name="color" value="${i}" aria-label="${T('colores').split('|')[i]}"${i === libre ? ' checked' : ''}><svg viewBox="-6 -4 112 104" aria-hidden="true">${Dibujos.nuez(i)}</svg></label>`).join('');
-  $('nombre').value = ''; cara($('logo'), 0); ver('jugadores', MUNDOS[0].fondo);
+  $('nombre').value = ''; cara($('logo'), { color: 0 }); ver('jugadores', MUNDOS[0].fondo);
 }
 function descargar(j) {
   const a = document.createElement('a'), u = URL.createObjectURL(new Blob([Partidas.aTexto(j)], { type: 'application/json' }));
@@ -689,8 +812,9 @@ $('archivo').onchange = async e => {
 
 function verMapa() {
   const j = Partidas.yo; if (!j) return verJugadores();
-  cara($('b-quien').querySelector('svg'), j.color); $('b-quien').querySelector('span').textContent = j.nombre;
-  $('total').innerHTML = `${T('hechos', hechos(j), TOTAL)}<br>${T('estrellas', suma(j))}`;
+  cara($('b-quien').querySelector('svg'), j); $('b-quien').querySelector('span').textContent = j.nombre;
+  $('total').innerHTML = `${T('hechos', hechos(j), TOTAL)} · ${T('estrellas', suma(j))}`;
+  $('b-tienda').innerHTML = `${moneda}<span>${saldo(j)}</span>`; $('b-tienda').setAttribute('aria-label', `${T('tienda')}. ${T('tienes', saldo(j))}`);
   const sigue = j.sitio && abierto(j, j.sitio.n) ? j.sitio.n : Math.max(0, j.mejor.indexOf(null));
   $('mundos').innerHTML = MUNDOS.map((m, w) => `<section class="mundo" style="--f:${m.fondo};--s:${m.suelo};--m:${m.cara}"><h2>${m.nombre[idioma]}</h2><div class="rejilla">${Array.from({ length: POR_MUNDO }, (_, k) => {
     const n = w * POR_MUNDO + k, si = abierto(j, n), p = j.mejor[n], e = estrellas(n, p);
@@ -701,6 +825,47 @@ function verMapa() {
 }
 $('mundos').onclick = e => { const b = e.target.closest('button'); if (b) empezar(+b.dataset.n); };
 $('b-quien').onclick = verJugadores;
+
+// ---------- Tienda ----------
+let seccion = Tienda.SECCIONES[0], elegida = null;
+const cosaPorId = id => Tienda.COSAS[id];
+function verTienda() {
+  elegida = null; ver('tienda', '#5a3a8e'); estante();
+}
+function estante() {
+  $('secciones').innerHTML = Tienda.SECCIONES.map(s => `<button data-s="${s.id}" aria-pressed="${s === seccion}">${s.nombre[idioma]}</button>`).join('');
+  $('estante').innerHTML = seccion.cosas.map(c => `<button data-c="${c.id}"${c.especial ? ' class="especial"' : ''}><svg viewBox="-14 -23 128 126" aria-hidden="true">${Tienda.nuez(Partidas.yo.color, { [c.seccion]: c.id })}</svg><b>${c.nombre[idioma]}</b><small></small></button>`).join('');
+  trato();
+}
+// Lo que cambia al elegir, comprar o ponerse algo.
+function trato() {
+  const j = Partidas.yo, c = elegida, suya = c && j.ropa.includes(c.id), puesta = c && j.puesto[c.seccion] === c.id;
+  $('saldo').innerHTML = `${moneda}<span>${saldo(j)}</span><span class="oculto">${T('puntos')}</span>`;
+  $('espejo').innerHTML = Tienda.nuez(j.color, c ? { ...j.puesto, [c.seccion]: c.id } : j.puesto);
+  for (const b of $('estante').children) {
+    const o = cosaPorId(b.dataset.c); b.setAttribute('aria-pressed', o === c);
+    b.lastChild.textContent = j.puesto[o.seccion] === o.id ? T('puesto') : j.ropa.includes(o.id) ? T('tuyo') : Tienda.abierta(j, o) ? T('nPuntos', o.precio) : T('cerradoEspecial');
+    b.classList.toggle('cerrada', !Tienda.abierta(j, o));
+  }
+  const di = (texto, boton, clase, hacer) => {
+    $('trato').innerHTML = '<h2></h2><p></p>'; $('trato').firstChild.textContent = c ? c.nombre[idioma] : T('asiVa'); $('trato').lastChild.textContent = texto;
+    if (!boton) return;
+    const b = document.createElement('button'); b.className = 'btn ' + clase; b.textContent = boton; b.onclick = () => { hacer(); Partidas.guardar(); trato(); $('trato').querySelector('button')?.focus({ preventScroll: true }); }; $('trato').append(b);
+  };
+  const poner = () => { j.puesto[c.seccion] = c.id; };
+  if (!c) di(T('elige'));
+  else if (puesta) di(T('loLleva'), T('quitar'), '', () => { delete j.puesto[c.seccion]; });
+  else if (suya) di(T('yaTuyo'), T('poner'), 'fuerte', poner);
+  else if (!Tienda.abierta(j, c)) di(T('comoAbrir', seccion.cosas.filter(o => !o.especial && !j.ropa.includes(o.id)).length));
+  else if (saldo(j) < c.precio) di(T('faltan', c.precio, c.precio - saldo(j)));
+  else di(c.especial ? T('yaAbierto') : '', T('comprar', c.precio), 'fuerte', () => {
+    if (j.ropa.includes(c.id) || !Tienda.abierta(j, c) || saldo(j) < c.precio) return;
+    j.ropa.push(c.id); poner(); suena('gana');
+  });
+}
+$('secciones').onclick = e => { const b = e.target.closest('button'); if (!b) return; seccion = Tienda.SECCIONES.find(s => s.id === b.dataset.s); elegida = null; estante(); $('secciones').querySelector('[aria-pressed=true]').focus({ preventScroll: true }); };
+$('estante').onclick = e => { const b = e.target.closest('button'); if (b) { elegida = cosaPorId(b.dataset.c); trato(); $('probador').scrollIntoView({ block: 'nearest' }); } };
+$('b-tienda').onclick = verTienda; $('b-detienda').onclick = verMapa;
 
 // ---------- Partida ----------
 let G = null; // { n, L, s, quien, pila, mov, ayuda, ... }
@@ -747,9 +912,11 @@ function apuntar() { const j = Partidas.yo; if (!j) return; j.sitio = { n: G.n, 
 
 function ganar() {
   G.fin = true; pararDemo(); soltar();
-  const j = Partidas.yo, n = G.n, pasos = G.ayuda ? 0 : G.mov.length, antes = j.mejor[n], e = estrellas(n, pasos);
+  const j = Partidas.yo, n = G.n, pasos = G.ayuda ? 0 : G.mov.length, antes = j.mejor[n], e = estrellas(n, pasos), tenia = puntos(j);
   if (antes === null || (pasos > 0 && (antes === 0 || pasos < antes))) j.mejor[n] = pasos;
   j.sitio = null; Partidas.guardar(); suena('gana');
+  const gana = puntos(j) - tenia; $('p-gana').hidden = G.ayuda;
+  $('p-gana').innerHTML = moneda + `<span>${gana ? T('ganaPuntos', gana, saldo(j)) : T('sinPuntos')}</span>`;
   $('t-gana').textContent = hechos(j) === TOTAL ? T('ganaTodo', TOTAL) : G.L.nj > 1 ? T('ganaDos') : T('gana');
   $('e-gana').innerHTML = [0, 1, 2].map(i => estrella(i < e)).join('');
   $('x-gana').textContent = G.ayuda ? T('ganaAyuda') : e === 3 ? T('ganaTres', G.mov.length) : T('ganaMenos', G.mov.length, Math.ceil(NIVELES[n].p * 1.1));
@@ -770,6 +937,7 @@ const reiniciar = () => { if (demo || G.fin) return; reponer(); pintar(); apunta
 
 // ---------- Ver solución ----------
 $('b-ayuda').onclick = () => pregunta(T('verPregunta'), T('verTexto'), T('solucion'), () => {
+  const j = Partidas.yo, e = estrellas(G.n, j.mejor[G.n]); if (e < 3) j.visto[G.n] ??= e;
   reponer(); G.ayuda = true; pintar(); demo = { i: 0, reloj: 0 }; mandos(); andarDemo();
 });
 function andarDemo() { demo.reloj = setInterval(() => { const c = NIVELES[G.n].s[demo.i++]; if (c) jugar(c, true); else pararDemo(); }, 420); $('b-pausa').textContent = T('pausa'); }
@@ -791,7 +959,7 @@ function montar(m) {
     balsas: L.agua.map(c => { const e = g('hunde', Dibujos.balsa); e.style.transform = lugar(c); return e; }),
     cajas: nivel.b.map(([, , a, l]) => g('va hunde', Dibujos.caja(a, l))),
     puertas: nivel.g.map(([x, y, b]) => { const e = g('', `<g class="gira">${Dibujos.brazos(b)}</g>${Dibujos.poste}`); e.style.transform = `translate(${x * 100 + 50}px,${y * 100 + 50}px)`; return e.firstChild; }),
-    animales: nivel.j.map((_, i) => g('va hunde', `<ellipse class="marca" cx="50" cy="86" rx="46" ry="16" fill="#ffc931" stroke="#17203f" stroke-width="5"/><g class="cuerpo">${i ? Dibujos.pincho : Dibujos.nuez(Partidas.yo.color)}</g>`))
+    animales: nivel.j.map((_, i) => g('va hunde', `<ellipse class="marca" cx="50" cy="86" rx="46" ry="16" fill="#ffc931" stroke="#17203f" stroke-width="5"/><g class="cuerpo">${i ? Dibujos.pincho : Tienda.nuez(Partidas.yo.color, Partidas.yo.puesto)}</g>`))
   };
 }
 const lugar = c => `translate(${c % G.L.w * 100}px,${Math.floor(c / G.L.w) * 100}px)`;
@@ -868,6 +1036,7 @@ function alCambiarIdioma() {
   botonSonido(); textoVersion();
   if (!$('p-juego').hidden) { rotulos(); pintar(); }
   else if (!$('p-mapa').hidden) verMapa();
+  else if (!$('p-tienda').hidden) verTienda();
   else { const f = $('nuevo'), nombre = $('nombre').value, color = new FormData(f).get('color'); verJugadores(); $('nombre').value = nombre; f.elements.color.value = color; }
 }
 
