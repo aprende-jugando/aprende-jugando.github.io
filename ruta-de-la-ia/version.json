@@ -1,24 +1,24 @@
 {
-  "numero": 10,
+  "numero": 11,
   "fecha": "2026-12-23",
   "novedades": [
     "Tienda: un artículo especial en cada sección. Se abre cuando tienes todos los demás.",
     "Puntos iguales en todos los juegos: 100 por una misión sin fallos; con fallos, 50 menos 5 por cada uno. La tienda es más barata y conservas lo que tenías.",
-    "Los botones «Seguir» se ven mejor."
+    "Arreglado: en «Burbujas secretas» las burbujas vuelven a subir."
   ],
   "novedades_ca": [
     "Botiga: un article especial a cada secció. S’obre quan tens tots els altres.",
     "Punts iguals a tots els jocs: 100 per una missió sense errors; amb errors, 50 menys 5 per cadascun. La botiga és més barata i conserves el que tenies.",
-    "Els botons «Continua» es veuen millor."
+    "Arreglat: les bombolles tornen a pujar a la missió de les bombolles secretes."
   ],
   "novedades_en": [
     "Shop: a special item in every section. It opens when you have all the others.",
     "Same points in all the games: 100 for a mission with no mistakes; with mistakes, 50 minus 5 for each one. The shop is cheaper and you keep what you had.",
-    "The “Continue” buttons are easier to see."
+    "Fixed: the bubbles float up again in the secret bubbles mission."
   ],
   "novedades_fr": [
     "Boutique : un objet spécial dans chaque rubrique. Il s’ouvre quand tu as tous les autres.",
     "Mêmes points dans tous les jeux : 100 pour une mission sans erreur ; avec des erreurs, 50 moins 5 pour chacune. La boutique est moins chère et tu gardes ce que tu avais.",
-    "Les boutons « Continuer » se voient mieux."
+    "Corrigé : les bulles remontent à nouveau dans la mission des bulles secrètes."
   ]
 }

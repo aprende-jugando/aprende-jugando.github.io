@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- Ruta de la IA, creado por Zibert. Se puede jugar, descargar y compartir gratis y sin cambios. Para modificarlo o ganar dinero con él hace falta permiso. -->
-<html lang="es"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rw9QCTX+bcmNCWviwMF5KjPXKvxSMfqT3w33c9d4gmE=' 'sha256-nCuQ7okYEZmpfajCalfH8WZhdluqJ2SXFQaCMjo7ldA=' 'sha256-JGL1ZBtdOU1utz4GTfbGnbjDDaYUS8B4fuXn5M0qpm4='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://aprende-jugando.github.io; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="es"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pemOGy5ICLgzs5IYLCWOez3mK/0YKp8XXuLZILRrumk=' 'sha256-nCuQ7okYEZmpfajCalfH8WZhdluqJ2SXFQaCMjo7ldA=' 'sha256-JGL1ZBtdOU1utz4GTfbGnbjDDaYUS8B4fuXn5M0qpm4='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://aprende-jugando.github.io; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ruta de la IA</title>
 <meta name="description" content="Juego gratuito para aprender a usar la inteligencia artificial, de 8 a 14 años y con un adulto. Sin registro ni anuncios.">
 <meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:site_name" content="Aplicaciones gratuitas">
@@ -1764,7 +1764,7 @@ textarea:focus-visible {
 #marca .baja {
   color: #c92a2a;
 }
-@keyframes sube {
+@keyframes asoma {
   from {
     transform: translateY(12px);
   }
@@ -1858,7 +1858,7 @@ textarea:focus-visible {
   display: inline-block;
 }
 #marca .nueva {
-  animation: sube 0.5s;
+  animation: asoma 0.5s;
 }
 @media (prefers-reduced-motion: reduce) {
   #marca .nueva {
@@ -1878,7 +1878,7 @@ textarea:focus-visible {
 #ageChip{position:fixed;right:12px;bottom:12px;z-index:9000;border:0;border-radius:99px;background:#1d1f3a;color:#fff;font:800 15px Nunito,sans-serif;padding:10px 16px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25)}
 </style>
 <script>
-const VERSION={"numero":10,"fecha":"2026-12-23","novedades":["Tienda: un artículo especial en cada sección. Se abre cuando tienes todos los demás.","Puntos iguales en todos los juegos: 100 por una misión sin fallos; con fallos, 50 menos 5 por cada uno. La tienda es más barata y conservas lo que tenías.","Los botones «Seguir» se ven mejor."],"novedades_ca":["Botiga: un article especial a cada secció. S’obre quan tens tots els altres.","Punts iguals a tots els jocs: 100 per una missió sense errors; amb errors, 50 menys 5 per cadascun. La botiga és més barata i conserves el que tenies.","Els botons «Continua» es veuen millor."],"novedades_en":["Shop: a special item in every section. It opens when you have all the others.","Same points in all the games: 100 for a mission with no mistakes; with mistakes, 50 minus 5 for each one. The shop is cheaper and you keep what you had.","The “Continue” buttons are easier to see."],"novedades_fr":["Boutique : un objet spécial dans chaque rubrique. Il s’ouvre quand tu as tous les autres.","Mêmes points dans tous les jeux : 100 pour une mission sans erreur ; avec des erreurs, 50 moins 5 pour chacune. La boutique est moins chère et tu gardes ce que tu avais.","Les boutons « Continuer » se voient mieux."]},DISPONIBLES=["es","ca","en","fr"];
+const VERSION={"numero":11,"fecha":"2026-12-23","novedades":["Tienda: un artículo especial en cada sección. Se abre cuando tienes todos los demás.","Puntos iguales en todos los juegos: 100 por una misión sin fallos; con fallos, 50 menos 5 por cada uno. La tienda es más barata y conservas lo que tenías.","Arreglado: en «Burbujas secretas» las burbujas vuelven a subir."],"novedades_ca":["Botiga: un article especial a cada secció. S’obre quan tens tots els altres.","Punts iguals a tots els jocs: 100 per una missió sense errors; amb errors, 50 menys 5 per cadascun. La botiga és més barata i conserves el que tenies.","Arreglat: les bombolles tornen a pujar a la missió de les bombolles secretes."],"novedades_en":["Shop: a special item in every section. It opens when you have all the others.","Same points in all the games: 100 for a mission with no mistakes; with mistakes, 50 minus 5 for each one. The shop is cheaper and you keep what you had.","Fixed: the bubbles float up again in the secret bubbles mission."],"novedades_fr":["Boutique : un objet spécial dans chaque rubrique. Il s’ouvre quand tu as tous les autres.","Mêmes points dans tous les jeux : 100 pour une mission sans erreur ; avec des erreurs, 50 moins 5 pour chacune. La boutique est moins chère et tu gardes ce que tu avais.","Corrigé : les bulles remontent à nouveau dans la mission des bulles secrètes."]},DISPONIBLES=["es","ca","en","fr"];
 // Con el juego descargado (file://), Chrome a veces pierde lo que se acaba de guardar si se recarga enseguida.
 // Por eso se lleva una copia en la sesión y, al volver, se repone.
 var MIAS = /^(rutaIA|tramoEdadIA|repasoIA)/;
