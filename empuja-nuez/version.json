@@ -1,7 +1,8 @@
 {
-  "numero": 2,
+  "numero": 3,
   "fecha": "2026-12-23",
   "novedades": [
+    "En el móvil, Empezar de nuevo queda lejos de las flechas. Si lo pulsas sin querer, Deshacer recupera lo que llevabas.",
     "Botón para buscar si hay una versión nueva. Es la única vez que el juego usa internet, y solo si lo pulsas."
   ]
 }

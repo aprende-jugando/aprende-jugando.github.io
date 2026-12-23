@@ -3,7 +3,7 @@
      Para modificarlo, venderlo o ganar dinero con él hace falta permiso.
      Este archivo se genera con fuente/construir.js: los cambios se hacen en la carpeta "fuente". -->
 <html lang="es"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vn3L/2ZA0qrB4c6Xn8NGDLgwQ1JWLM1uAfRahn8/Pbs='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src https://aprende-jugando.github.io/empuja-nuez/version.json; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ayG+WBViQAJytGwedHTVmVpzsmaBVZQUMaicFuM2/YM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src https://aprende-jugando.github.io/empuja-nuez/version.json; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1d6b4a">
 <title>¡Empuja, Nuez!</title>
 <meta name="description" content="Juego de puzles gratis: empuja cajas, gira puertas y lleva a la ardilla Nuez a su madriguera. 50 niveles, sin registro, sin anuncios y funciona sin internet.">
@@ -60,9 +60,12 @@ fieldset{border:0;padding:0;margin:0}#colores{display:grid;grid-template-columns
 #aviso{background:var(--papel);color:var(--tinta);border-radius:13px;padding:9px 16px;margin:0 14px;font-weight:600;font-size:17px;line-height:1.25;align-self:center;max-width:560px}#aviso:empty{display:none}
 #marco{flex:1;min-height:0;padding:10px;display:flex;touch-action:none}
 #tablero{width:100%;height:100%;display:block}
-#mandos{padding:0 14px max(14px,env(safe-area-inset-bottom));display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:center;width:100%;max-width:560px;margin:auto;flex:none}
+#mandos{padding:0 14px max(14px,env(safe-area-inset-bottom));display:grid;grid-template-columns:auto 1fr;gap:8px 32px;align-items:center;width:100%;max-width:560px;margin:auto;flex:none}
+/* Lo que borra lo hecho va lejos de las flechas; al lado solo hay botones sin peligro. */
+#extras{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}#extras .btn{min-height:40px;padding:4px 6px;font-size:17px;line-height:1.1}
 #pasos{grid-column:1/-1;text-align:center;font-weight:600}
 #cruz{display:grid;grid-template:repeat(3,54px)/repeat(3,54px)}#cruz button{border:3px solid var(--tinta);background:var(--sol);border-radius:14px;padding:0;display:grid;place-items:center;touch-action:none}#cruz button:active{background:#fff}
+#cruz button{position:relative}#cruz button::after{content:"";position:absolute;inset:-9px}
 #cruz button::before{content:"";width:22px;height:20px;background:var(--tinta);clip-path:polygon(50% 0,100% 100%,0 100%)}
 #cruz [data-d="0"]{grid-area:1/2}#cruz [data-d="3"]{grid-area:2/1}#cruz [data-d="3"]::before{rotate:-90deg}#cruz [data-d="1"]{grid-area:2/3}#cruz [data-d="1"]::before{rotate:90deg}#cruz [data-d="2"]{grid-area:3/2}#cruz [data-d="2"]::before{rotate:180deg}
 #acciones,#demo{display:grid;gap:9px}#acciones .btn,#demo .btn{min-height:40px;padding:4px 6px;font-size:17px;line-height:1.1}#demo p{font-weight:700}
@@ -71,10 +74,12 @@ fieldset{border:0;padding:0;margin:0}#colores{display:grid;grid-template-columns
 @media(prefers-reduced-motion:reduce){.va,.gira,.hunde,body{transition:none}}
 @media(min-aspect-ratio:1/1){
  #p-juego{display:grid;grid-template:auto auto minmax(0,1fr)/minmax(0,1fr) auto}#p-juego .barra{grid-column:1/-1}#aviso{grid-column:1/-1;justify-self:center}
- #mandos{width:250px;grid-template-columns:1fr;gap:14px;justify-items:center;align-content:center;margin:0;padding:0 24px 14px 0}#acciones,#demo{width:100%}
+ #mandos{width:250px;grid-template-columns:1fr;gap:14px;justify-items:center;align-content:center;margin:0;padding:0 24px 14px 0}#acciones,#demo,#extras{width:100%}#extras{order:3;grid-template-columns:1fr;margin-top:14px}
 }
-@media(min-aspect-ratio:1/1) and (max-height:560px){#mandos{width:380px;grid-template-columns:auto 1fr;gap:6px 14px;padding-right:14px}#cruz{grid-template:repeat(3,48px)/repeat(3,48px)}.barra{padding-block:6px}}
-@media(max-height:620px) and (max-aspect-ratio:1/1){#cruz{grid-template:repeat(3,46px)/repeat(3,46px)}#acciones{gap:6px}#acciones .btn{min-height:36px}.barra{padding-block:7px}}
+@media(min-aspect-ratio:1/1) and (max-height:560px){#mandos{width:380px;grid-template-columns:auto 1fr;gap:8px 26px;padding-right:14px}#extras{order:0;grid-template-columns:1fr 1fr;margin:0}#cruz{grid-template:repeat(3,48px)/repeat(3,48px)}.barra{padding-block:6px}}
+@media(max-height:620px) and (max-aspect-ratio:1/1){#cruz{grid-template:repeat(3,46px)/repeat(3,46px)}#acciones{gap:9px}#extras .btn{min-height:36px;font-size:16px}.barra{padding-block:7px}}
+/* En móviles bajos, el aviso se quita al empezar a mover y el tablero crece. */
+@media(max-height:700px) and (max-aspect-ratio:1/1){.empezado #aviso{display:none}}
 @media(max-width:700px){#p-jugadores{grid-template-columns:1fr}}
 
 dialog{border:4px solid var(--tinta);border-radius:22px;background:var(--papel);color:var(--tinta);max-width:min(560px,calc(100vw - 28px));padding:24px;max-height:calc(100dvh - 28px);overflow:auto}
@@ -106,9 +111,10 @@ dialog :focus-visible{outline-color:#1f49c9;box-shadow:none}
   <p id="aviso" role="status"></p>
   <div id="marco"><svg id="tablero" role="img"></svg></div>
   <div id="mandos">
+    <div id="extras"><button class="btn" id="b-reiniciar">Empezar de nuevo</button><button class="btn" id="b-ayuda">Ver solución</button></div>
     <p id="pasos"></p>
     <div id="cruz" role="group" aria-label="Mover"><button data-d="0" aria-label="Arriba"></button><button data-d="3" aria-label="Izquierda"></button><button data-d="1" aria-label="Derecha"></button><button data-d="2" aria-label="Abajo"></button></div>
-    <div id="acciones"><button class="btn fuerte" id="b-cambiar">Cambiar</button><button class="btn" id="b-deshacer">Deshacer</button><button class="btn" id="b-reiniciar">Empezar de nuevo</button><button class="btn" id="b-ayuda">Ver solución</button></div>
+    <div id="acciones"><button class="btn fuerte" id="b-cambiar">Cambiar</button><button class="btn" id="b-deshacer">Deshacer</button></div>
     <div id="demo" hidden><p>Mira cómo se hace.</p><button class="btn" id="b-pausa">Pausa</button><button class="btn fuerte" id="b-sigo">Sigo yo</button></div>
   </div>
   <p id="voz" class="oculto" aria-live="polite"></p>
@@ -117,7 +123,7 @@ dialog :focus-visible{outline-color:#1f49c9;box-shadow:none}
 <dialog id="v-gana" aria-labelledby="t-gana"><h2 id="t-gana"></h2><p class="estrellas" id="e-gana"></p><p id="x-gana"></p><div class="fila"><button class="btn fuerte" id="b-siguiente">Siguiente nivel</button><button class="btn" id="b-repetir">Repetir</button><button class="btn" id="b-amapa">Niveles</button></div></dialog>
 <dialog id="v-pregunta" aria-labelledby="t-pregunta"><h2 id="t-pregunta"></h2><p id="x-pregunta"></p><div class="fila"><button class="btn fuerte" id="b-si"></button><button class="btn" data-cierra>Cancelar</button></div></dialog>
 <dialog id="v-info" aria-labelledby="t-info"><h2 id="t-info">Cómo se juega</h2>
-  <ul><li>Lleva a Nuez hasta la madriguera, que tiene una bellota en la puerta.</li><li>Muévete con las flechas del teclado, con los botones o deslizando el dedo sobre el tablero.</li><li>Las cajas se empujan y tapan el agua. Las puertas giran al empujar un brazo de lado.</li><li>Si te atascas, usa Deshacer. Con Ver solución el juego te enseña cómo se hace.</li><li>Cuantos menos pasos, más estrellas. Puedes dejar hasta dos niveles sin resolver y seguir adelante.</li></ul>
+  <ul><li>Lleva a Nuez hasta la madriguera, que tiene una bellota en la puerta.</li><li>Muévete con las flechas del teclado, con los botones o deslizando el dedo sobre el tablero.</li><li>Las cajas se empujan y tapan el agua. Las puertas giran al empujar un brazo de lado.</li><li>Si te atascas, usa Deshacer. También recupera lo hecho si empiezas de nuevo sin querer. Con Ver solución el juego te enseña cómo se hace.</li><li>Cuantos menos pasos, más estrellas. Puedes dejar hasta dos niveles sin resolver y seguir adelante.</li></ul>
   <p>Teclas: Z deshace, R empieza de nuevo y la barra espaciadora cambia de animal.</p>
   <h2>Versión</h2><p id="n-version"></p><p><button class="btn" id="b-version">Buscar versión nueva</button></p><div id="r-version" role="status"></div>
   <h2>Privacidad</h2>
@@ -127,7 +133,7 @@ dialog :focus-visible{outline-color:#1f49c9;box-shadow:none}
 <noscript>Este juego necesita JavaScript para funcionar.</noscript>
 <script>
 "use strict";
-const MUESTRA = false, VERSION = {"numero":2,"fecha":"2026-12-23"};
+const MUESTRA = false, VERSION = {"numero":3,"fecha":"2026-12-23"};
 // Reglas del juego. Las usan la pantalla, el generador de niveles y el comprobador:
 // así, lo que se comprueba es exactamente lo que se juega.
 //
@@ -560,7 +566,9 @@ function empezar(n) {
   $('nivel').textContent = `Nivel ${n + 1} · ${m.nombre}`; $('aviso').textContent = AVISOS[`${Math.floor(n / POR_MUNDO) + 1}.${n % POR_MUNDO + 1}`] || '';
   $('b-cambiar').hidden = L.nj < 2; pintar(true); apuntar();
 }
-const reponer = () => { Object.assign(G, { s: G.L.inicio, quien: 0, pila: [], mov: '', ayuda: false, fin: false }); G.angulo.fill(0); G.mira.fill(1); };
+// Al empezar de nuevo se guarda lo hecho, por si ha sido sin querer: Deshacer lo recupera.
+const reponer = () => { if (G.mov && !G.fin) { const { s, quien, pila, mov, ayuda } = G; G.recupera = { s, quien, pila, mov, ayuda, angulo: [...G.angulo], mira: [...G.mira] }; }
+  if (G.fin) G.recupera = null; Object.assign(G, { s: G.L.inicio, quien: 0, pila: [], mov: '', ayuda: false, fin: false }); G.angulo.fill(0); G.mira.fill(1); };
 
 // Hace una jugada (U R D L o S) sobre el estado, sin dibujar.
 function paso(c) {
@@ -601,7 +609,11 @@ $('b-repetir').onclick = () => { $('v-gana').close(); reponer(); pintar(true); a
 $('b-amapa').onclick = () => { $('v-gana').close(); verMapa(); };
 $('v-gana').oncancel = e => { e.preventDefault(); $('b-amapa').click(); };
 
-const deshacer = () => { if (demo || G.fin || !G.pila.length) return; Object.assign(G, G.pila.pop()); G.mov = G.mov.slice(0, -1); pintar(); apuntar(); };
+const deshacer = () => { if (demo || G.fin) return;
+  if (G.pila.length) { Object.assign(G, G.pila.pop()); G.mov = G.mov.slice(0, -1); }
+  else if (G.recupera) { Object.assign(G, G.recupera, { recupera: null }); $('voz').textContent = 'Partida recuperada.'; } else return;
+  pintar(); apuntar();
+};
 const reiniciar = () => { if (demo || G.fin) return; reponer(); pintar(); apuntar(); };
 
 // ---------- Ver solución ----------
@@ -610,7 +622,7 @@ $('b-ayuda').onclick = () => pregunta('¿Ver la solución?', 'El nivel empieza d
 });
 function andarDemo() { demo.reloj = setInterval(() => { const c = NIVELES[G.n].s[demo.i++]; if (c) jugar(c, true); else pararDemo(); }, 420); $('b-pausa').textContent = 'Pausa'; }
 function pararDemo() { if (demo) clearInterval(demo.reloj); demo = null; mandos(); }
-function mandos() { $('demo').hidden = !demo; $('acciones').hidden = $('cruz').hidden = !!demo; }
+function mandos() { $('demo').hidden = !demo; $('acciones').hidden = $('extras').hidden = $('cruz').hidden = !!demo; }
 $('b-pausa').onclick = () => { if (!demo) return; if (demo.reloj) { clearInterval(demo.reloj); demo.reloj = 0; $('b-pausa').textContent = 'Continuar'; } else andarDemo(); };
 $('b-sigo').onclick = () => pararDemo();
 
@@ -645,9 +657,10 @@ function pintar(deGolpe) {
     e.querySelector('.cuerpo').setAttribute('transform', G.mira[i] < 0 ? 'translate(100 0) scale(-1 1)' : '');
   });
   if (deGolpe) { t.getBoundingClientRect(); requestAnimationFrame(() => t.classList.remove('quieto')); }
+  $('p-juego').classList.toggle('empezado', !!(G.mov || G.recupera));
   const mejor = Partidas.yo.mejor[G.n];
-  $('pasos').textContent = `${G.mov.length} pasos` + (mejor ? ` · tu mejor: ${mejor}` : '');
-  $('b-deshacer').disabled = !G.pila.length; $('b-cambiar').disabled = L.nj < 2 || s[1 - G.quien] === Motor.FUERA;
+  $('pasos').textContent = !G.mov && G.recupera ? 'Deshacer recupera lo que llevabas.' : `${G.mov.length} pasos` + (mejor ? ` · tu mejor: ${mejor}` : '');
+  $('b-deshacer').disabled = !G.pila.length && !G.recupera; $('b-reiniciar').disabled = !G.mov; $('b-cambiar').disabled = L.nj < 2 || s[1 - G.quien] === Motor.FUERA;
   t.setAttribute('aria-label', describir());
 }
 function describir() {
