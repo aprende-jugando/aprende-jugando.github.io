@@ -5,9 +5,10 @@ Herramientas gratuitas que se abren en el navegador, sin registro.
 Web: https://aprende-jugando.github.io/
 
 - **Ruta de la IA**: juego para aprender a usar la inteligencia artificial, de 8 a 14 años, con un adulto.
+- **¡Empuja, Nuez!**: juego de puzles de 50 niveles.
 
 Creado por Zibert.
 
-## Qué se puede hacer con el juego
+## Qué se puede hacer con los juegos
 
-Se puede jugar, descargar y compartir gratis y sin cambios, diciendo que lo ha creado Zibert. Para modificarlo o ganar dinero con él hace falta su permiso. Condiciones completas en [LICENSE](LICENSE).
+Se pueden jugar, descargar y compartir gratis y sin cambios, diciendo que los ha creado Zibert. Para modificarlos o ganar dinero con ellos hace falta su permiso. Condiciones completas: [Ruta de la IA](LICENSE) y [¡Empuja, Nuez!](empuja-nuez/LICENSE).

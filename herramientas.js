@@ -21,5 +21,21 @@ const HERRAMIENTAS = [
       ["Si la descargas", "Es un solo archivo. Ábrelo con doble clic en el ordenador; el juego va sin internet; las webs de los talleres, no"],
       ["Qué guarda", "El apodo, el dibujo, la edad elegida, el idioma, el avance, los puntos, lo que se compra con ellos (sin dinero real) y lo que se escribe en el juego, solo en el navegador del dispositivo. La partida se puede guardar en un archivo para seguir en otro"]
     ]
+  },
+  {
+    nombre: "¡Empuja, Nuez!",
+    tema: "Jugar",
+    enlace: "empuja-nuez/index.html",
+    descarga: "Empuja Nuez.html",
+    autor: "Zibert",
+    resumen: "Un juego de puzles: empuja cajas, tapa el agua y gira puertas para llevar a la ardilla Nuez a su madriguera.",
+    datos: [
+      ["Cómo es", "50 niveles en diez mundos, de fácil a difícil. Si te atascas, el juego te enseña la solución"],
+      ["Idioma", "Español"],
+      ["Internet", "No hace falta. Es un solo archivo: descárgalo y ábrelo con doble clic en el ordenador"],
+      ["Jugadores", "Hasta 12 en el mismo dispositivo, cada uno con su partida"],
+      ["Qué guarda", "El nombre o apodo, el color elegido y los niveles hechos, solo en el navegador del dispositivo. La partida se puede guardar en un archivo"],
+      ["Condiciones", "Se puede jugar, descargar y compartir gratis y sin cambios, diciendo que lo ha creado Zibert"]
+    ]
   }
 ];
