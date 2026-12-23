@@ -3,7 +3,7 @@
      Para modificarlo, venderlo o ganar dinero con él hace falta permiso.
      Este archivo se genera con fuente/construir.js: los cambios se hacen en la carpeta "fuente". -->
 <html lang="es"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ayG+WBViQAJytGwedHTVmVpzsmaBVZQUMaicFuM2/YM='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src https://aprende-jugando.github.io/empuja-nuez/version.json; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-c1SybNoAQtVSWw/w9KX4vtiCJ3GWyXUzbQBJBiPAPWE='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src https://aprende-jugando.github.io/empuja-nuez/version.json; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1d6b4a">
 <title>¡Empuja, Nuez!</title>
 <meta name="description" content="Juego de puzles gratis: empuja cajas, gira puertas y lleva a la ardilla Nuez a su madriguera. 50 niveles, sin registro, sin anuncios y funciona sin internet.">
@@ -37,7 +37,9 @@ button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:tran
 #lista li{display:flex;gap:8px;align-items:stretch}
 .ficha{flex:1;display:flex;align-items:center;gap:12px;text-align:left;padding:6px 14px;overflow:hidden}.ficha svg{width:52px;flex:none}.ficha b{display:block;font-size:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ficha small{font-weight:400;font-size:15px}
 #lista .redondo{height:auto}
-#nuevo:only-of-type{align-self:start}#quienes[hidden]+#nuevo{grid-column:1/-1;max-width:460px}
+#nuevo:only-of-type{align-self:start}#p-jugadores .idiomas{grid-column:1/-1}.idiomas{display:flex;flex-wrap:wrap;gap:8px}dialog .idiomas{margin-bottom:18px}
+.idiomas button{min-height:44px;padding:6px 14px;border:3px solid var(--tinta);border-radius:12px;background:var(--papel);color:var(--tinta);font-weight:700}.idiomas [aria-pressed=true]{background:var(--sol)}
+#quienes[hidden]+#nuevo{grid-column:1/-1;max-width:460px}
 label,legend{font-weight:700;padding:0}#nombre{display:block;width:100%;margin:6px 0 16px;min-height:50px;padding:8px 14px;background:#fff;color:var(--tinta);border:3px solid var(--tinta);border-radius:13px;font-size:20px}
 fieldset{border:0;padding:0;margin:0}#colores{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:6px}
 #colores label{cursor:pointer;border-radius:13px;border:3px solid transparent;padding:3px;display:block}#colores svg{display:block;width:100%}#colores input{position:absolute;opacity:0}
@@ -91,49 +93,155 @@ dialog :focus-visible{outline-color:#1f49c9;box-shadow:none}
 </style></head><body>
 
 <main id="p-jugadores" class="pantalla" hidden>
-  <header class="titulo"><svg id="logo" viewBox="-6 -4 112 104" aria-hidden="true"></svg><div><h1>¡Empuja, Nuez!</h1><p>Empuja cajas, gira puertas y llega a la madriguera.</p><p class="firma">Creado por Zibert</p></div></header>
-  <section id="quienes"><h2>¿Quién juega?</h2><ul id="lista"></ul></section>
-  <form id="nuevo" autocomplete="off"><h2>Jugador nuevo</h2>
-    <label for="nombre">Nombre o apodo</label><input id="nombre" maxlength="14" autocomplete="off" spellcheck="false">
-    <fieldset><legend>Color de Nuez</legend><div id="colores"></div></fieldset>
-    <p id="error" role="alert"></p><button class="btn fuerte">Crear y jugar</button></form>
-  <p class="pie"><button class="enlace" id="b-cargar">Cargar partida de un archivo</button><button class="enlace" data-abre="v-info">Cómo se juega, versión y privacidad</button></p>
+  <header class="titulo"><svg id="logo" viewBox="-6 -4 112 104" aria-hidden="true"></svg><div><h1>¡Empuja, Nuez!</h1><p data-t="lema"></p><p class="firma" data-t="firma"></p></div></header>
+  <div class="idiomas" role="group" data-ta="idioma"></div>
+  <section id="quienes"><h2 data-t="quien"></h2><ul id="lista"></ul></section>
+  <form id="nuevo" autocomplete="off"><h2 data-t="nuevo"></h2>
+    <label for="nombre" data-t="nombre"></label><input id="nombre" maxlength="14" autocomplete="off" spellcheck="false">
+    <fieldset><legend data-t="color"></legend><div id="colores"></div></fieldset>
+    <p id="error" role="alert"></p><button class="btn fuerte" data-t="crear"></button></form>
+  <p class="pie"><button class="enlace" id="b-cargar" data-t="cargar"></button><button class="enlace" data-abre="v-info" data-t="info"></button></p>
   <input type="file" id="archivo" accept=".json,application/json" hidden>
 </main>
 
 <main id="p-mapa" class="pantalla" hidden>
-  <header class="barra"><button class="btn quien" id="b-quien" aria-label="Cambiar de jugador"><svg viewBox="-6 -4 112 104" aria-hidden="true"></svg><span></span></button><p id="total"></p><button class="btn redondo" data-abre="v-info" aria-label="Cómo se juega, versión y privacidad">?</button></header>
-  <h1 class="oculto">Niveles</h1><div id="mundos"></div><p class="firma pie-mapa">¡Empuja, Nuez! · Creado por Zibert</p>
+  <header class="barra"><button class="btn quien" id="b-quien" data-ta="cambiarJugador"><svg viewBox="-6 -4 112 104" aria-hidden="true"></svg><span></span></button><p id="total"></p><button class="btn redondo" data-abre="v-info" data-ta="info">?</button></header>
+  <h1 class="oculto" data-t="niveles"></h1><div id="mundos"></div><p class="firma pie-mapa">¡Empuja, Nuez! · <span data-t="firma"></span></p>
 </main>
 
 <main id="p-juego" class="pantalla" hidden>
-  <header class="barra"><button class="btn" id="b-mapa">Niveles</button><h1 id="nivel"></h1><button class="btn redondo" id="b-sonido"></button></header>
+  <header class="barra"><button class="btn" id="b-mapa" data-t="niveles"></button><h1 id="nivel"></h1><button class="btn redondo" id="b-sonido"></button></header>
   <p id="aviso" role="status"></p>
   <div id="marco"><svg id="tablero" role="img"></svg></div>
   <div id="mandos">
-    <div id="extras"><button class="btn" id="b-reiniciar">Empezar de nuevo</button><button class="btn" id="b-ayuda">Ver solución</button></div>
+    <div id="extras"><button class="btn" id="b-reiniciar" data-t="reiniciar"></button><button class="btn" id="b-ayuda" data-t="solucion"></button></div>
     <p id="pasos"></p>
-    <div id="cruz" role="group" aria-label="Mover"><button data-d="0" aria-label="Arriba"></button><button data-d="3" aria-label="Izquierda"></button><button data-d="1" aria-label="Derecha"></button><button data-d="2" aria-label="Abajo"></button></div>
-    <div id="acciones"><button class="btn fuerte" id="b-cambiar">Cambiar</button><button class="btn" id="b-deshacer">Deshacer</button></div>
-    <div id="demo" hidden><p>Mira cómo se hace.</p><button class="btn" id="b-pausa">Pausa</button><button class="btn fuerte" id="b-sigo">Sigo yo</button></div>
+    <div id="cruz" role="group" data-ta="mover"><button data-d="0" data-ta="arriba"></button><button data-d="3" data-ta="izquierda"></button><button data-d="1" data-ta="derecha"></button><button data-d="2" data-ta="abajo"></button></div>
+    <div id="acciones"><button class="btn fuerte" id="b-cambiar" data-t="cambiar"></button><button class="btn" id="b-deshacer" data-t="deshacer"></button></div>
+    <div id="demo" hidden><p data-t="mira"></p><button class="btn" id="b-pausa" data-t="pausa"></button><button class="btn fuerte" id="b-sigo" data-t="sigoYo"></button></div>
   </div>
   <p id="voz" class="oculto" aria-live="polite"></p>
 </main>
 
-<dialog id="v-gana" aria-labelledby="t-gana"><h2 id="t-gana"></h2><p class="estrellas" id="e-gana"></p><p id="x-gana"></p><div class="fila"><button class="btn fuerte" id="b-siguiente">Siguiente nivel</button><button class="btn" id="b-repetir">Repetir</button><button class="btn" id="b-amapa">Niveles</button></div></dialog>
-<dialog id="v-pregunta" aria-labelledby="t-pregunta"><h2 id="t-pregunta"></h2><p id="x-pregunta"></p><div class="fila"><button class="btn fuerte" id="b-si"></button><button class="btn" data-cierra>Cancelar</button></div></dialog>
-<dialog id="v-info" aria-labelledby="t-info"><h2 id="t-info">Cómo se juega</h2>
-  <ul><li>Lleva a Nuez hasta la madriguera, que tiene una bellota en la puerta.</li><li>Muévete con las flechas del teclado, con los botones o deslizando el dedo sobre el tablero.</li><li>Las cajas se empujan y tapan el agua. Las puertas giran al empujar un brazo de lado.</li><li>Si te atascas, usa Deshacer. También recupera lo hecho si empiezas de nuevo sin querer. Con Ver solución el juego te enseña cómo se hace.</li><li>Cuantos menos pasos, más estrellas. Puedes dejar hasta dos niveles sin resolver y seguir adelante.</li></ul>
-  <p>Teclas: Z deshace, R empieza de nuevo y la barra espaciadora cambia de animal.</p>
-  <h2>Versión</h2><p id="n-version"></p><p><button class="btn" id="b-version">Buscar versión nueva</button></p><div id="r-version" role="status"></div>
-  <h2>Privacidad</h2>
-  <ul><li>El juego funciona sin internet. Solo se conecta si pulsas «Buscar versión nueva»: entonces consulta un archivo de la web del juego, sin enviar el nombre ni la partida. Como en cualquier visita a una web, el servicio que la aloja puede ver la dirección IP.</li><li>No tiene anuncios, ni cookies, ni compras, ni enlaces a webs de otros.</li><li>Guarda en este navegador el nombre o apodo, el color, los niveles hechos y la partida a medias. No se envía a nadie.</li><li>Usa un apodo, mejor que tu nombre completo. Quien use este mismo navegador puede ver los jugadores.</li><li>Para borrar tus datos, borra el jugador. Si se limpian los datos del navegador, las partidas se pierden: guarda una copia en un archivo.</li><li>Si abres el juego desde una web, el servicio que la aloja puede registrar datos técnicos de la visita, como la dirección IP. Si lo descargas y lo abres desde tu ordenador, solo al buscar una versión nueva.</li></ul>
-  <p>Creado por Zibert. Se puede jugar, descargar y compartir gratis y sin cambios, diciendo quién lo ha creado. Para modificarlo, venderlo o ganar dinero con él hace falta su permiso. Letra Gabarito, con licencia SIL Open Font.</p>
-  <div class="fila"><button class="btn fuerte" data-cierra>Cerrar</button></div></dialog>
-<noscript>Este juego necesita JavaScript para funcionar.</noscript>
+<dialog id="v-gana" aria-labelledby="t-gana"><h2 id="t-gana"></h2><p class="estrellas" id="e-gana"></p><p id="x-gana"></p><div class="fila"><button class="btn fuerte" id="b-siguiente" data-t="siguiente"></button><button class="btn" id="b-repetir" data-t="repetir"></button><button class="btn" id="b-amapa" data-t="niveles"></button></div></dialog>
+<dialog id="v-pregunta" aria-labelledby="t-pregunta"><h2 id="t-pregunta"></h2><p id="x-pregunta"></p><div class="fila"><button class="btn fuerte" id="b-si"></button><button class="btn" data-cierra data-t="cancelar"></button></div></dialog>
+<dialog id="v-info" aria-labelledby="t-info"><div class="idiomas" role="group" data-ta="idioma"></div><h2 id="t-info" data-t="como"></h2>
+  <ul><li data-t="como1"></li><li data-t="como2"></li><li data-t="como3"></li><li data-t="como4"></li><li data-t="como5"></li></ul>
+  <p data-t="teclas"></p>
+  <h2 data-t="version"></h2><p id="n-version"></p><p><button class="btn" id="b-version" data-t="buscar"></button></p><div id="r-version" role="status"></div>
+  <h2 data-t="privacidad"></h2>
+  <ul><li data-t="priv1"></li><li data-t="priv2"></li><li data-t="priv3"></li><li data-t="priv4"></li><li data-t="priv5"></li><li data-t="priv6"></li></ul>
+  <p data-t="condiciones"></p>
+  <div class="fila"><button class="btn fuerte" data-cierra data-t="cerrar"></button></div></dialog>
+<noscript>Este juego necesita JavaScript. · Aquest joc necessita JavaScript. · This game needs JavaScript. · Ce jeu a besoin de JavaScript.</noscript>
 <script>
 "use strict";
-const MUESTRA = false, VERSION = {"numero":3,"fecha":"2026-12-23"};
+const MUESTRA = false, VERSION = {"numero":4,"fecha":"2026-12-23"};
+// Todos los textos del juego. Cada fila: [castellano de España, catalán, inglés, francés]. {0} y {1} son huecos que rellena el programa.
+// Los nombres y avisos de los mundos están en mundos.js; las novedades, en version.json.
+// "¡Empuja, Nuez!", Nuez y Pincho son nombres propios y no se traducen.
+const IDIOMAS = { es: 'Español', ca: 'Català', en: 'English', fr: 'Français' };
+const TEXTOS = {
+  idioma: ['Idioma', 'Idioma', 'Language', 'Langue'],
+  lema: ['Empuja cajas, gira puertas y llega a la madriguera.', 'Empeny caixes, gira portes i arriba al cau.', 'Push crates, turn gates and get to the burrow.', 'Pousse des caisses, tourne des portes et rejoins le terrier.'],
+  firma: ['Creado por Zibert', 'Creat per Zibert', 'Created by Zibert', 'Créé par Zibert'],
+  quien: ['¿Quién juega?', 'Qui juga?', 'Who’s playing?', 'Qui joue ?'],
+  nuevo: ['Jugador nuevo', 'Jugador nou', 'New player', 'Nouveau joueur'],
+  nombre: ['Nombre o apodo', 'Nom o sobrenom', 'Name or nickname', 'Prénom ou surnom'],
+  color: ['Color de Nuez', 'Color de Nuez', 'Nuez’s colour', 'Couleur de Nuez'],
+  crear: ['Crear y jugar', 'Crea i juga', 'Create and play', 'Créer et jouer'],
+  cargar: ['Cargar partida de un archivo', 'Carrega una partida d’un fitxer', 'Load a game from a file', 'Charger une partie depuis un fichier'],
+  info: ['Cómo se juega, versión y privacidad', 'Com es juga, versió i privacitat', 'How to play, version and privacy', 'Comment jouer, version et confidentialité'],
+  colores: ['Naranja|Marrón|Gris|Rojo|Azul|Verde', 'Taronja|Marró|Gris|Vermell|Blau|Verd', 'Orange|Brown|Grey|Red|Blue|Green', 'Orange|Marron|Gris|Rouge|Bleu|Vert'],
+  hechos: ['{0} de {1} niveles', '{0} de {1} nivells', '{0} of {1} levels', '{0} niveaux sur {1}'],
+  estrellas: ['Estrellas: {0}', 'Estrelles: {0}', 'Stars: {0}', 'Étoiles : {0}'],
+  guardarDe: ['Guardar en un archivo la partida de {0}', 'Desa en un fitxer la partida de: {0}', 'Save {0}’s game to a file', 'Enregistrer dans un fichier la partie de : {0}'],
+  guardar: ['Guardar en un archivo', 'Desa en un fitxer', 'Save to a file', 'Enregistrer dans un fichier'],
+  borrarA: ['Borrar a {0}', 'Esborra: {0}', 'Delete {0}', 'Supprimer : {0}'],
+  borrar: ['Borrar', 'Esborra', 'Delete', 'Supprimer'],
+  borrarSeguro: ['¿Borrar a {0}?', 'Vols esborrar aquest jugador: {0}?', 'Delete {0}?', 'Supprimer ce joueur : {0} ?'],
+  borrarTexto: ['Se borran sus niveles y sus estrellas. No se puede deshacer.', 'S’esborren els seus nivells i les seves estrelles. No es pot desfer.', 'All their levels and stars will be deleted. This can’t be undone.', 'Ses niveaux et ses étoiles seront supprimés. C’est définitif.'],
+  cancelar: ['Cancelar', 'Cancel·la', 'Cancel', 'Annuler'],
+  cerrar: ['Cerrar', 'Tanca', 'Close', 'Fermer'],
+
+  noGuarda: ['Este navegador no deja guardar: puedes jugar, pero la partida se perderá al cerrar.', 'Aquest navegador no deixa desar: pots jugar, però la partida es perdrà en tancar.', 'This browser won’t let the game save: you can play, but your game will be lost when you close it.', 'Ce navigateur ne permet pas d’enregistrer : tu peux jouer, mais la partie sera perdue à la fermeture.'],
+  faltaNombre: ['Escribe un nombre.', 'Escriu un nom.', 'Type a name.', 'Écris un nom.'],
+  lleno: ['Caben {0} jugadores. Borra uno para añadir otro.', 'Hi caben {0} jugadors. Esborra’n un per afegir-ne un altre.', 'There is room for {0} players. Delete one to add another.', 'Il y a de la place pour {0} joueurs. Supprimes-en un pour en ajouter un autre.'],
+  repetido: ['Ya hay un jugador con ese nombre.', 'Ja hi ha un jugador amb aquest nom.', 'There is already a player with that name.', 'Il y a déjà un joueur avec ce nom.'],
+  noPartida: ['Ese archivo no es una partida de este juego.', 'Aquest fitxer no és una partida d’aquest joc.', 'That file isn’t a saved game from this game.', 'Ce fichier n’est pas une partie de ce jeu.'],
+
+  cambiarJugador: ['Cambiar de jugador', 'Canvia de jugador', 'Change player', 'Changer de joueur'],
+  niveles: ['Niveles', 'Nivells', 'Levels', 'Niveaux'],
+  nivel: ['Nivel {0}', 'Nivell {0}', 'Level {0}', 'Niveau {0}'],
+  cerrado: ['cerrado', 'tancat', 'locked', 'fermé'],
+  sinHacer: ['sin hacer', 'per fer', 'not done yet', 'à faire'],
+  sonidoNo: ['Quitar sonido', 'Treu el so', 'Sound off', 'Couper le son'],
+  sonidoSi: ['Poner sonido', 'Posa el so', 'Sound on', 'Mettre le son'],
+  reiniciar: ['Empezar de nuevo', 'Torna a començar', 'Start again', 'Recommencer'],
+  solucion: ['Ver solución', 'Mostra la solució', 'Show solution', 'Voir la solution'],
+  cambiar: ['Cambiar', 'Canvia', 'Switch', 'Changer'],
+  deshacer: ['Deshacer', 'Desfés', 'Undo', 'Annuler'],
+  mover: ['Mover', 'Mou', 'Move', 'Bouger'],
+  arriba: ['Arriba', 'Amunt', 'Up', 'Haut'], derecha: ['Derecha', 'Dreta', 'Right', 'Droite'], abajo: ['Abajo', 'Avall', 'Down', 'Bas'], izquierda: ['Izquierda', 'Esquerra', 'Left', 'Gauche'],
+  mira: ['Mira cómo se hace.', 'Mira com es fa.', 'Watch how it’s done.', 'Regarde comment faire.'],
+  pausa: ['Pausa', 'Pausa', 'Pause', 'Pause'], continuar: ['Continuar', 'Continua', 'Carry on', 'Continuer'], sigoYo: ['Sigo yo', 'Continuo jo', 'My turn', 'À moi'],
+  pasos: ['Pasos: {0}', 'Passos: {0}', 'Steps: {0}', 'Pas : {0}'],
+  mejor: ['Pasos: {0} · tu mejor: {1}', 'Passos: {0} · el teu millor: {1}', 'Steps: {0} · your best: {1}', 'Pas : {0} · ton record : {1}'],
+  recupera: ['Deshacer recupera lo que llevabas.', 'Desfés recupera el que portaves.', 'Undo brings back your moves.', 'Annuler rétablit ta partie.'],
+  recuperada: ['Partida recuperada.', 'Partida recuperada.', 'Your moves are back.', 'Partie rétablie.'],
+  vozCae: ['La caja tapa el agua.', 'La caixa tapa l’aigua.', 'The crate fills the water.', 'La caisse bouche l’eau.'],
+  vozGiro: ['La puerta gira.', 'La porta gira.', 'The gate turns.', 'La porte tourne.'],
+  vozSale: ['En la madriguera.', 'Dins del cau.', 'In the burrow.', 'Dans le terrier.'],
+  vozCambia: ['Ahora mueves a {0}.', 'Ara mous: {0}.', 'Now you’re moving {0}.', 'Maintenant, tu déplaces {0}.'],
+  tablero: ['Tablero de {0} filas y {1} columnas.', 'Tauler de {0} files i {1} columnes.', 'Board with {0} rows and {1} columns.', 'Plateau de {0} lignes et {1} colonnes.'],
+  donde: ['fila {0}, columna {1}', 'fila {0}, columna {1}', 'row {0}, column {1}', 'ligne {0}, colonne {1}'],
+  enCasa: ['en la madriguera', 'al cau', 'in the burrow', 'dans le terrier'],
+  madriguera: ['Madriguera: {0}.', 'Cau: {0}.', 'Burrow: {0}.', 'Terrier : {0}.'],
+
+  verPregunta: ['¿Ver la solución?', 'Vols veure la solució?', 'Show the solution?', 'Voir la solution ?'],
+  verTexto: ['El nivel empieza de nuevo y el juego lo resuelve paso a paso. Puedes pararlo y seguir tú cuando quieras. Con ayuda no se ganan estrellas.', 'El nivell torna a començar i el joc el resol pas a pas. Pots aturar-lo i continuar tu quan vulguis. Amb ajuda no es guanyen estrelles.', 'The level starts again and the game solves it step by step. You can stop it and take over whenever you like. You don’t win stars with help.', 'Le niveau recommence et le jeu le résout pas à pas. Tu peux l’arrêter et continuer quand tu veux. Avec de l’aide, on ne gagne pas d’étoiles.'],
+  ganaTodo: ['¡Los {0} niveles!', 'Els {0} nivells!', 'All {0} levels!', 'Les {0} niveaux !'],
+  ganaDos: ['¡Los dos en casa!', 'Tots dos a casa!', 'Both home!', 'Tous les deux à la maison !'],
+  gana: ['¡Nuez está en casa!', 'Nuez ja és a casa!', 'Nuez is home!', 'Nuez est à la maison !'],
+  ganaAyuda: ['Hecho con la solución. Repítelo sin ayuda para ganar estrellas.', 'Fet amb la solució. Repeteix-lo sense ajuda per guanyar estrelles.', 'Done with the solution. Play it again without help to win stars.', 'Fait avec la solution. Rejoue sans aide pour gagner des étoiles.'],
+  ganaTres: ['Lo has hecho en {0} pasos.', 'Ho has fet en {0} passos.', 'You did it in {0} steps.', 'Tu as réussi en {0} pas.'],
+  ganaMenos: ['Lo has hecho en {0} pasos. Con {1} o menos ganas las tres estrellas.', 'Ho has fet en {0} passos. Amb {1} o menys guanyes les tres estrelles.', 'You did it in {0} steps. Do it in {1} or fewer to win all three stars.', 'Tu as réussi en {0} pas. Avec {1} ou moins, tu gagnes les trois étoiles.'],
+  siguiente: ['Siguiente nivel', 'Nivell següent', 'Next level', 'Niveau suivant'],
+  repetir: ['Repetir', 'Repeteix', 'Play again', 'Rejouer'],
+
+  como: ['Cómo se juega', 'Com es juga', 'How to play', 'Comment jouer'],
+  como1: ['Lleva a Nuez hasta la madriguera, que tiene una bellota en la puerta.', 'Porta Nuez fins al cau, que té una gla a la porta.', 'Take Nuez to the burrow. It has an acorn on the door.', 'Amène Nuez jusqu’au terrier : il y a un gland sur la porte.'],
+  como2: ['Muévete con las flechas del teclado, con los botones o deslizando el dedo sobre el tablero.', 'Mou-te amb les fletxes del teclat, amb els botons o lliscant el dit sobre el tauler.', 'Move with the arrow keys, with the buttons or by swiping on the board.', 'Déplace-toi avec les flèches du clavier, avec les boutons ou en glissant le doigt sur le plateau.'],
+  como3: ['Las cajas se empujan y tapan el agua. Las puertas giran al empujar un brazo de lado.', 'Les caixes s’empenyen i tapen l’aigua. Les portes giren quan n’empenys un braç de costat.', 'You can push crates, and they fill the water. Gates turn when you push an arm from the side.', 'Les caisses se poussent et bouchent l’eau. Les portes tournent quand tu pousses un bras de côté.'],
+  como4: ['Si te atascas, usa Deshacer. También recupera lo hecho si empiezas de nuevo sin querer. Con Ver solución el juego te enseña cómo se hace.', 'Si t’encalles, fes servir Desfés. També recupera el que has fet si tornes a començar sense voler. Amb Mostra la solució el joc t’ensenya com es fa.', 'If you get stuck, use Undo. It also brings back your moves if you start again by accident. With Show solution, the game shows you how it’s done.', 'Si tu es bloqué, utilise Annuler. Ce bouton rétablit aussi ta partie si tu recommences sans le vouloir. Avec Voir la solution, le jeu te montre comment faire.'],
+  como5: ['Cuantos menos pasos, más estrellas. Puedes dejar hasta dos niveles sin resolver y seguir adelante.', 'Com menys passos, més estrelles. Pots deixar fins a dos nivells sense resoldre i continuar endavant.', 'The fewer steps, the more stars. You can leave up to two levels unsolved and keep going.', 'Moins tu fais de pas, plus tu gagnes d’étoiles. Tu peux laisser jusqu’à deux niveaux non résolus et continuer.'],
+  teclas: ['Teclas: Z deshace, R empieza de nuevo y la barra espaciadora cambia de animal.', 'Tecles: Z desfà, R torna a començar i la barra espaiadora canvia d’animal.', 'Keys: Z undoes, R starts again and the space bar switches animals.', 'Touches : Z annule, R recommence et la barre d’espace change d’animal.'],
+
+  version: ['Versión', 'Versió', 'Version', 'Version'],
+  versionN: ['Versión {0}, del {1}.', 'Versió {0}. Data: {1}.', 'Version {0}, {1}.', 'Version {0} du {1}.'],
+  buscar: ['Buscar versión nueva', 'Busca una versió nova', 'Look for a new version', 'Chercher une nouvelle version'],
+  buscando: ['Buscando…', 'S’està buscant…', 'Looking…', 'Recherche…'],
+  ultima: ['Tienes la última versión. No hay que hacer nada.', 'Tens l’última versió. No cal fer res.', 'You have the latest version. There’s nothing to do.', 'Tu as la dernière version. Il n’y a rien à faire.'],
+  hayNueva: ['Hay una versión nueva: la {0}.', 'Hi ha una versió nova: la {0}.', 'There is a new version: number {0}.', 'Il y a une nouvelle version : la {0}.'],
+  recargar: ['Recargar', 'Torna a carregar', 'Reload', 'Recharger'],
+  recargaTexto: ['Recarga la página para tenerla. Las partidas no se pierden.', 'Torna a carregar la pàgina per tenir-la. Les partides no es perden.', 'Reload the page to get it. You won’t lose your games.', 'Recharge la page pour l’avoir. Les parties ne sont pas perdues.'],
+  nueva1: ['En la lista de jugadores, guarda la partida de cada uno en un archivo, con el botón de la flecha.', 'A la llista de jugadors, desa la partida de cadascú en un fitxer, amb el botó de la fletxa.', 'In the list of players, save each player’s game to a file with the arrow button.', 'Dans la liste des joueurs, enregistre la partie de chacun dans un fichier, avec le bouton en forme de flèche.'],
+  nueva2: ['Descarga el juego nuevo en', 'Baixa el joc nou a', 'Download the new game from', 'Télécharge le nouveau jeu sur'],
+  nueva3: ['Abre el archivo nuevo. Si no salen los jugadores, usa Cargar partida de un archivo.', 'Obre el fitxer nou. Si no hi surten els jugadors, fes servir Carrega una partida d’un fitxer.', 'Open the new file. If the players aren’t there, use Load a game from a file.', 'Ouvre le nouveau fichier. Si les joueurs n’y sont pas, utilise Charger une partie depuis un fichier.'],
+  sinInternet: ['Ahora no hay internet. Puedes seguir jugando y mirarlo otro día.', 'Ara no hi ha internet. Pots continuar jugant i mirar-ho un altre dia.', 'There’s no internet right now. You can keep playing and check another day.', 'Il n’y a pas d’internet pour l’instant. Tu peux continuer à jouer et regarder un autre jour.'],
+  noMirado: ['No se ha podido mirar. Comprueba que hay internet o prueba más tarde. Puedes seguir jugando igual.', 'No s’ha pogut mirar. Comprova que hi ha internet o prova-ho més tard. Pots continuar jugant igualment.', 'It wasn’t possible to check. Make sure you have internet or try later. You can keep playing anyway.', 'Impossible de vérifier. Regarde si tu as internet ou réessaie plus tard. Tu peux quand même continuer à jouer.'],
+
+  privacidad: ['Privacidad', 'Privacitat', 'Privacy', 'Confidentialité'],
+  priv1: ['El juego funciona sin internet. Solo se conecta si pulsas «Buscar versión nueva»: entonces consulta un archivo de la web del juego, sin enviar el nombre ni la partida. Como en cualquier visita a una web, el servicio que la aloja puede ver la dirección IP.', 'El joc funciona sense internet. Només es connecta si prems «Busca una versió nova»: aleshores consulta un fitxer del web del joc, sense enviar el nom ni la partida. Com en qualsevol visita a un web, el servei que l’allotja pot veure l’adreça IP.', 'The game works without internet. It only connects if you press “Look for a new version”: it then reads a file on the game’s website, without sending your name or your game. As with any visit to a website, the hosting service can see the IP address.', 'Le jeu fonctionne sans internet. Il ne se connecte que si tu appuies sur « Chercher une nouvelle version » : il consulte alors un fichier du site du jeu, sans envoyer le nom ni la partie. Comme pour toute visite d’un site, le service qui l’héberge peut voir l’adresse IP.'],
+  priv2: ['No tiene anuncios, ni cookies, ni compras, ni enlaces a webs de otros.', 'No té anuncis, ni galetes, ni compres, ni enllaços a webs d’altres.', 'It has no ads, no cookies, no purchases and no links to other people’s websites.', 'Il n’a ni publicités, ni cookies, ni achats, ni liens vers les sites d’autres personnes.'],
+  priv3: ['Guarda en este navegador el nombre o apodo, el color, el idioma, los niveles hechos y la partida a medias. No se envía a nadie.', 'Desa en aquest navegador el nom o sobrenom, el color, l’idioma, els nivells fets i la partida a mitges. No s’envia a ningú.', 'It saves the name or nickname, the colour, the language, the levels done and the unfinished game in this browser. Nothing is sent to anyone.', 'Il enregistre dans ce navigateur le prénom ou surnom, la couleur, la langue, les niveaux réussis et la partie en cours. Rien n’est envoyé à personne.'],
+  priv4: ['Usa un apodo, mejor que tu nombre completo. Quien use este mismo navegador puede ver los jugadores.', 'Fes servir un sobrenom, millor que el teu nom complet. Qui faci servir aquest mateix navegador pot veure els jugadors.', 'Use a nickname rather than your full name. Anyone who uses this same browser can see the players.', 'Utilise un surnom plutôt que ton nom complet. Toute personne qui utilise ce même navigateur peut voir les joueurs.'],
+  priv5: ['Para borrar tus datos, borra el jugador. Si se limpian los datos del navegador, las partidas se pierden: guarda una copia en un archivo.', 'Per esborrar les teves dades, esborra el jugador. Si es netegen les dades del navegador, les partides es perden: desa’n una còpia en un fitxer.', 'To delete your data, delete the player. If the browser’s data is cleared, the games are lost: save a copy to a file.', 'Pour effacer tes données, supprime le joueur. Si les données du navigateur sont effacées, les parties sont perdues : enregistre une copie dans un fichier.'],
+  priv6: ['Si abres el juego desde una web, el servicio que la aloja puede registrar datos técnicos de la visita, como la dirección IP. Si lo descargas y lo abres desde tu ordenador, solo al buscar una versión nueva.', 'Si obres el joc des d’un web, el servei que l’allotja pot registrar dades tècniques de la visita, com l’adreça IP. Si el baixes i l’obres des del teu ordinador, només en buscar una versió nova.', 'If you open the game from a website, the hosting service may record technical data about the visit, such as the IP address. If you download it and open it on your computer, this only happens when you look for a new version.', 'Si tu ouvres le jeu depuis un site, le service qui l’héberge peut enregistrer des données techniques de la visite, comme l’adresse IP. Si tu le télécharges et l’ouvres sur ton ordinateur, cela n’arrive que lorsque tu cherches une nouvelle version.'],
+  condiciones: ['Creado por Zibert. Se puede jugar, descargar y compartir gratis y sin cambios, diciendo quién lo ha creado. Para modificarlo, venderlo o ganar dinero con él hace falta su permiso. Letra Gabarito, con licencia SIL Open Font.', 'Creat per Zibert. S’hi pot jugar, es pot baixar i compartir gratis i sense canvis, dient qui l’ha creat. Per modificar-lo, vendre’l o guanyar-hi diners cal el seu permís. Lletra Gabarito, amb llicència SIL Open Font.', 'Created by Zibert. You may play it, download it and share it free of charge and unchanged, saying who created it. You need Zibert’s permission to change it, sell it or make money from it. Gabarito typeface, under the SIL Open Font License.', 'Créé par Zibert. On peut y jouer, le télécharger et le partager gratuitement et sans changement, en indiquant qui l’a créé. Il faut sa permission pour le modifier, le vendre ou gagner de l’argent avec. Police Gabarito, sous licence SIL Open Font.']
+};
+
+
 // Reglas del juego. Las usan la pantalla, el generador de niveles y el comprobador:
 // así, lo que se comprueba es exactamente lo que se juega.
 //
@@ -255,27 +363,48 @@ const Motor = (() => {
 
 // Los diez mundos: nombre, colores y aviso que sale en su primer nivel. Los niveles se reparten por igual entre los mundos.
 const MUNDOS = [
-  { nombre: 'El bosque', fondo: '#1d6b4a', suelo: '#c9e58f', raya: '#b9d97b', muro: '#2f9460', cara: '#1a5a3e', agua: '#3fa9e0', brillo: '#8fd6f5', adorno: 'hoja' },
-  { nombre: 'El molino', fondo: '#2a5fa8', suelo: '#ffe9a8', raya: '#f7dc8d', muro: '#4b8be0', cara: '#234f8f', agua: '#2fa5b8', brillo: '#8be0e8', adorno: 'aspa' },
-  { nombre: 'El río', fondo: '#0f6f80', suelo: '#d8efc0', raya: '#c7e4aa', muro: '#1fa0a6', cara: '#0d5a66', agua: '#2b7fd6', brillo: '#86c4f7', adorno: 'hoja' },
-  { nombre: 'La cantera', fondo: '#5a5470', suelo: '#f0dcc0', raya: '#e4cca9', muro: '#8d86a8', cara: '#4c4663', agua: '#3b93c9', brillo: '#9bd3ee', adorno: 'piedra' },
-  { nombre: 'Dos amigos', fondo: '#a83a62', suelo: '#ffe3d3', raya: '#fbd3be', muro: '#e2658c', cara: '#8c2c50', agua: '#4aa3df', brillo: '#a4d8f7', adorno: 'flor' },
-  { nombre: 'La nieve', fondo: '#3d6fa5', suelo: '#f3f8ff', raya: '#e2ecfa', muro: '#9cc4ea', cara: '#5585b8', agua: '#2c86c4', brillo: '#9adcf7', adorno: 'copo' },
-  { nombre: 'El desierto', fondo: '#a4530f', suelo: '#ffe08a', raya: '#f8d270', muro: '#ee9a3a', cara: '#7f3d08', agua: '#1fa3a3', brillo: '#8be5da', adorno: 'cactus' },
-  { nombre: 'La cueva', fondo: '#2b2352', suelo: '#b9aee6', raya: '#aa9edb', muro: '#5a4a9c', cara: '#352a68', agua: '#1f7fb0', brillo: '#6fd0ea', adorno: 'cristal' },
-  { nombre: 'El volcán', fondo: '#6b1f1f', suelo: '#e8c7b4', raya: '#dcb5a0', muro: '#a8403a', cara: '#6d2320', agua: '#f27a1a', brillo: '#ffc95c', adorno: 'piedra' },
-  { nombre: 'La cima', fondo: '#26345e', suelo: '#ffeec2', raya: '#f8e1a4', muro: '#4d62a8', cara: '#2c3a70', agua: '#3a9bdc', brillo: '#a0dcf8', adorno: 'copo' }
+  { nombre: ['El bosque', 'El bosc', 'The forest', 'La forêt'], fondo: '#1d6b4a', suelo: '#c9e58f', raya: '#b9d97b', muro: '#2f9460', cara: '#1a5a3e', agua: '#3fa9e0', brillo: '#8fd6f5', adorno: 'hoja' },
+  { nombre: ['El molino', 'El molí', 'The mill', 'Le moulin'], fondo: '#2a5fa8', suelo: '#ffe9a8', raya: '#f7dc8d', muro: '#4b8be0', cara: '#234f8f', agua: '#2fa5b8', brillo: '#8be0e8', adorno: 'aspa' },
+  { nombre: ['El río', 'El riu', 'The river', 'La rivière'], fondo: '#0f6f80', suelo: '#d8efc0', raya: '#c7e4aa', muro: '#1fa0a6', cara: '#0d5a66', agua: '#2b7fd6', brillo: '#86c4f7', adorno: 'hoja' },
+  { nombre: ['La cantera', 'La pedrera', 'The quarry', 'La carrière'], fondo: '#5a5470', suelo: '#f0dcc0', raya: '#e4cca9', muro: '#8d86a8', cara: '#4c4663', agua: '#3b93c9', brillo: '#9bd3ee', adorno: 'piedra' },
+  { nombre: ['Dos amigos', 'Dos amics', 'Two friends', 'Deux amis'], fondo: '#a83a62', suelo: '#ffe3d3', raya: '#fbd3be', muro: '#e2658c', cara: '#8c2c50', agua: '#4aa3df', brillo: '#a4d8f7', adorno: 'flor' },
+  { nombre: ['La nieve', 'La neu', 'The snow', 'La neige'], fondo: '#3d6fa5', suelo: '#f3f8ff', raya: '#e2ecfa', muro: '#9cc4ea', cara: '#5585b8', agua: '#2c86c4', brillo: '#9adcf7', adorno: 'copo' },
+  { nombre: ['El desierto', 'El desert', 'The desert', 'Le désert'], fondo: '#a4530f', suelo: '#ffe08a', raya: '#f8d270', muro: '#ee9a3a', cara: '#7f3d08', agua: '#1fa3a3', brillo: '#8be5da', adorno: 'cactus' },
+  { nombre: ['La cueva', 'La cova', 'The cave', 'La grotte'], fondo: '#2b2352', suelo: '#b9aee6', raya: '#aa9edb', muro: '#5a4a9c', cara: '#352a68', agua: '#1f7fb0', brillo: '#6fd0ea', adorno: 'cristal' },
+  { nombre: ['El volcán', 'El volcà', 'The volcano', 'Le volcan'], fondo: '#6b1f1f', suelo: '#e8c7b4', raya: '#dcb5a0', muro: '#a8403a', cara: '#6d2320', agua: '#f27a1a', brillo: '#ffc95c', adorno: 'piedra' },
+  { nombre: ['La cima', 'El cim', 'The summit', 'Le sommet'], fondo: '#26345e', suelo: '#ffeec2', raya: '#f8e1a4', muro: '#4d62a8', cara: '#2c3a70', agua: '#3a9bdc', brillo: '#a0dcf8', adorno: 'copo' }
 ];
 
-// Avisos: mundo, punto, puesto del nivel dentro del mundo (los dos desde 1), y texto.
+// Avisos: mundo, punto, puesto del nivel dentro del mundo (los dos desde 1), y texto en los cuatro idiomas (castellano, catalán, inglés y francés), como los nombres.
 const AVISOS = {
-  '1.1': 'Lleva a Nuez hasta su madriguera. Empuja la caja al agua: se hunde y hace de puente.',
-  '1.2': 'Las cajas solo se empujan, no se puede tirar de ellas. Si te equivocas, pulsa Deshacer.',
-  '2.1': 'Las puertas giran si empujas un brazo de lado. Necesitan sitio libre para dar la vuelta.',
-  '3.1': 'Ahora hay cajas y puertas a la vez. Una caja en mal sitio no deja girar la puerta.',
-  '4.1': 'Una pieza grande solo se hunde si está entera sobre el agua. Si asoma un trozo, se queda arriba.',
-  '5.1': 'Llega Pincho, el erizo. Los dos tienen que entrar en la madriguera: cambia de uno a otro con el botón Cambiar.',
-  '9.1': 'Aquí el agua es lava, pero las cajas la tapan igual.'
+  '1.1': ['Lleva a Nuez hasta su madriguera. Empuja la caja al agua: se hunde y hace de puente.',
+    'Porta Nuez fins al seu cau. Empeny la caixa a l’aigua: s’enfonsa i fa de pont.',
+    'Take Nuez to the burrow. Push the crate into the water: it sinks and makes a bridge.',
+    'Amène Nuez jusqu’à son terrier. Pousse la caisse dans l’eau : elle s’enfonce et sert de pont.'],
+  '1.2': ['Las cajas solo se empujan, no se puede tirar de ellas. Si te equivocas, pulsa Deshacer.',
+    'Les caixes només s’empenyen, no es poden estirar. Si t’equivoques, prem Desfés.',
+    'You can only push crates, not pull them. If you make a mistake, press Undo.',
+    'Les caisses se poussent, mais on ne peut pas les tirer. Si tu te trompes, appuie sur Annuler.'],
+  '2.1': ['Las puertas giran si empujas un brazo de lado. Necesitan sitio libre para dar la vuelta.',
+    'Les portes giren si n’empenys un braç de costat. Necessiten espai lliure per fer la volta.',
+    'Gates turn if you push an arm from the side. They need free space to swing round.',
+    'Les portes tournent si tu pousses un bras de côté. Il leur faut de la place libre pour tourner.'],
+  '3.1': ['Ahora hay cajas y puertas a la vez. Una caja en mal sitio no deja girar la puerta.',
+    'Ara hi ha caixes i portes alhora. Una caixa mal posada no deixa girar la porta.',
+    'Now there are crates and gates together. A crate in the wrong place stops the gate from turning.',
+    'Maintenant, il y a des caisses et des portes. Une caisse mal placée empêche la porte de tourner.'],
+  '4.1': ['Una pieza grande solo se hunde si está entera sobre el agua. Si asoma un trozo, se queda arriba.',
+    'Una peça grossa només s’enfonsa si és tota sobre l’aigua. Si en sobresurt un tros, es queda a dalt.',
+    'A big piece only sinks if all of it is over the water. If any part sticks out, it stays on top.',
+    'Une grande pièce ne s’enfonce que si elle est tout entière sur l’eau. Si un bout dépasse, elle reste en haut.'],
+  '5.1': ['Llega Pincho, el erizo. Los dos tienen que entrar en la madriguera: cambia de uno a otro con el botón Cambiar.',
+    'Arriba Pincho, l’eriçó. Tots dos han d’entrar al cau: passa de l’un a l’altre amb el botó Canvia.',
+    'Here comes Pincho the hedgehog. Both of them have to get into the burrow: go from one to the other with the Switch button.',
+    'Voici Pincho, le hérisson. Tous les deux doivent entrer dans le terrier : passe de l’un à l’autre avec le bouton Changer.'],
+  '9.1': ['Aquí el agua es lava, pero las cajas la tapan igual.',
+    'Aquí l’aigua és lava, però les caixes la tapen igualment.',
+    'Here the water is lava, but crates fill it just the same.',
+    'Ici, l’eau est de la lave, mais les caisses la bouchent quand même.']
 };
 
 
@@ -434,7 +563,7 @@ const Partidas = (() => {
   }
   function limpiar(d) {
     const jugadores = (Array.isArray(d?.jugadores) ? d.jugadores : []).slice(0, MAX).map(limpiarJugador).filter(Boolean);
-    return { jugadores, activo: entero(d?.activo, 0, jugadores.length - 1, -1), sonido: d?.sonido !== false };
+    return { jugadores, activo: entero(d?.activo, 0, jugadores.length - 1, -1), sonido: d?.sonido !== false, idioma: Object.keys(IDIOMAS).includes(d?.idioma) ? d.idioma : null };
   }
 
   function leer() { try { return limpiar(JSON.parse(localStorage.getItem(CLAVE))); } catch { return limpiar(null); } }
@@ -447,9 +576,9 @@ const Partidas = (() => {
     guardar, recargar() { datos = leer(); },
     crear(nombre, color) {
       const j = limpiarJugador({ nombre, color });
-      if (!j) return 'Escribe un nombre.';
-      if (datos.jugadores.length >= MAX) return `Caben ${MAX} jugadores. Borra uno para crear otro.`;
-      if (datos.jugadores.some(o => o.nombre.toLowerCase() === j.nombre.toLowerCase())) return 'Ya hay un jugador con ese nombre.';
+      if (!j) return T('faltaNombre');
+      if (datos.jugadores.length >= MAX) return T('lleno', MAX);
+      if (datos.jugadores.some(o => o.nombre.toLowerCase() === j.nombre.toLowerCase())) return T('repetido');
       datos.jugadores.push(j); datos.activo = datos.jugadores.length - 1; guardar(); return '';
     },
     elegir(i) { if (datos.jugadores[i]) { datos.activo = i; guardar(); } },
@@ -457,13 +586,32 @@ const Partidas = (() => {
     aTexto: j => JSON.stringify({ juego: 'empuja-nuez', version: 1, jugador: j }),
     deTexto(t) {
       let j = null; try { const d = JSON.parse(t); if (d?.juego === 'empuja-nuez') j = limpiarJugador(d.jugador); } catch { /* no es una partida */ }
-      if (!j) return 'Ese archivo no es una partida de este juego.';
-      if (datos.jugadores.length >= MAX) return `Caben ${MAX} jugadores. Borra uno para cargar otro.`;
+      if (!j) return T('noPartida');
+      if (datos.jugadores.length >= MAX) return T('lleno', MAX);
       const base = j.nombre; for (let n = 2; datos.jugadores.some(o => o.nombre.toLowerCase() === j.nombre.toLowerCase()); n++) j.nombre = base.slice(0, 11) + ' ' + n;
       datos.jugadores.push(j); datos.activo = datos.jugadores.length - 1; guardar(); return '';
     }
   };
 })();
+
+// Elige el idioma: el guardado en este dispositivo o, la primera vez, el del navegador. Si no es ninguno de los cuatro, castellano.
+const LENGUAS = Object.keys(IDIOMAS);
+let idioma = LENGUAS.indexOf(Partidas.datos.idioma ?? [...navigator.languages ?? [], 'es'].map(l => l.slice(0, 2).toLowerCase()).find(l => LENGUAS.includes(l)));
+
+const T = (clave, ...huecos) => TEXTOS[clave][idioma].replace(/\{(\d)\}/g, (_, i) => huecos[i]);
+
+// Rellena los textos fijos de la página: data-t es el texto y data-ta, el nombre que lee el lector de pantalla.
+function textosFijos() {
+  document.documentElement.lang = LENGUAS[idioma];
+  for (const e of document.querySelectorAll('[data-t]')) e.textContent = T(e.dataset.t);
+  for (const e of document.querySelectorAll('[data-ta]')) e.setAttribute('aria-label', T(e.dataset.ta));
+  for (const b of document.querySelectorAll('.idiomas button')) b.setAttribute('aria-pressed', b.lang === LENGUAS[idioma]);
+}
+for (const g of document.querySelectorAll('.idiomas')) for (const l of LENGUAS) {
+  const b = document.createElement('button'); b.type = 'button'; b.lang = l; b.textContent = IDIOMAS[l];
+  b.onclick = () => { idioma = LENGUAS.indexOf(l); Partidas.datos.idioma = l; Partidas.guardar(); textosFijos(); alCambiarIdioma(); }; g.append(b);
+}
+textosFijos();
 
 // Pantallas, controles y dibujo. Las reglas están en motor.js y las partidas en jugadores.js.
 const $ = id => document.getElementById(id);
@@ -509,19 +657,19 @@ function pregunta(titulo, texto, boton, hacer) {
 const cara = (svg, color) => { svg.innerHTML = Dibujos.nuez(color); };
 
 function verJugadores() {
-  const { jugadores } = Partidas.datos; $('quienes').hidden = !jugadores.length; $('error').textContent = Partidas.guardar() ? '' : 'Este navegador no deja guardar: puedes jugar, pero la partida se perderá al cerrar.';
+  const { jugadores } = Partidas.datos; $('quienes').hidden = !jugadores.length; $('error').textContent = Partidas.guardar() ? '' : T('noGuarda');
   $('lista').replaceChildren(...jugadores.map((j, i) => {
     const li = document.createElement('li');
     li.innerHTML = '<button class="btn ficha"><svg viewBox="-6 -4 112 104" aria-hidden="true"></svg><span><b></b><small></small></span></button><button class="btn redondo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m-5-5l5 5 5-5M4 20h16" fill="none" stroke="#17203f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="btn redondo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15" fill="none" stroke="#17203f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
     const [jugar, copia, borrar] = li.children;
-    cara(jugar.querySelector('svg'), j.color); jugar.querySelector('b').textContent = j.nombre; jugar.querySelector('small').textContent = `${hechos(j)} de ${TOTAL} niveles`;
+    cara(jugar.querySelector('svg'), j.color); jugar.querySelector('b').textContent = j.nombre; jugar.querySelector('small').textContent = T('hechos', hechos(j), TOTAL);
     jugar.onclick = () => { Partidas.elegir(i); verMapa(); };
-    copia.setAttribute('aria-label', 'Guardar en un archivo la partida de ' + j.nombre); copia.title = 'Guardar en un archivo'; copia.onclick = () => descargar(j);
-    borrar.setAttribute('aria-label', 'Borrar a ' + j.nombre); borrar.title = 'Borrar'; borrar.onclick = () => pregunta(`¿Borrar a ${j.nombre}?`, 'Se borran sus niveles y sus estrellas. No se puede deshacer.', 'Borrar', () => { Partidas.borrar(i); verJugadores(); });
+    copia.setAttribute('aria-label', T('guardarDe', j.nombre)); copia.title = T('guardar'); copia.onclick = () => descargar(j);
+    borrar.setAttribute('aria-label', T('borrarA', j.nombre)); borrar.title = T('borrar'); borrar.onclick = () => pregunta(T('borrarSeguro', j.nombre), T('borrarTexto'), T('borrar'), () => { Partidas.borrar(i); verJugadores(); });
     return li;
   }));
   const libre = [0, 1, 2, 3, 4, 5].find(c => !jugadores.some(j => j.color === c)) ?? 0;
-  $('colores').innerHTML = Dibujos.PELOS.map((_, i) => `<label><input type="radio" name="color" value="${i}" aria-label="${['Naranja', 'Marrón', 'Gris', 'Rojo', 'Azul', 'Verde'][i]}"${i === libre ? ' checked' : ''}><svg viewBox="-6 -4 112 104" aria-hidden="true">${Dibujos.nuez(i)}</svg></label>`).join('');
+  $('colores').innerHTML = Dibujos.PELOS.map((_, i) => `<label><input type="radio" name="color" value="${i}" aria-label="${T('colores').split('|')[i]}"${i === libre ? ' checked' : ''}><svg viewBox="-6 -4 112 104" aria-hidden="true">${Dibujos.nuez(i)}</svg></label>`).join('');
   $('nombre').value = ''; cara($('logo'), 0); ver('jugadores', MUNDOS[0].fondo);
 }
 function descargar(j) {
@@ -535,18 +683,18 @@ $('nuevo').onsubmit = e => {
 $('b-cargar').onclick = () => $('archivo').click();
 $('archivo').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-  const fallo = f.size > 200000 ? 'Ese archivo no es una partida de este juego.' : Partidas.deTexto(await f.text());
+  const fallo = f.size > 200000 ? T('noPartida') : Partidas.deTexto(await f.text());
   if (fallo) $('error').textContent = fallo; else verMapa();
 };
 
 function verMapa() {
   const j = Partidas.yo; if (!j) return verJugadores();
   cara($('b-quien').querySelector('svg'), j.color); $('b-quien').querySelector('span').textContent = j.nombre;
-  $('total').innerHTML = `${hechos(j)} de ${TOTAL} niveles<br>${suma(j)} estrellas`;
+  $('total').innerHTML = `${T('hechos', hechos(j), TOTAL)}<br>${T('estrellas', suma(j))}`;
   const sigue = j.sitio && abierto(j, j.sitio.n) ? j.sitio.n : Math.max(0, j.mejor.indexOf(null));
-  $('mundos').innerHTML = MUNDOS.map((m, w) => `<section class="mundo" style="--f:${m.fondo};--s:${m.suelo};--m:${m.cara}"><h2>${m.nombre}</h2><div class="rejilla">${Array.from({ length: POR_MUNDO }, (_, k) => {
+  $('mundos').innerHTML = MUNDOS.map((m, w) => `<section class="mundo" style="--f:${m.fondo};--s:${m.suelo};--m:${m.cara}"><h2>${m.nombre[idioma]}</h2><div class="rejilla">${Array.from({ length: POR_MUNDO }, (_, k) => {
     const n = w * POR_MUNDO + k, si = abierto(j, n), p = j.mejor[n], e = estrellas(n, p);
-    return `<button data-n="${n}"${si ? '' : ' disabled'}${n === sigue ? ' class="toca"' : ''} aria-label="Nivel ${n + 1}, ${!si ? 'cerrado' : p === null ? 'sin hacer' : e + ' estrellas'}">${n + 1}${p !== null ? `<span class="est">${estrella(e > 0) + estrella(e > 1) + estrella(e > 2)}</span>` : ''}</button>`;
+    return `<button data-n="${n}"${si ? '' : ' disabled'}${n === sigue ? ' class="toca"' : ''} aria-label="${T('nivel', n + 1)}, ${!si ? T('cerrado') : p === null ? T('sinHacer') : T('estrellas', e)}">${n + 1}${p !== null ? `<span class="est">${estrella(e > 0) + estrella(e > 1) + estrella(e > 2)}</span>` : ''}</button>`;
   }).join('')}</div></section>`).join('');
   ver('mapa', MUNDOS[9].fondo);
   const b = document.querySelector('.toca'); if (b) { b.scrollIntoView({ block: sigue < POR_MUNDO ? 'nearest' : 'center' }); b.focus({ preventScroll: true }); }
@@ -563,8 +711,12 @@ function empezar(n) {
   G = { n, L, s: L.inicio, quien: 0, pila: [], mov: '', ayuda: false, O: new Uint8Array(L.w * L.h), fin: false, angulo: nivel.g.map(() => 0), mira: L.inicio.slice(0, L.nj).fill(1) };
   if (j.sitio && j.sitio.n === n) { for (const c of j.sitio.mov) if (!paso(c)) break; if (Motor.ganado(L, G.s)) reponer(); else G.ayuda = j.sitio.ayuda; }
   montar(m); ver('juego', m.fondo);
-  $('nivel').textContent = `Nivel ${n + 1} · ${m.nombre}`; $('aviso').textContent = AVISOS[`${Math.floor(n / POR_MUNDO) + 1}.${n % POR_MUNDO + 1}`] || '';
+  rotulos();
   $('b-cambiar').hidden = L.nj < 2; pintar(true); apuntar();
+}
+function rotulos() {
+  const w = Math.floor(G.n / POR_MUNDO), aviso = AVISOS[`${w + 1}.${G.n % POR_MUNDO + 1}`];
+  $('nivel').textContent = `${T('nivel', G.n + 1)} · ${MUNDOS[w].nombre[idioma]}`; $('aviso').textContent = aviso ? aviso[idioma] : '';
 }
 // Al empezar de nuevo se guarda lo hecho, por si ha sido sin querer: Deshacer lo recupera.
 const reponer = () => { if (G.mov && !G.fin) { const { s, quien, pila, mov, ayuda } = G; G.recupera = { s, quien, pila, mov, ayuda, angulo: [...G.angulo], mira: [...G.mira] }; }
@@ -587,7 +739,7 @@ function paso(c) {
 function jugar(c, desdeDemo) {
   if (!G || G.fin || (demo && !desdeDemo)) return;
   const r = paso(c); if (!r) { if (c !== 'S') suena('no'); pintar(); return; }
-  $('voz').textContent = { cae: 'La caja tapa el agua.', giro: 'La puerta gira.', sale: 'En la madriguera.', cambia: 'Ahora mueves a ' + (G.quien ? 'Pincho' : 'Nuez') + '.' }[r.tipo] || '';
+  $('voz').textContent = { cae: T('vozCae'), giro: T('vozGiro'), sale: T('vozSale'), cambia: T('vozCambia', G.quien ? 'Pincho' : 'Nuez') }[r.tipo] || '';
   if (r.tipo !== 'cambia') suena(r.tipo); pintar(); apuntar();
   if (Motor.ganado(G.L, G.s)) ganar();
 }
@@ -598,9 +750,9 @@ function ganar() {
   const j = Partidas.yo, n = G.n, pasos = G.ayuda ? 0 : G.mov.length, antes = j.mejor[n], e = estrellas(n, pasos);
   if (antes === null || (pasos > 0 && (antes === 0 || pasos < antes))) j.mejor[n] = pasos;
   j.sitio = null; Partidas.guardar(); suena('gana');
-  $('t-gana').textContent = hechos(j) === TOTAL ? `¡Los ${TOTAL} niveles!` : G.L.nj > 1 ? '¡Los dos en casa!' : '¡Nuez está en casa!';
+  $('t-gana').textContent = hechos(j) === TOTAL ? T('ganaTodo', TOTAL) : G.L.nj > 1 ? T('ganaDos') : T('gana');
   $('e-gana').innerHTML = [0, 1, 2].map(i => estrella(i < e)).join('');
-  $('x-gana').textContent = G.ayuda ? 'Hecho con la solución. Repítelo sin ayuda para ganar estrellas.' : e === 3 ? `Lo has hecho en ${G.mov.length} pasos.` : `Lo has hecho en ${G.mov.length} pasos. Con ${Math.ceil(NIVELES[n].p * 1.1)} o menos ganas las tres estrellas.`;
+  $('x-gana').textContent = G.ayuda ? T('ganaAyuda') : e === 3 ? T('ganaTres', G.mov.length) : T('ganaMenos', G.mov.length, Math.ceil(NIVELES[n].p * 1.1));
   const sig = [...Array(TOTAL).keys()].map(i => (n + 1 + i) % TOTAL).find(i => j.mejor[i] === null && abierto(j, i));
   $('b-siguiente').hidden = sig === undefined; $('b-siguiente').onclick = () => { $('v-gana').close(); empezar(sig); };
   const g = G; setTimeout(() => { if (G === g && !$('p-juego').hidden) $('v-gana').showModal(); }, 380);
@@ -611,19 +763,19 @@ $('v-gana').oncancel = e => { e.preventDefault(); $('b-amapa').click(); };
 
 const deshacer = () => { if (demo || G.fin) return;
   if (G.pila.length) { Object.assign(G, G.pila.pop()); G.mov = G.mov.slice(0, -1); }
-  else if (G.recupera) { Object.assign(G, G.recupera, { recupera: null }); $('voz').textContent = 'Partida recuperada.'; } else return;
+  else if (G.recupera) { Object.assign(G, G.recupera, { recupera: null }); $('voz').textContent = T('recuperada'); } else return;
   pintar(); apuntar();
 };
 const reiniciar = () => { if (demo || G.fin) return; reponer(); pintar(); apuntar(); };
 
 // ---------- Ver solución ----------
-$('b-ayuda').onclick = () => pregunta('¿Ver la solución?', 'El nivel empieza de nuevo y el juego lo resuelve paso a paso. Puedes pararlo y seguir tú cuando quieras. Con ayuda no se ganan estrellas.', 'Ver solución', () => {
+$('b-ayuda').onclick = () => pregunta(T('verPregunta'), T('verTexto'), T('solucion'), () => {
   reponer(); G.ayuda = true; pintar(); demo = { i: 0, reloj: 0 }; mandos(); andarDemo();
 });
-function andarDemo() { demo.reloj = setInterval(() => { const c = NIVELES[G.n].s[demo.i++]; if (c) jugar(c, true); else pararDemo(); }, 420); $('b-pausa').textContent = 'Pausa'; }
+function andarDemo() { demo.reloj = setInterval(() => { const c = NIVELES[G.n].s[demo.i++]; if (c) jugar(c, true); else pararDemo(); }, 420); $('b-pausa').textContent = T('pausa'); }
 function pararDemo() { if (demo) clearInterval(demo.reloj); demo = null; mandos(); }
 function mandos() { $('demo').hidden = !demo; $('acciones').hidden = $('extras').hidden = $('cruz').hidden = !!demo; }
-$('b-pausa').onclick = () => { if (!demo) return; if (demo.reloj) { clearInterval(demo.reloj); demo.reloj = 0; $('b-pausa').textContent = 'Continuar'; } else andarDemo(); };
+$('b-pausa').onclick = () => { if (!demo) return; if (demo.reloj) { clearInterval(demo.reloj); demo.reloj = 0; $('b-pausa').textContent = T('continuar'); } else andarDemo(); };
 $('b-sigo').onclick = () => pararDemo();
 
 // ---------- Dibujo del tablero ----------
@@ -659,13 +811,13 @@ function pintar(deGolpe) {
   if (deGolpe) { t.getBoundingClientRect(); requestAnimationFrame(() => t.classList.remove('quieto')); }
   $('p-juego').classList.toggle('empezado', !!(G.mov || G.recupera));
   const mejor = Partidas.yo.mejor[G.n];
-  $('pasos').textContent = !G.mov && G.recupera ? 'Deshacer recupera lo que llevabas.' : `${G.mov.length} pasos` + (mejor ? ` · tu mejor: ${mejor}` : '');
+  $('pasos').textContent = !G.mov && G.recupera ? T('recupera') : mejor ? T('mejor', G.mov.length, mejor) : T('pasos', G.mov.length);
   $('b-deshacer').disabled = !G.pila.length && !G.recupera; $('b-reiniciar').disabled = !G.mov; $('b-cambiar').disabled = L.nj < 2 || s[1 - G.quien] === Motor.FUERA;
   t.setAttribute('aria-label', describir());
 }
 function describir() {
-  const { L, s } = G, donde = c => `fila ${Math.floor(c / L.w)}, columna ${c % L.w}`;
-  return `Tablero de ${L.h - 2} filas y ${L.w - 2} columnas. ` + [...s.slice(0, L.nj)].map((c, i) => `${i ? 'Pincho' : 'Nuez'}: ${c === Motor.FUERA ? 'en la madriguera' : donde(c)}`).join('. ') + `. Madriguera: ${donde(L.base.indexOf(3))}.`;
+  const { L, s } = G, donde = c => T('donde', Math.floor(c / L.w), c % L.w);
+  return T('tablero', L.h - 2, L.w - 2) + ' ' + [...s.slice(0, L.nj)].map((c, i) => `${i ? 'Pincho' : 'Nuez'}: ${c === Motor.FUERA ? T('enCasa') : donde(c)}`).join('. ') + '. ' + T('madriguera', donde(L.base.indexOf(3)));
 }
 
 // ---------- Controles ----------
@@ -703,7 +855,7 @@ for (const b of document.querySelectorAll('[data-abre]')) b.onclick = () => { co
 for (const b of document.querySelectorAll('[data-cierra]')) b.onclick = () => b.closest('dialog').close();
 
 function botonSonido() {
-  const si = Partidas.datos.sonido; $('b-sonido').setAttribute('aria-label', si ? 'Quitar sonido' : 'Poner sonido');
+  const si = Partidas.datos.sonido; $('b-sonido').setAttribute('aria-label', T(si ? 'sonidoNo' : 'sonidoSi'));
   $('b-sonido').innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3z" fill="#17203f"/><path d="${si ? 'M16 8q3 4 0 8M19 5q5 7 0 14' : 'M16 9l6 6M22 9l-6 6'}" fill="none" stroke="#17203f" stroke-width="2.4" stroke-linecap="round"/></svg>`;
 }
 $('b-sonido').onclick = () => { Partidas.datos.sonido = !Partidas.datos.sonido; Partidas.guardar(); botonSonido(); };
@@ -711,13 +863,24 @@ $('b-sonido').onclick = () => { Partidas.datos.sonido = !Partidas.datos.sonido; 
 // Si el juego está abierto en dos pestañas, la otra se pone al día y vuelve a la lista de jugadores.
 addEventListener('storage', e => { if (e.key === Partidas.CLAVE || e.key === null) { Partidas.recargar(); document.querySelectorAll('dialog[open]').forEach(d => d.close()); verJugadores(); } });
 
-botonSonido();
+// Vuelve a escribir la pantalla que se ve, sin perder lo que se estaba haciendo.
+function alCambiarIdioma() {
+  botonSonido(); textoVersion();
+  if (!$('p-juego').hidden) { rotulos(); pintar(); }
+  else if (!$('p-mapa').hidden) verMapa();
+  else { const f = $('nuevo'), nombre = $('nombre').value, color = new FormData(f).get('color'); verJugadores(); $('nombre').value = nombre; f.elements.color.value = color; }
+}
+
+botonSonido(); textoVersion();
 Partidas.yo ? verMapa() : verJugadores();
 
 // Versión del juego y botón "Buscar versión nueva". Es la única conexión del juego y solo se hace al pulsarlo.
 // El número está en version.json, que se sube a la web junto al juego. La política de seguridad solo deja pasar esa dirección.
 const WEB = 'https://aprende-jugando.github.io/', AVISO_VERSION = WEB + 'empuja-nuez/version.json';
-$('n-version').textContent = `Versión ${VERSION.numero}, del ${new Date(VERSION.fecha + 'T12:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })}.`;
+function textoVersion() {
+  const fecha = new Date(VERSION.fecha + 'T12:00').toLocaleDateString(['es-ES', 'ca-ES', 'en-GB', 'fr-FR'][idioma], { day: 'numeric', month: 'long', year: 'numeric' });
+  $('n-version').textContent = T('versionN', VERSION.numero, fecha); $('r-version').replaceChildren();
+}
 
 // Escribe el resultado siempre como texto, porque viene de fuera.
 function dice(titulo, lista = [], ...mas) {
@@ -727,22 +890,22 @@ function dice(titulo, lista = [], ...mas) {
 }
 $('b-version').onclick = async () => {
   const b = $('b-version'), corta = new AbortController(), fin = setTimeout(() => corta.abort(), 8000);
-  b.disabled = true; $('r-version').textContent = 'Buscando…';
+  b.disabled = true; $('r-version').textContent = T('buscando');
   try {
     const r = await fetch(AVISO_VERSION, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error', signal: corta.signal });
     const t = r.ok ? await r.text() : '', v = t.length < 20000 ? JSON.parse(t) : null;
     if (!Number.isInteger(v?.numero)) throw 0;
-    if (v.numero <= VERSION.numero) return dice('Tienes la última versión. No hay que hacer nada.');
-    const nuevo = (Array.isArray(v.novedades) ? v.novedades : []).filter(x => typeof x === 'string').slice(0, 6).map(x => x.slice(0, 200)), titulo = `Hay una versión nueva: la ${v.numero}.`;
+    if (v.numero <= VERSION.numero) return dice(T('ultima'));
+    const suyas = v['novedades_' + LENGUAS[idioma]] ?? v.novedades, nuevo = (Array.isArray(suyas) ? suyas : []).filter(x => typeof x === 'string').slice(0, 6).map(x => x.slice(0, 200)), titulo = T('hayNueva', v.numero);
     if (location.origin + '/' === WEB) {
-      const re = document.createElement('button'); re.className = 'btn fuerte'; re.textContent = 'Recargar'; re.onclick = () => location.reload();
-      const p = document.createElement('p'); p.textContent = 'Recarga la página para tenerla. Las partidas no se pierden.'; dice(titulo, nuevo, p, re);
+      const re = document.createElement('button'); re.className = 'btn fuerte'; re.textContent = T('recargar'); re.onclick = () => location.reload();
+      const p = document.createElement('p'); p.textContent = T('recargaTexto'); dice(titulo, nuevo, p, re);
     } else {
       const ol = document.createElement('ol'), a = document.createElement('a'); a.href = WEB; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = 'aprende-jugando.github.io';
-      for (const x of [['En la lista de jugadores, guarda la partida de cada uno en un archivo, con el botón de la flecha.'], ['Descarga el juego nuevo en ', a, '.'], ['Abre el archivo nuevo. Si no salen los jugadores, usa Cargar partida de un archivo.']]) { const li = document.createElement('li'); li.append(...x); ol.append(li); }
+      for (const x of [[T('nueva1')], [T('nueva2') + ' ', a, '.'], [T('nueva3')]]) { const li = document.createElement('li'); li.append(...x); ol.append(li); }
       dice(titulo, nuevo, ol);
     }
-  } catch { dice(navigator.onLine === false ? 'Ahora no hay internet. Puedes seguir jugando y mirarlo otro día.' : 'No se ha podido mirar. Comprueba que hay internet o prueba más tarde. Puedes seguir jugando igual.'); }
+  } catch { dice(navigator.onLine === false ? T('sinInternet') : T('noMirado')); }
   finally { clearTimeout(fin); b.disabled = false; }
 };
 </script></body></html>

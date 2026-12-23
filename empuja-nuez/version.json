@@ -1,8 +1,20 @@
 {
-  "numero": 3,
+  "numero": 4,
   "fecha": "2026-12-23",
   "novedades": [
-    "En el móvil, Empezar de nuevo queda lejos de las flechas. Si lo pulsas sin querer, Deshacer recupera lo que llevabas.",
-    "Botón para buscar si hay una versión nueva. Es la única vez que el juego usa internet, y solo si lo pulsas."
+    "El juego está en castellano, catalán, inglés y francés. El idioma se cambia al principio o en «?».",
+    "En el móvil, Empezar de nuevo queda lejos de las flechas. Si lo pulsas sin querer, Deshacer recupera lo que llevabas."
+  ],
+  "novedades_ca": [
+    "El joc està en castellà, català, anglès i francès. L’idioma es canvia al principi o a «?».",
+    "Al mòbil, Torna a començar queda lluny de les fletxes. Si el prems sense voler, Desfés recupera el que portaves."
+  ],
+  "novedades_en": [
+    "The game is in Spanish, Catalan, English and French. Change the language on the first screen or under “?”.",
+    "On phones, Start again is now away from the arrows. If you press it by accident, Undo brings back your moves."
+  ],
+  "novedades_fr": [
+    "Le jeu est en espagnol, catalan, anglais et français. La langue se change au début ou dans « ? ».",
+    "Sur mobile, Recommencer est loin des flèches. Si tu appuies dessus sans le vouloir, Annuler rétablit ta partie."
   ]
 }
