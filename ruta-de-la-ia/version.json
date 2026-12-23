@@ -1,32 +1,24 @@
 {
-  "numero": 8,
-  "fecha": "2026-12-22",
+  "numero": 9,
+  "fecha": "2026-12-23",
   "novedades": [
-    "Preguntas: si fallas, ves la buena y por qué, y después vuelve la misma idea con otra situación.",
-    "Puntos: el máximo si aciertas, la mitad si aciertas tras un fallo, y fallar resta.",
-    "Tienda nueva: ropa, cascos, pelucas, zapatos, mascotas y zona premium. Lo que ya tenías se conserva.",
-    "Para padres: poner los puntos a cero o empezar el juego de nuevo.",
-    "Se puede jugar entero con el teclado."
+    "Tienda: un artículo especial en cada sección. Se abre cuando tienes todos los demás.",
+    "Cada actividad da menos puntos, para que cueste más conseguir las cosas. Tus puntos y tus compras se conservan.",
+    "Los botones «Seguir» se ven mejor."
   ],
   "novedades_ca": [
-    "Preguntes: si falles, veus la bona i per què, i després torna la mateixa idea amb una altra situació.",
-    "Punts: el màxim si encertes, la meitat si encertes després d’un error, i fallar resta.",
-    "Botiga nova: roba, cascos, perruques, sabates, mascotes i zona prèmium. El que ja tenies es conserva.",
-    "Per a pares i mares: posar els punts a zero o començar el joc de nou.",
-    "S’hi pot jugar del tot amb el teclat."
+    "Botiga: un article especial a cada secció. S’obre quan tens tots els altres.",
+    "Cada activitat dona menys punts, perquè costi més aconseguir les coses. Els teus punts i les teves compres es conserven.",
+    "Els botons «Continua» es veuen millor."
   ],
   "novedades_en": [
-    "Questions: if you get one wrong, you see the right answer and why, then the same idea comes back in a different situation.",
-    "Points: the maximum if you’re right, half if you get it after a mistake, and wrong answers take points away.",
-    "New shop: clothes, helmets, wigs, shoes, pets and a premium area. You keep what you already had.",
-    "For parents: reset points to zero or start the game again.",
-    "The whole game can be played with the keyboard."
+    "Shop: a special item in every section. It opens when you have all the others.",
+    "Each activity gives fewer points, so things take more effort to get. You keep your points and everything you’ve bought.",
+    "The “Continue” buttons are easier to see."
   ],
   "novedades_fr": [
-    "Questions : si tu te trompes, tu vois la bonne réponse et pourquoi, puis la même idée revient dans une autre situation.",
-    "Points : le maximum si tu réussis, la moitié si tu réussis après une erreur, et se tromper en fait perdre.",
-    "Nouvelle boutique : vêtements, casques, perruques, chaussures, animaux et espace premium. Tu gardes ce que tu avais déjà.",
-    "Pour les parents : remettre les points à zéro ou recommencer le jeu.",
-    "On peut jouer entièrement au clavier."
+    "Boutique : un objet spécial dans chaque rubrique. Il s’ouvre quand tu as tous les autres.",
+    "Chaque activité donne moins de points, pour que les objets demandent plus d’efforts. Tu gardes tes points et tes achats.",
+    "Les boutons « Continuer » se voient mieux."
   ]
 }
