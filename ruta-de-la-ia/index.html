@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- Ruta de la IA, creado por Zibert. Se puede jugar, descargar y compartir gratis y sin cambios. Para modificarlo o ganar dinero con él hace falta permiso. -->
-<html lang="es"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PQ+NxbqmG3BkrJ0BIzIUR9qVFZ5xoS1KPhsEgFxR4bM=' 'sha256-nCuQ7okYEZmpfajCalfH8WZhdluqJ2SXFQaCMjo7ldA=' 'sha256-95C3rpe4kHvG9ib8oSrH720wgRGcrENFPBvu7y6sW8I='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://aprende-jugando.github.io; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="es"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rw9QCTX+bcmNCWviwMF5KjPXKvxSMfqT3w33c9d4gmE=' 'sha256-nCuQ7okYEZmpfajCalfH8WZhdluqJ2SXFQaCMjo7ldA=' 'sha256-JGL1ZBtdOU1utz4GTfbGnbjDDaYUS8B4fuXn5M0qpm4='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://aprende-jugando.github.io; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ruta de la IA</title>
 <meta name="description" content="Juego gratuito para aprender a usar la inteligencia artificial, de 8 a 14 años y con un adulto. Sin registro ni anuncios.">
 <meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:site_name" content="Aplicaciones gratuitas">
@@ -1757,7 +1757,6 @@ textarea:focus-visible {
   border-radius: 99px;
   padding: 0 8px;
   background: #fff;
-  animation: sube 0.5s;
 }
 #marca .sube {
   color: #146c3c;
@@ -1858,6 +1857,14 @@ textarea:focus-visible {
   white-space: normal;
   display: inline-block;
 }
+#marca .nueva {
+  animation: sube 0.5s;
+}
+@media (prefers-reduced-motion: reduce) {
+  #marca .nueva {
+    animation: none;
+  }
+}
 </style></head><body>
 <style>
 #ageGate{position:fixed;inset:0;z-index:9999;background:rgba(20,22,46,.82);display:flex;align-items:center;justify-content:center;padding:16px;font-family:Nunito,system-ui,sans-serif}
@@ -1871,7 +1878,7 @@ textarea:focus-visible {
 #ageChip{position:fixed;right:12px;bottom:12px;z-index:9000;border:0;border-radius:99px;background:#1d1f3a;color:#fff;font:800 15px Nunito,sans-serif;padding:10px 16px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25)}
 </style>
 <script>
-const VERSION={"numero":9,"fecha":"2026-12-23","novedades":["Tienda: un artículo especial en cada sección. Se abre cuando tienes todos los demás.","Cada actividad da menos puntos, para que cueste más conseguir las cosas. Tus puntos y tus compras se conservan.","Los botones «Seguir» se ven mejor."],"novedades_ca":["Botiga: un article especial a cada secció. S’obre quan tens tots els altres.","Cada activitat dona menys punts, perquè costi més aconseguir les coses. Els teus punts i les teves compres es conserven.","Els botons «Continua» es veuen millor."],"novedades_en":["Shop: a special item in every section. It opens when you have all the others.","Each activity gives fewer points, so things take more effort to get. You keep your points and everything you’ve bought.","The “Continue” buttons are easier to see."],"novedades_fr":["Boutique : un objet spécial dans chaque rubrique. Il s’ouvre quand tu as tous les autres.","Chaque activité donne moins de points, pour que les objets demandent plus d’efforts. Tu gardes tes points et tes achats.","Les boutons « Continuer » se voient mieux."]},DISPONIBLES=["es","ca","en","fr"];
+const VERSION={"numero":10,"fecha":"2026-12-23","novedades":["Tienda: un artículo especial en cada sección. Se abre cuando tienes todos los demás.","Puntos iguales en todos los juegos: 100 por una misión sin fallos; con fallos, 50 menos 5 por cada uno. La tienda es más barata y conservas lo que tenías.","Los botones «Seguir» se ven mejor."],"novedades_ca":["Botiga: un article especial a cada secció. S’obre quan tens tots els altres.","Punts iguals a tots els jocs: 100 per una missió sense errors; amb errors, 50 menys 5 per cadascun. La botiga és més barata i conserves el que tenies.","Els botons «Continua» es veuen millor."],"novedades_en":["Shop: a special item in every section. It opens when you have all the others.","Same points in all the games: 100 for a mission with no mistakes; with mistakes, 50 minus 5 for each one. The shop is cheaper and you keep what you had.","The “Continue” buttons are easier to see."],"novedades_fr":["Boutique : un objet spécial dans chaque rubrique. Il s’ouvre quand tu as tous les autres.","Mêmes points dans tous les jeux : 100 pour une mission sans erreur ; avec des erreurs, 50 moins 5 pour chacune. La boutique est moins chère et tu gardes ce que tu avais.","Les boutons « Continuer » se voient mieux."]},DISPONIBLES=["es","ca","en","fr"];
 // Con el juego descargado (file://), Chrome a veces pierde lo que se acaba de guardar si se recarga enseguida.
 // Por eso se lleva una copia en la sesión y, al volver, se repone.
 var MIAS = /^(rutaIA|tramoEdadIA|repasoIA)/;
@@ -9469,22 +9476,22 @@ const degradado=(n,colores,tumbado)=>
 const ARCO=['#ff6b6b','#ffa94d','#ffe066','#69db7c','#4dabf7','#b197fc'];
 const TORSO='M30 86H70Q74 86 74 91V122Q74 126 70 126H30Q26 126 26 122V91Q26 86 30 86Z';
 const COSAS=[
-['rosa','color','Rosa',100,'#f783ac'],
-['verde','color','Verde',100,'#69db7c'],
-['naranja','color','Naranja',100,'#ff922b'],
-['morado','color','Morado',100,'#b197fc'],
-['rojo','color','Rojo',100,'#ff6b6b'],
-['negro','color','Negro',150,'#5c6370'],
-['dorado','color','Dorado',350,'#ffd43b'],
-['arcoiris','color','Arcoíris',1050,['#ff6b6b','#ffd43b','#69db7c','#4dabf7','#b197fc'],P],
-['galaxia','color','Galaxia',1400,['#1b1464','#7048e8','#e64980'],P],
+['rosa','color','Rosa',50,'#f783ac'],
+['verde','color','Verde',50,'#69db7c'],
+['naranja','color','Naranja',50,'#ff922b'],
+['morado','color','Morado',50,'#b197fc'],
+['rojo','color','Rojo',50,'#ff6b6b'],
+['negro','color','Negro',50,'#5c6370'],
+['dorado','color','Dorado',150,'#ffd43b'],
+['arcoiris','color','Arcoíris',500,['#ff6b6b','#ffd43b','#69db7c','#4dabf7','#b197fc'],P],
+['galaxia','color','Galaxia',600,['#1b1464','#7048e8','#e64980'],P],
 ['xcolor','color','Aurora de diamante',0,['#e7f5ff','#66d9e8','#d0bfff','#ffdeeb','#96f2d7','#ffffff'],E],
-['oestrella','ojos','Ojos de estrella',200,ojos(x=>estrella(x,46,11,'#ffd43b'))],
+['oestrella','ojos','Ojos de estrella',100,ojos(x=>estrella(x,46,11,'#ffd43b'))],
 [
 'ocorazon',
 'ojos',
 'Ojos de corazón',
-200,
+100,
 ojos(
 x=>
 `<path d="M${x} 56L${x - 10} 46Q${x - 11} 37 ${x - 4} 38Q${x} 39 ${x} 43Q${x} 39 ${x + 4} 38Q${x + 11} 37 ${x + 10} 46Z" fill="#fa5252" ${F}/>`
@@ -9494,7 +9501,7 @@ x=>
 'ogato',
 'ojos',
 'Ojos de gato',
-250,
+100,
 ojos(
 x=>
 `<ellipse cx="${x}" cy="46" rx="10" ry="9" fill="#94d82d" ${F}/><ellipse cx="${x}" cy="46" rx="2.5" ry="7" fill="${TI}"/>`
@@ -9504,7 +9511,7 @@ x=>
 'opestana',
 'ojos',
 'Ojos con pestañas',
-250,
+100,
 ojos(
 x=>
 `<path d="M${x - 8} 41L${x - 12} 36M${x} 38V32M${x + 8} 41L${x + 12} 36" ${F}/><circle cx="${x}" cy="47" r="8" fill="#4dabf7" ${F}/><circle cx="${x}" cy="47" r="3.5" fill="${TI}"/>`
@@ -9514,14 +9521,14 @@ x=>
 'ociclope',
 'ojos',
 'Un solo ojo gigante',
-350,
+150,
 `<circle cx="50" cy="46" r="13" fill="#63e6be" ${F}/><circle cx="50" cy="46" r="6" fill="${TI}"/><circle cx="53" cy="43" r="2.5" fill="#fff"/>`
 ],
 [
 'ohipno',
 'ojos',
 'Ojos hipnóticos',
-1050,
+500,
 ojos(x=>
 ['#e64980','#fff','#7048e8','#fff','#e64980']
 .map((c,i)=>`<circle cx="${x}" cy="46" r="${11 - i * 2.2}" fill="${c}"${i ? '' : ' ' + F}/>`)
@@ -9543,40 +9550,40 @@ chispa(47,37,5,'#ffe066')+
 chispa(75,38,6,'#ffe066'),
 E
 ],
-['cresta','pelo','Cresta',200,`<path ${L} d="M24 20L28 -2L39 9L50 -14L61 9L72 -2L76 20Z" fill="#e64980"/>`],
+['cresta','pelo','Cresta',100,`<path ${L} d="M24 20L28 -2L39 9L50 -14L61 9L72 -2L76 20Z" fill="#e64980"/>`],
 [
 'coletas',
 'pelo',
 'Coletas',
-250,
+100,
 `<g ${L} fill="#a0522d"><path d="M12 26Q-14 20 -12 48Q-10 66 2 64Q12 52 12 26ZM88 26Q114 20 112 48Q110 66 98 64Q88 52 88 26Z"/><path d="M12 36Q10 4 50 4Q90 4 88 36Q70 28 50 14Q30 28 12 36Z"/><circle cx="11" cy="27" r="5" fill="#ff8787"/><circle cx="89" cy="27" r="5" fill="#ff8787"/></g>`
 ],
 [
 'rizos',
 'pelo',
 'Peluca de rizos',
-300,
+150,
 `<g ${L} fill="#ff922b"><circle cx="12" cy="36" r="10"/><circle cx="88" cy="36" r="10"/><circle cx="16" cy="18" r="12"/><circle cx="84" cy="18" r="12"/><circle cx="32" cy="4" r="13"/><circle cx="68" cy="4" r="13"/><circle cx="50" cy="-2" r="14"/></g>`
 ],
 [
 'melena',
 'pelo',
 'Melena larga',
-350,
+150,
 `<path ${L} d="M4 92Q-4 8 30 -4Q50 -11 70 -4Q104 8 96 92Q84 94 82 82Q92 36 72 18Q56 26 34 15Q8 32 18 82Q16 94 4 92Z" fill="#ffd43b"/>`
 ],
 [
 'afro',
 'pelo',
 'Peluca afro',
-400,
+150,
 `<path ${L} d="M8 46Q-14 34 -4 14Q-6 -12 18 -16Q30 -34 50 -28Q70 -34 82 -16Q106 -12 104 14Q114 34 92 46Q90 24 74 21Q50 14 26 21Q10 24 8 46Z" fill="#5c3b1e"/>`
 ],
 [
 'fuego',
 'pelo',
 'Pelo de fuego',
-900,
+400,
 `<g ${L}><path d="M12 30Q2 4 18 -8Q20 4 28 4Q24 -18 46 -34Q46 -14 56 -8Q64 -16 62 -26Q82 -12 78 4Q86 2 86 -6Q100 12 88 30Q70 16 50 18Q30 16 12 30Z" fill="#fa5252"/><path d="M24 20Q22 8 32 6Q36 -6 46 -14Q48 0 58 2Q66 0 68 -4Q78 8 76 20Q50 12 24 20Z" fill="#ffd43b" stroke="none"/></g>`,
 P
 ],
@@ -9592,70 +9599,70 @@ E
 'flor',
 'cabeza',
 'Flor',
-100,
+50,
 `<g ${L}><path d="M66 18V8" stroke="#2b8a3e"/><g fill="#ff8787"><circle cx="66" cy="-9" r="6"/><circle cx="74" cy="-3" r="6"/><circle cx="71" cy="6" r="6"/><circle cx="61" cy="6" r="6"/><circle cx="58" cy="-3" r="6"/></g><circle cx="66" cy="0" r="5" fill="#ffd43b"/></g>`
 ],
 [
 'lana',
 'cabeza',
 'Gorro de lana',
-150,
+50,
 `<g ${L}><path d="M20 20Q20 -8 50 -8Q80 -8 80 20Z" fill="#4dabf7"/><rect x="15" y="12" width="70" height="12" rx="6" fill="#e7f5ff"/><circle cx="50" cy="-11" r="7" fill="#e7f5ff"/></g>`
 ],
 [
 'gorra',
 'cabeza',
 'Gorra',
-150,
+50,
 `<g ${L}><path d="M20 21Q20 -5 50 -5Q80 -5 80 21Z" fill="#fa5252"/><path d="M62 21H104Q100 10 78 10Z" fill="#c92a2a"/></g>`
 ],
 [
 'obra',
 'cabeza',
 'Casco de obra',
-250,
+100,
 `<g ${L}><path d="M18 20Q18 -10 50 -10Q82 -10 82 20Z" fill="#ffd43b"/><path d="M42 -9H58V14H42Z" fill="#fab005"/><rect x="8" y="16" width="84" height="8" rx="4" fill="#ffd43b"/></g>`
 ],
 [
 'chistera',
 'cabeza',
 'Chistera',
-250,
+100,
 `<g ${L}><rect x="29" y="-18" width="42" height="34" rx="4" fill="#495057"/><rect x="29" y="4" width="42" height="9" fill="#fa5252"/><rect x="15" y="13" width="70" height="9" rx="4" fill="#495057"/></g>`
 ],
 [
 'cascos',
 'cabeza',
 'Auriculares',
-300,
+150,
 `<g ${L}><path d="M8 48Q4 -4 50 -4Q96 -4 92 48" fill="none" stroke-width="13"/><path d="M8 48Q4 -4 50 -4Q96 -4 92 48" fill="none" stroke="#e64980" stroke-width="6"/><rect x="-2" y="36" width="18" height="32" rx="8" fill="#e64980"/><rect x="84" y="36" width="18" height="32" rx="8" fill="#e64980"/></g>`
 ],
 [
 'mago',
 'cabeza',
 'Sombrero de mago',
-350,
+150,
 `<g ${L}><path d="M24 14L56 -42L78 14Z" fill="#5f3dc4"/><ellipse cx="50" cy="16" rx="44" ry="8" fill="#5f3dc4"/></g>${estrella(52, -8, 7, '#ffd43b')}`
 ],
 [
 'moto',
 'cabeza',
 'Casco de moto',
-450,
+200,
 `<g ${L}><path d="M6 60Q2 -10 50 -10Q98 -10 94 60Q94 70 84 70H78V40Q78 28 66 28H34Q22 28 22 40V70H16Q6 70 6 60Z" fill="#fa5252"/><path d="M42 -9H58V27H42Z" fill="#fff"/></g>`
 ],
 [
 'vikingo',
 'cabeza',
 'Casco vikingo',
-550,
+200,
 `<g ${L}><path d="M20 10Q-6 8 -8 -22Q8 -8 28 -4ZM80 10Q106 8 108 -22Q92 -8 72 -4Z" fill="#fff3bf"/><path d="M16 22Q14 -10 50 -10Q86 -10 84 22Z" fill="#adb5bd"/><rect x="12" y="14" width="76" height="10" rx="4" fill="#e8a33d"/><path d="M45 -9H55V14H45Z" fill="#e8a33d"/></g>`
 ],
 [
 'corona',
 'cabeza',
 'Corona',
-750,
+400,
 `<g ${L}><path d="M22 20L18 -8L36 5L50 -14L64 5L82 -8L78 20Z" fill="#ffd43b"/><circle cx="50" cy="11" r="4" fill="#e03131"/><circle cx="32" cy="12" r="3" fill="#4dabf7" stroke-width="2"/><circle cx="68" cy="12" r="3" fill="#4dabf7" stroke-width="2"/></g>`,
 P
 ],
@@ -9663,7 +9670,7 @@ P
 'astro',
 'cabeza',
 'Casco de astronauta',
-1200,
+500,
 `<circle cx="50" cy="48" r="55" fill="#a5d8ff" fill-opacity=".3" stroke="${TI}" stroke-width="7"/><circle cx="50" cy="48" r="55" fill="none" stroke="#f1f3f5" stroke-width="3"/><path d="M14 30Q22 12 40 5" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><g ${L}><rect x="-14" y="38" width="13" height="24" rx="5" fill="#ff922b"/><rect x="101" y="38" width="13" height="24" rx="5" fill="#ff922b"/></g>`,
 P
 ],
@@ -9675,54 +9682,54 @@ P
 `<defs>${degradado('xc', ['#ffffff', '#99e9f2', '#4dabf7', '#9775fa'])}</defs><g ${L}><path d="M14 22L4 -10L22 2L28 -26L41 -4L50 -44L59 -4L72 -26L78 2L96 -10L86 22Z" fill="url(#xc§)"/><path d="M12 14Q50 26 88 14V24Q50 36 12 24Z" fill="#ffe066"/></g><path d="M50 -36V10M28 -18L34 10M72 -18L66 10M9 -2L20 12M91 -2L80 12" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M50 16L57 24L50 32L43 24Z" fill="#f06595" ${F}/><circle cx="29" cy="24" r="4" fill="#3bc9db" ${F}/><circle cx="71" cy="24" r="4" fill="#3bc9db" ${F}/>${chispa(50, -44, 9, '#ffe066')}${chispa(16, -18, 6)}${chispa(88, -20, 6)}`,
 E
 ],
-['nariz','cara','Nariz de payaso',100,`<circle ${L} cx="50" cy="60" r="8" fill="#ff4d4d"/>`],
+['nariz','cara','Nariz de payaso',50,`<circle ${L} cx="50" cy="60" r="8" fill="#ff4d4d"/>`],
 [
 'redondas',
 'cara',
 'Gafas redondas',
-200,
+100,
 `<g ${L} fill="none"><circle cx="37" cy="46" r="13"/><circle cx="63" cy="46" r="13"/></g>`
 ],
 [
 'parche',
 'cara',
 'Parche de pirata',
-250,
+100,
 `<path ${L} d="M16 34L84 40" fill="none"/><path ${L} d="M52 36H74Q76 56 63 57Q50 56 52 36Z" fill="#1d1f3a"/>`
 ],
 [
 'tresd',
 'cara',
 'Gafas 3D',
-300,
+150,
 `<g ${L}><rect x="18" y="34" width="64" height="24" rx="5" fill="#fff"/><rect x="24" y="39" width="22" height="14" fill="#ff6b6b" stroke-width="3"/><rect x="54" y="39" width="22" height="14" fill="#3bc9db" stroke-width="3"/></g>`
 ],
 [
 'sol',
 'cara',
 'Gafas de sol',
-300,
+150,
 `<g ${L}><path d="M18 38H82" fill="none"/><path d="M24 38H47Q47 57 36 57Q24 57 24 38ZM53 38H76Q76 57 64 57Q53 57 53 38Z" fill="#1d1f3a"/><path d="M30 43L35 51M59 43L64 51" stroke="#fff" stroke-width="3"/></g>`
 ],
 [
 'buceo',
 'cara',
 'Gafas de bucear',
-350,
+150,
 `<g ${L}><path d="M12 46H88" stroke-width="9"/><path d="M28 32H72Q82 32 82 45Q82 60 68 60H60L50 54L40 60H32Q18 60 18 45Q18 32 28 32Z" fill="#74c0fc" fill-opacity=".55" stroke="#1971c2" stroke-width="6"/></g>`
 ],
 [
 'gestrella',
 'cara',
 'Gafas de estrella',
-400,
+150,
 `<path ${L} d="M18 44H82"/><g fill-opacity=".9">${ojos(x => estrella(x, 46, 16, '#ff8ad8'))}</g>`
 ],
 [
 'visor',
 'cara',
 'Visor del futuro',
-1100,
+500,
 `<g ${L}><path d="M12 36H88L82 56H60L50 50L40 56H18Z" fill="#15aabf"/><path d="M20 42H80" stroke="#99e9f2" stroke-width="4"/><path d="M26 49H34M66 49H74" stroke="#ff8ad8" stroke-width="4"/></g>`,
 P
 ],
@@ -9738,22 +9745,22 @@ E
 'bigote',
 'barba',
 'Bigote',
-250,
+100,
 `<path d="M50 63Q40 56 32 63Q28 68 21 64Q27 77 41 73Q47 71 50 68Q53 71 59 73Q73 77 79 64Q72 68 68 63Q60 56 50 63Z" fill="#5c3b1e" stroke="#1d1f3a" stroke-width="2"/>`
 ],
-['perilla','barba','Perilla',250,`<path ${F} d="M40 76Q50 82 60 76Q62 92 50 98Q38 92 40 76Z" fill="#5c3b1e"/>`],
+['perilla','barba','Perilla',100,`<path ${F} d="M40 76Q50 82 60 76Q62 92 50 98Q38 92 40 76Z" fill="#5c3b1e"/>`],
 [
 'lenador',
 'barba',
 'Barba pelirroja',
-400,
+150,
 `<path ${L} d="M15 54Q24 66 36 63Q50 58 64 63Q76 66 85 54Q90 84 72 92Q50 104 28 92Q10 84 15 54Z" fill="#d9480f"/><path d="M40 74Q50 82 60 74Z" fill="#fff" ${F}/>`
 ],
 [
 'sabio',
 'barba',
 'Barba de sabio',
-550,
+200,
 `<path ${L} d="M15 56Q26 66 38 62Q50 58 62 62Q74 66 85 56Q88 90 68 108Q56 118 50 134Q44 118 32 108Q12 90 15 56Z" fill="#f1f3f5"/><path d="M40 73Q50 81 60 73Z" fill="#ff8787" ${F}/><path d="M36 90Q40 100 44 106M64 90Q60 100 56 106" fill="none" stroke="#adb5bd" stroke-width="3" stroke-linecap="round"/>`
 ],
 [
@@ -9768,7 +9775,7 @@ E
 'rayas',
 'ropa',
 'Camiseta de rayas',
-200,
+100,
 `<path ${L} d="${TORSO}" fill="#fff"/><path d="M28 97H72M28 107H72M28 117H72" stroke="#fa5252" stroke-width="5"/>`,
 manga('#fff')
 ],
@@ -9776,7 +9783,7 @@ manga('#fff')
 'jersey',
 'ropa',
 'Jersey de punto',
-250,
+100,
 `<path ${L} d="${TORSO}" fill="#38a169"/><path d="M29 104L36 98L43 104L50 98L57 104L64 98L71 104" fill="none" stroke="#ffec99" stroke-width="4" stroke-linejoin="round"/><path d="M29 120H71" stroke="#22543d" stroke-width="4"/>`,
 manga('#38a169')
 ],
@@ -9784,7 +9791,7 @@ manga('#38a169')
 'equipo',
 'ropa',
 'Equipación de fútbol',
-300,
+150,
 `<path ${L} d="${TORSO}" fill="#ffd43b"/><path d="M27 116H73V122Q73 125 70 125H30Q27 125 27 122Z" fill="#1971c2"/><text x="50" y="111" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="20" fill="#1971c2">10</text>`,
 manga('#ffd43b')
 ],
@@ -9792,7 +9799,7 @@ manga('#ffd43b')
 'bata',
 'ropa',
 'Bata de laboratorio',
-350,
+150,
 `<path ${L} d="M30 86H70Q74 86 74 91V136H26V91Q26 86 30 86Z" fill="#fff"/><path ${F} d="M42 87L50 102L58 87M50 102V135" fill="none"/><rect x="57" y="108" width="11" height="10" fill="#d0ebff" ${F}/><path d="M61 107V102" stroke="#e03131" stroke-width="3"/>`,
 manga('#fff')
 ],
@@ -9800,7 +9807,7 @@ manga('#fff')
 'vaquera',
 'ropa',
 'Chaqueta vaquera',
-400,
+150,
 `<path ${L} d="${TORSO}" fill="#4c7fb8"/><path d="M43 88H57V124H43Z" fill="#fff"/><path ${F} d="M43 88V124M57 88V124M30 101H40M60 101H70" fill="none"/><circle cx="38" cy="112" r="1.8" fill="#ffd43b"/><circle cx="62" cy="112" r="1.8" fill="#ffd43b"/>`,
 manga('#4c7fb8')
 ],
@@ -9808,7 +9815,7 @@ manga('#4c7fb8')
 'cuero',
 'ropa',
 'Chaqueta de cuero',
-550,
+200,
 `<path ${L} d="${TORSO}" fill="#343a40"/><path ${F} d="M34 87L44 106L50 96L56 106L66 87Z" fill="#fff"/><path d="M50 97L46 125" stroke="#ced4da" stroke-width="3"/><path d="M58 114H68" stroke="#ced4da" stroke-width="3"/>`,
 manga('#343a40')
 ],
@@ -9816,7 +9823,7 @@ manga('#343a40')
 'esmoquin',
 'ropa',
 'Esmoquin de gala',
-850,
+400,
 `<path ${L} d="${TORSO}" fill="#5f3dc4"/><path ${F} d="M36 87H64L50 114Z" fill="#fff"/><path ${F} d="M50 93L41 88V98ZM50 93L59 88V98Z" fill="#fa5252"/>${estrella(35, 112, 4, '#ffd43b')}${estrella(66, 117, 4, '#ffd43b')}<circle cx="50" cy="104" r="2" fill="${TI}"/>`,
 manga('#5f3dc4',P)
 ],
@@ -9824,7 +9831,7 @@ manga('#5f3dc4',P)
 'espacial',
 'ropa',
 'Traje espacial',
-1300,
+600,
 `<path ${L} d="${TORSO}" fill="#f1f3f5"/><rect x="36" y="95" width="28" height="18" rx="3" fill="#495057" ${F}/><circle cx="43" cy="104" r="3.5" fill="#ff6b6b"/><circle cx="51" cy="104" r="3.5" fill="#ffd43b"/><circle cx="59" cy="104" r="3.5" fill="#69db7c"/><path d="M28 120H72" stroke="#ff922b" stroke-width="5"/>`,
 manga('#f1f3f5',P)
 ],
@@ -9840,7 +9847,7 @@ manga('#ffd43b',E)
 'zapatillas',
 'zapatos',
 'Zapatillas',
-200,
+100,
 pies(
 x=>
 `<path ${F} d="M${x - 6} 138H${x + 4}L${x + 9} 146V152H${x - 7}Z" fill="#fa5252"/><path d="M${x - 7} 151H${x + 9}" stroke="#fff" stroke-width="3"/>`
@@ -9850,15 +9857,15 @@ x=>
 'agua',
 'zapatos',
 'Botas de agua',
-250,
+100,
 pies(x=>`<path ${F} d="M${x - 6} 128H${x + 5}V142Q${x + 10} 144 ${x + 9} 152H${x - 7}Z" fill="#ffd43b"/>`)
 ],
-['aletas','zapatos','Aletas',300,`<path ${F} d="M35 140H45L42 154H20ZM55 140H65L80 154H58Z" fill="#20c997"/>`],
+['aletas','zapatos','Aletas',150,`<path ${F} d="M35 140H45L42 154H20ZM55 140H65L80 154H58Z" fill="#20c997"/>`],
 [
 'patines',
 'zapatos',
 'Patines',
-500,
+200,
 pies(
 x=>
 `<path ${F} d="M${x - 6} 128H${x + 4}V139L${x + 8} 146H${x - 6}Z" fill="#ff8ad8"/><circle cx="${x - 3}" cy="150" r="3.5" fill="#ffd43b" ${F}/><circle cx="${x + 6}" cy="150" r="3.5" fill="#ffd43b" ${F}/>`
@@ -9868,7 +9875,7 @@ x=>
 'propulsor',
 'zapatos',
 'Botas cohete',
-1000,
+400,
 pies(
 x=>
 `<path d="M${x - 5} 146L${x} 164L${x + 5} 146Z" fill="#ffd43b" stroke="#fa5252" stroke-width="3"/><path ${F} d="M${x - 7} 128H${x + 7}V146H${x - 7}Z" fill="#ced4da"/><path d="M${x - 6} 135H${x + 6}" stroke="#fa5252" stroke-width="4"/>`
@@ -9887,42 +9894,42 @@ E
 'globo',
 'mano',
 'Globo',
-150,
+50,
 `<path d="M91 113Q98 90 104 62" fill="none" stroke="${TI}" stroke-width="2.5"/><ellipse ${L} cx="106" cy="44" rx="14" ry="18" fill="#ff6b6b"/><path d="M100 36Q102 31 106 31" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>`
 ],
 [
 'lupa',
 'mano',
 'Lupa',
-200,
+100,
 `<path d="M91 116L97 106" ${L} stroke-width="8"/><circle ${L} cx="103" cy="95" r="12" fill="#d0ebff" fill-opacity=".8"/>`
 ],
 [
 'varita',
 'mano',
 'Varita mágica',
-350,
+150,
 `<path d="M90 118L102 92" stroke="${TI}" stroke-width="6" stroke-linecap="round"/>${estrella(104, 86, 12, '#ffd43b')}`
 ],
 [
 'pelota',
 'mano',
 'Balón',
-250,
+100,
 `<circle ${L} cx="99" cy="116" r="13" fill="#fff"/><path d="M99 109L106 114L103 122H95L92 114Z" fill="${TI}"/>`
 ],
 [
 'guitarra',
 'mano',
 'Guitarra eléctrica',
-700,
+200,
 `<g ${L} transform="rotate(38 70 112)"><rect x="66" y="66" width="8" height="40" fill="#e8a33d"/><rect x="63" y="56" width="14" height="12" rx="3" fill="#495057"/><path d="M58 102Q70 96 82 102Q88 110 80 116Q88 130 70 131Q52 130 60 116Q52 110 58 102Z" fill="#e03131"/><circle cx="70" cy="118" r="4" fill="#fff"/></g>`
 ],
 [
 'trofeo',
 'mano',
 'Trofeo de campeón',
-1050,
+500,
 `<g ${L}><path d="M88 82Q78 82 82 92Q85 98 92 98M112 82Q122 82 118 92Q115 98 108 98" fill="none"/><path d="M87 76H113V90Q112 102 100 104Q88 102 87 90Z" fill="#ffd43b"/><path d="M100 104V112M91 114H109" stroke-width="6"/></g>${estrella(100, 88, 6, '#fff')}`,
 P
 ],
@@ -9934,19 +9941,19 @@ P
 `<defs>${degradado('xm', ARCO)}</defs><path d="M86 134L100 78" stroke="${TI}" stroke-width="9" stroke-linecap="round"/><path d="M86 134L100 78" stroke="#ffd43b" stroke-width="4" stroke-linecap="round"/><path ${F} d="M92 78Q78 60 92 44Q90 60 102 70Q114 62 116 46Q126 64 110 80Z" fill="#ffd43b"/><path ${L} d="M104 30L117 46L106 68L92 48Z" fill="url(#xm§)"/><path d="M104 34V62M95 48L114 46" stroke="#fff" stroke-width="2" opacity=".85"/>${chispa(120, 30, 7, '#ffe066')}${chispa(88, 34, 5)}`,
 E
 ],
-['capa','espalda','Capa',400,`<path ${L} d="M22 60Q-2 78 -6 100Q50 90 106 100Q102 78 78 60Z" fill="#e03131"/>`],
+['capa','espalda','Capa',150,`<path ${L} d="M22 60Q-2 78 -6 100Q50 90 106 100Q102 78 78 60Z" fill="#e03131"/>`],
 [
 'alas',
 'espalda',
 'Alas',
-450,
+200,
 `<path ${L} d="M20 66Q-10 20 -14 58Q-16 88 20 80ZM80 66Q110 20 114 58Q116 88 80 80Z" fill="#e7f5ff"/>`
 ],
 [
 'cohete',
 'espalda',
 'Mochila cohete',
-1000,
+400,
 `<g ${L}><path d="M-6 88L0 104L8 88ZM92 88L100 104L106 88Z" fill="#ff922b"/><path d="M-8 88V52Q0 34 10 52V88ZM90 88V52Q100 34 108 52V88Z" fill="#ced4da"/></g>`,
 P
 ],
@@ -9954,7 +9961,7 @@ P
 'dalas',
 'espalda',
 'Alas de dragón',
-1700,
+600,
 `<path ${L} d="M22 74Q4 26 -26 30Q-18 44 -24 58Q-12 56 -10 72Q4 66 22 84ZM78 74Q96 26 126 30Q118 44 124 58Q112 56 110 72Q96 66 78 84Z" fill="#2f9e44"/>`,
 P
 ],
@@ -9987,28 +9994,28 @@ E
 'gatito',
 'mascota',
 'Gatito',
-500,
+200,
 `<g ${F}><path d="M-22 150Q-34 146 -30 134" fill="none" stroke-width="5"/><path d="M-24 152Q-26 134 -14 134H-4Q6 136 4 152Z" fill="#ffa94d"/><path d="M-17 118L-15 108L-8 113H0L6 108L9 118Q10 134 -4 134Q-18 134 -17 118Z" fill="#ffa94d"/><circle cx="-9" cy="121" r="1.6" fill="${TI}"/><circle cx="1" cy="121" r="1.6" fill="${TI}"/><path d="M-6 127Q-4 129 -2 127" fill="none"/></g>`
 ],
 [
 'perrito',
 'mascota',
 'Perrito',
-500,
+200,
 `<g ${F}><path d="M-24 152Q-26 134 -14 134H-4Q6 136 4 152Z" fill="#fff3bf"/><rect x="-17" y="110" width="26" height="24" rx="10" fill="#fff3bf"/><path d="M-16 112Q-26 112 -23 128Q-16 128 -14 118ZM8 112Q18 112 15 128Q8 128 6 118Z" fill="#a0522d"/><circle cx="-9" cy="120" r="1.8" fill="${TI}"/><circle cx="1" cy="120" r="1.8" fill="${TI}"/><circle cx="-4" cy="126" r="2.6" fill="${TI}"/></g>`
 ],
 [
 'bebe',
 'mascota',
 'Robot bebé',
-700,
+200,
 `<g ${F}><path d="M-4 112V104" /><circle cx="-4" cy="102" r="3" fill="#ffd23f"/><rect x="-20" y="112" width="32" height="28" rx="9" fill="#ff8ad8"/><rect x="-15" y="118" width="22" height="12" rx="6" fill="#fff"/><path d="M-12 141V151M4 141V151" stroke-width="5"/></g><circle cx="-9" cy="124" r="2.5" fill="${TI}"/><circle cx="1" cy="124" r="2.5" fill="${TI}"/><path d="M-8 134Q-4 138 0 134" fill="none" stroke="${TI}" stroke-width="2.5"/>`
 ],
 [
 'dragon',
 'mascota',
 'Dragón',
-1900,
+600,
 `<g ${F}><path d="M4 146Q16 150 14 138" fill="none" stroke-width="5"/><path d="M-20 130Q-34 116 -32 134Q-30 142 -20 140Z" fill="#ffd43b"/><path d="M-24 152Q-24 130 -8 130Q8 132 6 152Z" fill="#37b24d"/><path d="M-12 152Q-12 138 -6 138Q0 140 -1 152Z" fill="#d8f5a2" stroke="none"/><path d="M-16 106L-18 96L-10 103ZM2 106L6 96L-3 103Z" fill="#ffd43b"/><path d="M-20 116Q-20 103 -6 103Q8 103 8 116Q12 130 -4 131Q-20 130 -20 116Z" fill="#37b24d"/></g><circle cx="-11" cy="114" r="2.4" fill="${TI}"/><circle cx="0" cy="114" r="2.4" fill="${TI}"/><path d="M-12 123Q-5 128 1 123" fill="none" stroke="${TI}" stroke-width="2.5"/><path d="M-30 122Q-42 118 -40 126Q-38 130 -28 127Z" fill="#ff922b" ${F}/>`,
 P
 ],
@@ -10022,7 +10029,7 @@ E
 ]
 ].concat(
 window.DIBUJOS.extra.map((d,i,l)=>
-i===l.length-1?['d'+i,'dibujo',d,0,d,E]:['d'+i,'dibujo',d,150,d]
+i===l.length-1?['d'+i,'dibujo',d,0,d,E]:['d'+i,'dibujo',d,50,d]
 )
 );
 const SITIOS=[
@@ -10083,8 +10090,8 @@ const MISION=100,
 FALLO=5,
 RETO=25,
 PREG=20,
-PASO=10,
-TALLER=25;
+PASO=15,
+TALLER=30;
 let P={v:3,b:0,p:{},g:0,c:{},x:{}},
 antes=0;
 const objeto=x=>(x&&typeof x==='object'&&!Array.isArray(x)?x:{});
@@ -10205,34 +10212,29 @@ bolsa();
 return d;
 }
 const chapa=n=>(n?`<p class="gana${n < 0 ? ' resta' : ''}">💎 ${n > 0 ? '+' + n : '−' + -n} puntos</p>`:'');
-const vale=n=>Math.max(1,Math.round(MISION /2 /n))*2,
-cuenta=(r,v)=>r.b*v+(r.m*v)/2-r.f*FALLO;
-function mision(id,r,v,n){
+const cuenta=r=>(r.f||r.m?Math.max(0,MISION /2-r.f*FALLO):MISION);
+function mision(id,r){
 const k=T+':g:'+id,
 habia=k in P.p,
 a=P.p[k]||0,
-s=cuenta(r,v),
+s=cuenta(r),
 d=!habia||s>a?mueve(k,s):0,
 mejor=Math.max(s,habia?a:s);
 return(
-`<div class="cuentas"><p><b>Tus puntos en esta misión</b></p><ul><li>✅ Aciertos a la primera: ${r.b} × ${v} = ${r.b * v}</li>${r.m ? `<li>🌓 Aciertos a medias: ${r.m} × ${v / 2} = ${(r.m * v) / 2}</li>` : ''}${r.f ? `<li>❌ Fallos: ${r.f} × −${FALLO} = −${r.f * FALLO}</li>` : ''}<li><b>Total: ${s} de ${n * v}</b></li></ul></div>`+
+`<div class="cuentas"><p><b>Tus puntos en esta misión</b></p><ul>${s === MISION ? `<li>✅ Todo a la primera: ${MISION}</li>` : `<li>🌓 Superada, pero no a la primera: ${MISION / 2}</li>`}${r.f ? `<li>❌ Fallos: ${r.f} × −${FALLO} = −${r.f * FALLO}</li>` : ''}<li><b>Total: ${s} de ${MISION}</b></li></ul></div>`+
 chapa(d)+
-`<p>${habia ? (d ? '¡Has mejorado tu marca!' : `Tu mejor marca aquí es ${mejor}. Esta vez no cambia nada.`) : s < 0 ? 'Esta vez has fallado más de lo que has acertado. Si la repites y te sale mejor, los recuperas.' : ''} ${mejor < n * v ? `Si la repites, cuenta tu mejor partida: puedes llegar a ${n * v}.` : '¡Es el máximo!'}</p>`
+`<p>${habia ? (d ? '¡Has mejorado tu marca!' : `Tu mejor marca aquí es ${mejor}. Esta vez no cambia nada.`) : ''} ${mejor < MISION ? `Si la repites, cuenta tu mejor partida: puedes llegar a ${MISION}.` : '¡Es el máximo!'}</p>`
 );
 }
 const una=(k,n)=>(k in P.p?0:mueve(k,n));
 const reto=id=>una(T+':f:'+id,RETO);
 const pregunta=(id,intento)=>{
 const k=T+':q:'+id;
-return k in P.p?'':chapa(una(k,intento?PREG /2:PREG));
+return k in P.p?'':chapa(una(k,Math.round(PREG /2**intento)));
 };
 const falla=(id,ultima)=>{
-const k=T+':q:'+id,
-e=T+':e:'+id;
-if(k in P.p)return'';
-const d=mueve(e,(P.p[e]||0)-FALLO);
-if(ultima)una(k,0);
-return chapa(d);
+if(ultima)una(T+':q:'+id,0);
+return'';
 };
 const parada=(id,taller)=>chapa(una(T+':d:'+id,taller?TALLER:PASO));
 const robot=(m,x,corte)=>ARMARIO.robot(m,x||P.x,corte);
@@ -10257,7 +10259,7 @@ $('irtienda').onclick=f;
 bolsa();
 }
 const reglas=()=>
-`<details><summary><b>¿Cómo se ganan los puntos?</b></summary><ul class="webs"><li><b>Aciertas a la primera:</b> el máximo.</li><li><b>Aciertas después de un fallo:</b> la mitad.</li><li><b>Fallas:</b> restas ${FALLO}. El total nunca baja de cero y lo que ya has comprado no se pierde.</li><li><b>Misiones:</b> unos ${MISION} puntos cada una si no fallas. Si repites, cuenta tu mejor partida.</li><li><b>Preguntas de las rondas:</b> ${PREG} a la primera o ${PREG / 2} si aciertas después.</li><li><b>Con tu adulto:</b> ${RETO} por cada reto en familia y ${TALLER} por cada taller.</li><li><b>Cofre y guardiana:</b> ${PASO} cada parada.</li><li><b>Especiales 🎁:</b> no se compran. Cada uno se abre cuando tienes todo lo demás de su sección.</li></ul><p>Los puntos no cuestan dinero ni se pueden comprar. Lo premium ⭐ también se consigue solo jugando. Para aprender no hace falta gastar nada.</p></details>`;
+`<details><summary><b>¿Cómo se ganan los puntos?</b></summary><ul class="webs"><li><b>Misión sin ningún fallo:</b> ${MISION} puntos.</li><li><b>Misión con fallos:</b> ${MISION / 2}, y cada fallo resta ${FALLO}. Nunca baja de cero.</li><li><b>Si repites:</b> cuenta tu mejor partida.</li><li><b>Preguntas de las rondas:</b> ${PREG} a la primera, ${PREG / 2} tras un fallo y ${PREG / 4} tras dos.</li><li><b>Con tu adulto:</b> ${RETO} por cada reto en familia y ${TALLER} por cada taller.</li><li><b>Cofre y guardiana:</b> ${PASO} cada parada.</li><li><b>Especiales 🎁:</b> no se compran. Cada uno se abre cuando tienes todo lo demás de su sección.</li></ul><p>Lo que ya has comprado no se pierde. Los puntos no cuestan dinero ni se pueden comprar. Lo premium ⭐ también se consigue solo jugando. Para aprender no hace falta gastar nada.</p></details>`;
 let sitio='ropa';
 function tienda(volver){
 let sel=null,
@@ -10386,7 +10388,7 @@ app.querySelectorAll('[data-s]').forEach(b=>(b.onclick=()=>abre(b.dataset.s)));
 $('home').onclick=volver;
 abre(sitio);
 }
-return{robot,mision,vale,cuenta,FALLO,reto,pregunta,falla,parada,tarjeta,enlaza,tienda,reglas,tengo};
+return{robot,mision,cuenta,MISION,FALLO,reto,pregunta,falla,parada,tarjeta,enlaza,tienda,reglas,tengo};
 })();
 const MIS=(function(){
 const T=window.TRAMO||0,
@@ -10497,30 +10499,30 @@ final:()=>5
 function juega(m){
 JUEGOS.actual=m.id;
 const n=TOTAL[m.id]();
-J={b:0,m:0,f:0,n,v:PREMIOS.vale(n),tras:false};
+J={b:0,m:0,f:0,n,tras:false};
 marcador();
 JUEGOS[m.id]($('jg'),()=>gana(m));
 }
-function marcador(d){
+function marcador(mal){
 const e=$('marca');
 if(!e)return;
 e.hidden=!J;
 if(!J)return;
-e.innerHTML=`💎 ${PREMIOS.cuenta(J, J.v)} <small>de ${J.n * J.v}</small>${d ? `<b class="${d < 0 ? 'baja' : 'sube'}">${d > 0 ? '+' + d : '−' + -d}</b>` : ''}`;
+e.innerHTML=`💎 ${PREMIOS.cuenta(J)} <small>en juego · ✅ ${J.b + J.m} de ${J.n}</small>${J.f ? `<b class="baja${mal ? ' nueva' : ''}">❌ ${J.f}</b>` : ''}`;
 }
 function puntua(m,modo){
 if(!J)return;
 if(m==='mal'){
 J.f++;
 J.tras=true;
-return marcador(-PREMIOS.FALLO);
+return marcador(true);
 }
 if(m!=='bien'||modo==='no')return;
 const medio=modo==='medio'||(!modo&&J.tras);
 if(!modo)J.tras=false;
 if(J.b+J.m>=J.n)return;
 medio?J.m++:J.b++;
-marcador(medio?J.v /2:J.v);
+marcador();
 }
 const avisa=t=>di(t,'mal','no');
 function di(html,m,modo){
@@ -10614,7 +10616,7 @@ confeti();
 son('fin');
 const f=m.id!=='final'&&hechas()===PIDE&&!M.g.final;
 const h=document.createElement('div');
-h.innerHTML=`<div class="msg good" style="font-size:20px">⭐ ¡Misión superada! ${esc(m.aprende[T])}</div>${PREMIOS.mision(m.id, J, J.v, J.n)}${f ? '<div class="msg warn">🔐 ¡Se ha abierto «La gran fuga»! La tienes al final del mapa.</div>' : ''}<div id="fam"></div>`;
+h.innerHTML=`<div class="msg good" style="font-size:20px">⭐ ¡Misión superada! ${esc(m.aprende[T])}</div>${PREMIOS.mision(m.id, J)}${f ? '<div class="msg warn">🔐 ¡Se ha abierto «La gran fuga»! La tienes al final del mapa.</div>' : ''}<div id="fam"></div>`;
 J=null;
 marcador();
 if(m.id==='final'){
@@ -15875,22 +15877,22 @@ const degradado=(n,colores,tumbado)=>
 const ARCO=['#ff6b6b','#ffa94d','#ffe066','#69db7c','#4dabf7','#b197fc'];
 const TORSO='M30 86H70Q74 86 74 91V122Q74 126 70 126H30Q26 126 26 122V91Q26 86 30 86Z';
 const COSAS=[
-['rosa','color','Rosa',100,'#f783ac'],
-['verde','color','Verd',100,'#69db7c'],
-['naranja','color','Taronja',100,'#ff922b'],
-['morado','color','Lila',100,'#b197fc'],
-['rojo','color','Vermell',100,'#ff6b6b'],
-['negro','color','Negre',150,'#5c6370'],
-['dorado','color','Daurat',350,'#ffd43b'],
-['arcoiris','color','Arc de Sant Martí',1050,['#ff6b6b','#ffd43b','#69db7c','#4dabf7','#b197fc'],P],
-['galaxia','color','Galàxia',1400,['#1b1464','#7048e8','#e64980'],P],
+['rosa','color','Rosa',50,'#f783ac'],
+['verde','color','Verd',50,'#69db7c'],
+['naranja','color','Taronja',50,'#ff922b'],
+['morado','color','Lila',50,'#b197fc'],
+['rojo','color','Vermell',50,'#ff6b6b'],
+['negro','color','Negre',50,'#5c6370'],
+['dorado','color','Daurat',150,'#ffd43b'],
+['arcoiris','color','Arc de Sant Martí',500,['#ff6b6b','#ffd43b','#69db7c','#4dabf7','#b197fc'],P],
+['galaxia','color','Galàxia',600,['#1b1464','#7048e8','#e64980'],P],
 ['xcolor','color','Aurora de diamant',0,['#e7f5ff','#66d9e8','#d0bfff','#ffdeeb','#96f2d7','#ffffff'],E],
-['oestrella','ojos','Ulls d’estrella',200,ojos(x=>estrella(x,46,11,'#ffd43b'))],
+['oestrella','ojos','Ulls d’estrella',100,ojos(x=>estrella(x,46,11,'#ffd43b'))],
 [
 'ocorazon',
 'ojos',
 'Ulls de cor',
-200,
+100,
 ojos(
 x=>
 `<path d="M${x} 56L${x - 10} 46Q${x - 11} 37 ${x - 4} 38Q${x} 39 ${x} 43Q${x} 39 ${x + 4} 38Q${x + 11} 37 ${x + 10} 46Z" fill="#fa5252" ${F}/>`
@@ -15900,7 +15902,7 @@ x=>
 'ogato',
 'ojos',
 'Ulls de gat',
-250,
+100,
 ojos(
 x=>
 `<ellipse cx="${x}" cy="46" rx="10" ry="9" fill="#94d82d" ${F}/><ellipse cx="${x}" cy="46" rx="2.5" ry="7" fill="${TI}"/>`
@@ -15910,7 +15912,7 @@ x=>
 'opestana',
 'ojos',
 'Ulls amb pestanyes',
-250,
+100,
 ojos(
 x=>
 `<path d="M${x - 8} 41L${x - 12} 36M${x} 38V32M${x + 8} 41L${x + 12} 36" ${F}/><circle cx="${x}" cy="47" r="8" fill="#4dabf7" ${F}/><circle cx="${x}" cy="47" r="3.5" fill="${TI}"/>`
@@ -15920,14 +15922,14 @@ x=>
 'ociclope',
 'ojos',
 'Un sol ull gegant',
-350,
+150,
 `<circle cx="50" cy="46" r="13" fill="#63e6be" ${F}/><circle cx="50" cy="46" r="6" fill="${TI}"/><circle cx="53" cy="43" r="2.5" fill="#fff"/>`
 ],
 [
 'ohipno',
 'ojos',
 'Ulls hipnòtics',
-1050,
+500,
 ojos(x=>
 ['#e64980','#fff','#7048e8','#fff','#e64980']
 .map((c,i)=>`<circle cx="${x}" cy="46" r="${11 - i * 2.2}" fill="${c}"${i ? '' : ' ' + F}/>`)
@@ -15949,40 +15951,40 @@ chispa(47,37,5,'#ffe066')+
 chispa(75,38,6,'#ffe066'),
 E
 ],
-['cresta','pelo','Cresta',200,`<path ${L} d="M24 20L28 -2L39 9L50 -14L61 9L72 -2L76 20Z" fill="#e64980"/>`],
+['cresta','pelo','Cresta',100,`<path ${L} d="M24 20L28 -2L39 9L50 -14L61 9L72 -2L76 20Z" fill="#e64980"/>`],
 [
 'coletas',
 'pelo',
 'Cues',
-250,
+100,
 `<g ${L} fill="#a0522d"><path d="M12 26Q-14 20 -12 48Q-10 66 2 64Q12 52 12 26ZM88 26Q114 20 112 48Q110 66 98 64Q88 52 88 26Z"/><path d="M12 36Q10 4 50 4Q90 4 88 36Q70 28 50 14Q30 28 12 36Z"/><circle cx="11" cy="27" r="5" fill="#ff8787"/><circle cx="89" cy="27" r="5" fill="#ff8787"/></g>`
 ],
 [
 'rizos',
 'pelo',
 'Perruca de rínxols',
-300,
+150,
 `<g ${L} fill="#ff922b"><circle cx="12" cy="36" r="10"/><circle cx="88" cy="36" r="10"/><circle cx="16" cy="18" r="12"/><circle cx="84" cy="18" r="12"/><circle cx="32" cy="4" r="13"/><circle cx="68" cy="4" r="13"/><circle cx="50" cy="-2" r="14"/></g>`
 ],
 [
 'melena',
 'pelo',
 'Cabellera llarga',
-350,
+150,
 `<path ${L} d="M4 92Q-4 8 30 -4Q50 -11 70 -4Q104 8 96 92Q84 94 82 82Q92 36 72 18Q56 26 34 15Q8 32 18 82Q16 94 4 92Z" fill="#ffd43b"/>`
 ],
 [
 'afro',
 'pelo',
 'Perruca afro',
-400,
+150,
 `<path ${L} d="M8 46Q-14 34 -4 14Q-6 -12 18 -16Q30 -34 50 -28Q70 -34 82 -16Q106 -12 104 14Q114 34 92 46Q90 24 74 21Q50 14 26 21Q10 24 8 46Z" fill="#5c3b1e"/>`
 ],
 [
 'fuego',
 'pelo',
 'Cabells de foc',
-900,
+400,
 `<g ${L}><path d="M12 30Q2 4 18 -8Q20 4 28 4Q24 -18 46 -34Q46 -14 56 -8Q64 -16 62 -26Q82 -12 78 4Q86 2 86 -6Q100 12 88 30Q70 16 50 18Q30 16 12 30Z" fill="#fa5252"/><path d="M24 20Q22 8 32 6Q36 -6 46 -14Q48 0 58 2Q66 0 68 -4Q78 8 76 20Q50 12 24 20Z" fill="#ffd43b" stroke="none"/></g>`,
 P
 ],
@@ -15998,70 +16000,70 @@ E
 'flor',
 'cabeza',
 'Flor',
-100,
+50,
 `<g ${L}><path d="M66 18V8" stroke="#2b8a3e"/><g fill="#ff8787"><circle cx="66" cy="-9" r="6"/><circle cx="74" cy="-3" r="6"/><circle cx="71" cy="6" r="6"/><circle cx="61" cy="6" r="6"/><circle cx="58" cy="-3" r="6"/></g><circle cx="66" cy="0" r="5" fill="#ffd43b"/></g>`
 ],
 [
 'lana',
 'cabeza',
 'Gorro de llana',
-150,
+50,
 `<g ${L}><path d="M20 20Q20 -8 50 -8Q80 -8 80 20Z" fill="#4dabf7"/><rect x="15" y="12" width="70" height="12" rx="6" fill="#e7f5ff"/><circle cx="50" cy="-11" r="7" fill="#e7f5ff"/></g>`
 ],
 [
 'gorra',
 'cabeza',
 'Gorra',
-150,
+50,
 `<g ${L}><path d="M20 21Q20 -5 50 -5Q80 -5 80 21Z" fill="#fa5252"/><path d="M62 21H104Q100 10 78 10Z" fill="#c92a2a"/></g>`
 ],
 [
 'obra',
 'cabeza',
 'Casc d’obra',
-250,
+100,
 `<g ${L}><path d="M18 20Q18 -10 50 -10Q82 -10 82 20Z" fill="#ffd43b"/><path d="M42 -9H58V14H42Z" fill="#fab005"/><rect x="8" y="16" width="84" height="8" rx="4" fill="#ffd43b"/></g>`
 ],
 [
 'chistera',
 'cabeza',
 'Barret de copa',
-250,
+100,
 `<g ${L}><rect x="29" y="-18" width="42" height="34" rx="4" fill="#495057"/><rect x="29" y="4" width="42" height="9" fill="#fa5252"/><rect x="15" y="13" width="70" height="9" rx="4" fill="#495057"/></g>`
 ],
 [
 'cascos',
 'cabeza',
 'Auriculars',
-300,
+150,
 `<g ${L}><path d="M8 48Q4 -4 50 -4Q96 -4 92 48" fill="none" stroke-width="13"/><path d="M8 48Q4 -4 50 -4Q96 -4 92 48" fill="none" stroke="#e64980" stroke-width="6"/><rect x="-2" y="36" width="18" height="32" rx="8" fill="#e64980"/><rect x="84" y="36" width="18" height="32" rx="8" fill="#e64980"/></g>`
 ],
 [
 'mago',
 'cabeza',
 'Barret de mag',
-350,
+150,
 `<g ${L}><path d="M24 14L56 -42L78 14Z" fill="#5f3dc4"/><ellipse cx="50" cy="16" rx="44" ry="8" fill="#5f3dc4"/></g>${estrella(52, -8, 7, '#ffd43b')}`
 ],
 [
 'moto',
 'cabeza',
 'Casc de moto',
-450,
+200,
 `<g ${L}><path d="M6 60Q2 -10 50 -10Q98 -10 94 60Q94 70 84 70H78V40Q78 28 66 28H34Q22 28 22 40V70H16Q6 70 6 60Z" fill="#fa5252"/><path d="M42 -9H58V27H42Z" fill="#fff"/></g>`
 ],
 [
 'vikingo',
 'cabeza',
 'Casc víking',
-550,
+200,
 `<g ${L}><path d="M20 10Q-6 8 -8 -22Q8 -8 28 -4ZM80 10Q106 8 108 -22Q92 -8 72 -4Z" fill="#fff3bf"/><path d="M16 22Q14 -10 50 -10Q86 -10 84 22Z" fill="#adb5bd"/><rect x="12" y="14" width="76" height="10" rx="4" fill="#e8a33d"/><path d="M45 -9H55V14H45Z" fill="#e8a33d"/></g>`
 ],
 [
 'corona',
 'cabeza',
 'Corona',
-750,
+400,
 `<g ${L}><path d="M22 20L18 -8L36 5L50 -14L64 5L82 -8L78 20Z" fill="#ffd43b"/><circle cx="50" cy="11" r="4" fill="#e03131"/><circle cx="32" cy="12" r="3" fill="#4dabf7" stroke-width="2"/><circle cx="68" cy="12" r="3" fill="#4dabf7" stroke-width="2"/></g>`,
 P
 ],
@@ -16069,7 +16071,7 @@ P
 'astro',
 'cabeza',
 'Casc d’astronauta',
-1200,
+500,
 `<circle cx="50" cy="48" r="55" fill="#a5d8ff" fill-opacity=".3" stroke="${TI}" stroke-width="7"/><circle cx="50" cy="48" r="55" fill="none" stroke="#f1f3f5" stroke-width="3"/><path d="M14 30Q22 12 40 5" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><g ${L}><rect x="-14" y="38" width="13" height="24" rx="5" fill="#ff922b"/><rect x="101" y="38" width="13" height="24" rx="5" fill="#ff922b"/></g>`,
 P
 ],
@@ -16081,54 +16083,54 @@ P
 `<defs>${degradado('xc', ['#ffffff', '#99e9f2', '#4dabf7', '#9775fa'])}</defs><g ${L}><path d="M14 22L4 -10L22 2L28 -26L41 -4L50 -44L59 -4L72 -26L78 2L96 -10L86 22Z" fill="url(#xc§)"/><path d="M12 14Q50 26 88 14V24Q50 36 12 24Z" fill="#ffe066"/></g><path d="M50 -36V10M28 -18L34 10M72 -18L66 10M9 -2L20 12M91 -2L80 12" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M50 16L57 24L50 32L43 24Z" fill="#f06595" ${F}/><circle cx="29" cy="24" r="4" fill="#3bc9db" ${F}/><circle cx="71" cy="24" r="4" fill="#3bc9db" ${F}/>${chispa(50, -44, 9, '#ffe066')}${chispa(16, -18, 6)}${chispa(88, -20, 6)}`,
 E
 ],
-['nariz','cara','Nas de pallasso',100,`<circle ${L} cx="50" cy="60" r="8" fill="#ff4d4d"/>`],
+['nariz','cara','Nas de pallasso',50,`<circle ${L} cx="50" cy="60" r="8" fill="#ff4d4d"/>`],
 [
 'redondas',
 'cara',
 'Ulleres rodones',
-200,
+100,
 `<g ${L} fill="none"><circle cx="37" cy="46" r="13"/><circle cx="63" cy="46" r="13"/></g>`
 ],
 [
 'parche',
 'cara',
 'Pegat de pirata',
-250,
+100,
 `<path ${L} d="M16 34L84 40" fill="none"/><path ${L} d="M52 36H74Q76 56 63 57Q50 56 52 36Z" fill="#1d1f3a"/>`
 ],
 [
 'tresd',
 'cara',
 'Ulleres 3D',
-300,
+150,
 `<g ${L}><rect x="18" y="34" width="64" height="24" rx="5" fill="#fff"/><rect x="24" y="39" width="22" height="14" fill="#ff6b6b" stroke-width="3"/><rect x="54" y="39" width="22" height="14" fill="#3bc9db" stroke-width="3"/></g>`
 ],
 [
 'sol',
 'cara',
 'Ulleres de sol',
-300,
+150,
 `<g ${L}><path d="M18 38H82" fill="none"/><path d="M24 38H47Q47 57 36 57Q24 57 24 38ZM53 38H76Q76 57 64 57Q53 57 53 38Z" fill="#1d1f3a"/><path d="M30 43L35 51M59 43L64 51" stroke="#fff" stroke-width="3"/></g>`
 ],
 [
 'buceo',
 'cara',
 'Ulleres de busseig',
-350,
+150,
 `<g ${L}><path d="M12 46H88" stroke-width="9"/><path d="M28 32H72Q82 32 82 45Q82 60 68 60H60L50 54L40 60H32Q18 60 18 45Q18 32 28 32Z" fill="#74c0fc" fill-opacity=".55" stroke="#1971c2" stroke-width="6"/></g>`
 ],
 [
 'gestrella',
 'cara',
 'Ulleres d’estrella',
-400,
+150,
 `<path ${L} d="M18 44H82"/><g fill-opacity=".9">${ojos(x => estrella(x, 46, 16, '#ff8ad8'))}</g>`
 ],
 [
 'visor',
 'cara',
 'Visor del futur',
-1100,
+500,
 `<g ${L}><path d="M12 36H88L82 56H60L50 50L40 56H18Z" fill="#15aabf"/><path d="M20 42H80" stroke="#99e9f2" stroke-width="4"/><path d="M26 49H34M66 49H74" stroke="#ff8ad8" stroke-width="4"/></g>`,
 P
 ],
@@ -16144,22 +16146,22 @@ E
 'bigote',
 'barba',
 'Bigoti',
-250,
+100,
 `<path d="M50 63Q40 56 32 63Q28 68 21 64Q27 77 41 73Q47 71 50 68Q53 71 59 73Q73 77 79 64Q72 68 68 63Q60 56 50 63Z" fill="#5c3b1e" stroke="#1d1f3a" stroke-width="2"/>`
 ],
-['perilla','barba','Barbeta',250,`<path ${F} d="M40 76Q50 82 60 76Q62 92 50 98Q38 92 40 76Z" fill="#5c3b1e"/>`],
+['perilla','barba','Barbeta',100,`<path ${F} d="M40 76Q50 82 60 76Q62 92 50 98Q38 92 40 76Z" fill="#5c3b1e"/>`],
 [
 'lenador',
 'barba',
 'Barba pèl-roja',
-400,
+150,
 `<path ${L} d="M15 54Q24 66 36 63Q50 58 64 63Q76 66 85 54Q90 84 72 92Q50 104 28 92Q10 84 15 54Z" fill="#d9480f"/><path d="M40 74Q50 82 60 74Z" fill="#fff" ${F}/>`
 ],
 [
 'sabio',
 'barba',
 'Barba de savi',
-550,
+200,
 `<path ${L} d="M15 56Q26 66 38 62Q50 58 62 62Q74 66 85 56Q88 90 68 108Q56 118 50 134Q44 118 32 108Q12 90 15 56Z" fill="#f1f3f5"/><path d="M40 73Q50 81 60 73Z" fill="#ff8787" ${F}/><path d="M36 90Q40 100 44 106M64 90Q60 100 56 106" fill="none" stroke="#adb5bd" stroke-width="3" stroke-linecap="round"/>`
 ],
 [
@@ -16174,7 +16176,7 @@ E
 'rayas',
 'ropa',
 'Samarreta de ratlles',
-200,
+100,
 `<path ${L} d="${TORSO}" fill="#fff"/><path d="M28 97H72M28 107H72M28 117H72" stroke="#fa5252" stroke-width="5"/>`,
 manga('#fff')
 ],
@@ -16182,7 +16184,7 @@ manga('#fff')
 'jersey',
 'ropa',
 'Jersei de punt',
-250,
+100,
 `<path ${L} d="${TORSO}" fill="#38a169"/><path d="M29 104L36 98L43 104L50 98L57 104L64 98L71 104" fill="none" stroke="#ffec99" stroke-width="4" stroke-linejoin="round"/><path d="M29 120H71" stroke="#22543d" stroke-width="4"/>`,
 manga('#38a169')
 ],
@@ -16190,7 +16192,7 @@ manga('#38a169')
 'equipo',
 'ropa',
 'Equipació de futbol',
-300,
+150,
 `<path ${L} d="${TORSO}" fill="#ffd43b"/><path d="M27 116H73V122Q73 125 70 125H30Q27 125 27 122Z" fill="#1971c2"/><text x="50" y="111" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="20" fill="#1971c2">10</text>`,
 manga('#ffd43b')
 ],
@@ -16198,7 +16200,7 @@ manga('#ffd43b')
 'bata',
 'ropa',
 'Bata de laboratori',
-350,
+150,
 `<path ${L} d="M30 86H70Q74 86 74 91V136H26V91Q26 86 30 86Z" fill="#fff"/><path ${F} d="M42 87L50 102L58 87M50 102V135" fill="none"/><rect x="57" y="108" width="11" height="10" fill="#d0ebff" ${F}/><path d="M61 107V102" stroke="#e03131" stroke-width="3"/>`,
 manga('#fff')
 ],
@@ -16206,7 +16208,7 @@ manga('#fff')
 'vaquera',
 'ropa',
 'Jaqueta texana',
-400,
+150,
 `<path ${L} d="${TORSO}" fill="#4c7fb8"/><path d="M43 88H57V124H43Z" fill="#fff"/><path ${F} d="M43 88V124M57 88V124M30 101H40M60 101H70" fill="none"/><circle cx="38" cy="112" r="1.8" fill="#ffd43b"/><circle cx="62" cy="112" r="1.8" fill="#ffd43b"/>`,
 manga('#4c7fb8')
 ],
@@ -16214,7 +16216,7 @@ manga('#4c7fb8')
 'cuero',
 'ropa',
 'Jaqueta de cuir',
-550,
+200,
 `<path ${L} d="${TORSO}" fill="#343a40"/><path ${F} d="M34 87L44 106L50 96L56 106L66 87Z" fill="#fff"/><path d="M50 97L46 125" stroke="#ced4da" stroke-width="3"/><path d="M58 114H68" stroke="#ced4da" stroke-width="3"/>`,
 manga('#343a40')
 ],
@@ -16222,7 +16224,7 @@ manga('#343a40')
 'esmoquin',
 'ropa',
 'Esmòquing de gala',
-850,
+400,
 `<path ${L} d="${TORSO}" fill="#5f3dc4"/><path ${F} d="M36 87H64L50 114Z" fill="#fff"/><path ${F} d="M50 93L41 88V98ZM50 93L59 88V98Z" fill="#fa5252"/>${estrella(35, 112, 4, '#ffd43b')}${estrella(66, 117, 4, '#ffd43b')}<circle cx="50" cy="104" r="2" fill="${TI}"/>`,
 manga('#5f3dc4',P)
 ],
@@ -16230,7 +16232,7 @@ manga('#5f3dc4',P)
 'espacial',
 'ropa',
 'Vestit espacial',
-1300,
+600,
 `<path ${L} d="${TORSO}" fill="#f1f3f5"/><rect x="36" y="95" width="28" height="18" rx="3" fill="#495057" ${F}/><circle cx="43" cy="104" r="3.5" fill="#ff6b6b"/><circle cx="51" cy="104" r="3.5" fill="#ffd43b"/><circle cx="59" cy="104" r="3.5" fill="#69db7c"/><path d="M28 120H72" stroke="#ff922b" stroke-width="5"/>`,
 manga('#f1f3f5',P)
 ],
@@ -16246,7 +16248,7 @@ manga('#ffd43b',E)
 'zapatillas',
 'zapatos',
 'Vambes',
-200,
+100,
 pies(
 x=>
 `<path ${F} d="M${x - 6} 138H${x + 4}L${x + 9} 146V152H${x - 7}Z" fill="#fa5252"/><path d="M${x - 7} 151H${x + 9}" stroke="#fff" stroke-width="3"/>`
@@ -16256,15 +16258,15 @@ x=>
 'agua',
 'zapatos',
 'Botes d’aigua',
-250,
+100,
 pies(x=>`<path ${F} d="M${x - 6} 128H${x + 5}V142Q${x + 10} 144 ${x + 9} 152H${x - 7}Z" fill="#ffd43b"/>`)
 ],
-['aletas','zapatos','Peus d’ànec',300,`<path ${F} d="M35 140H45L42 154H20ZM55 140H65L80 154H58Z" fill="#20c997"/>`],
+['aletas','zapatos','Peus d’ànec',150,`<path ${F} d="M35 140H45L42 154H20ZM55 140H65L80 154H58Z" fill="#20c997"/>`],
 [
 'patines',
 'zapatos',
 'Patins',
-500,
+200,
 pies(
 x=>
 `<path ${F} d="M${x - 6} 128H${x + 4}V139L${x + 8} 146H${x - 6}Z" fill="#ff8ad8"/><circle cx="${x - 3}" cy="150" r="3.5" fill="#ffd43b" ${F}/><circle cx="${x + 6}" cy="150" r="3.5" fill="#ffd43b" ${F}/>`
@@ -16274,7 +16276,7 @@ x=>
 'propulsor',
 'zapatos',
 'Botes coet',
-1000,
+400,
 pies(
 x=>
 `<path d="M${x - 5} 146L${x} 164L${x + 5} 146Z" fill="#ffd43b" stroke="#fa5252" stroke-width="3"/><path ${F} d="M${x - 7} 128H${x + 7}V146H${x - 7}Z" fill="#ced4da"/><path d="M${x - 6} 135H${x + 6}" stroke="#fa5252" stroke-width="4"/>`
@@ -16293,42 +16295,42 @@ E
 'globo',
 'mano',
 'Globus',
-150,
+50,
 `<path d="M91 113Q98 90 104 62" fill="none" stroke="${TI}" stroke-width="2.5"/><ellipse ${L} cx="106" cy="44" rx="14" ry="18" fill="#ff6b6b"/><path d="M100 36Q102 31 106 31" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>`
 ],
 [
 'lupa',
 'mano',
 'Lupa',
-200,
+100,
 `<path d="M91 116L97 106" ${L} stroke-width="8"/><circle ${L} cx="103" cy="95" r="12" fill="#d0ebff" fill-opacity=".8"/>`
 ],
 [
 'varita',
 'mano',
 'Vareta màgica',
-350,
+150,
 `<path d="M90 118L102 92" stroke="${TI}" stroke-width="6" stroke-linecap="round"/>${estrella(104, 86, 12, '#ffd43b')}`
 ],
 [
 'pelota',
 'mano',
 'Pilota',
-250,
+100,
 `<circle ${L} cx="99" cy="116" r="13" fill="#fff"/><path d="M99 109L106 114L103 122H95L92 114Z" fill="${TI}"/>`
 ],
 [
 'guitarra',
 'mano',
 'Guitarra elèctrica',
-700,
+200,
 `<g ${L} transform="rotate(38 70 112)"><rect x="66" y="66" width="8" height="40" fill="#e8a33d"/><rect x="63" y="56" width="14" height="12" rx="3" fill="#495057"/><path d="M58 102Q70 96 82 102Q88 110 80 116Q88 130 70 131Q52 130 60 116Q52 110 58 102Z" fill="#e03131"/><circle cx="70" cy="118" r="4" fill="#fff"/></g>`
 ],
 [
 'trofeo',
 'mano',
 'Trofeu de campió',
-1050,
+500,
 `<g ${L}><path d="M88 82Q78 82 82 92Q85 98 92 98M112 82Q122 82 118 92Q115 98 108 98" fill="none"/><path d="M87 76H113V90Q112 102 100 104Q88 102 87 90Z" fill="#ffd43b"/><path d="M100 104V112M91 114H109" stroke-width="6"/></g>${estrella(100, 88, 6, '#fff')}`,
 P
 ],
@@ -16340,19 +16342,19 @@ P
 `<defs>${degradado('xm', ARCO)}</defs><path d="M86 134L100 78" stroke="${TI}" stroke-width="9" stroke-linecap="round"/><path d="M86 134L100 78" stroke="#ffd43b" stroke-width="4" stroke-linecap="round"/><path ${F} d="M92 78Q78 60 92 44Q90 60 102 70Q114 62 116 46Q126 64 110 80Z" fill="#ffd43b"/><path ${L} d="M104 30L117 46L106 68L92 48Z" fill="url(#xm§)"/><path d="M104 34V62M95 48L114 46" stroke="#fff" stroke-width="2" opacity=".85"/>${chispa(120, 30, 7, '#ffe066')}${chispa(88, 34, 5)}`,
 E
 ],
-['capa','espalda','Capa',400,`<path ${L} d="M22 60Q-2 78 -6 100Q50 90 106 100Q102 78 78 60Z" fill="#e03131"/>`],
+['capa','espalda','Capa',150,`<path ${L} d="M22 60Q-2 78 -6 100Q50 90 106 100Q102 78 78 60Z" fill="#e03131"/>`],
 [
 'alas',
 'espalda',
 'Ales',
-450,
+200,
 `<path ${L} d="M20 66Q-10 20 -14 58Q-16 88 20 80ZM80 66Q110 20 114 58Q116 88 80 80Z" fill="#e7f5ff"/>`
 ],
 [
 'cohete',
 'espalda',
 'Motxilla coet',
-1000,
+400,
 `<g ${L}><path d="M-6 88L0 104L8 88ZM92 88L100 104L106 88Z" fill="#ff922b"/><path d="M-8 88V52Q0 34 10 52V88ZM90 88V52Q100 34 108 52V88Z" fill="#ced4da"/></g>`,
 P
 ],
@@ -16360,7 +16362,7 @@ P
 'dalas',
 'espalda',
 'Ales de drac',
-1700,
+600,
 `<path ${L} d="M22 74Q4 26 -26 30Q-18 44 -24 58Q-12 56 -10 72Q4 66 22 84ZM78 74Q96 26 126 30Q118 44 124 58Q112 56 110 72Q96 66 78 84Z" fill="#2f9e44"/>`,
 P
 ],
@@ -16393,28 +16395,28 @@ E
 'gatito',
 'mascota',
 'Gatet',
-500,
+200,
 `<g ${F}><path d="M-22 150Q-34 146 -30 134" fill="none" stroke-width="5"/><path d="M-24 152Q-26 134 -14 134H-4Q6 136 4 152Z" fill="#ffa94d"/><path d="M-17 118L-15 108L-8 113H0L6 108L9 118Q10 134 -4 134Q-18 134 -17 118Z" fill="#ffa94d"/><circle cx="-9" cy="121" r="1.6" fill="${TI}"/><circle cx="1" cy="121" r="1.6" fill="${TI}"/><path d="M-6 127Q-4 129 -2 127" fill="none"/></g>`
 ],
 [
 'perrito',
 'mascota',
 'Gosset',
-500,
+200,
 `<g ${F}><path d="M-24 152Q-26 134 -14 134H-4Q6 136 4 152Z" fill="#fff3bf"/><rect x="-17" y="110" width="26" height="24" rx="10" fill="#fff3bf"/><path d="M-16 112Q-26 112 -23 128Q-16 128 -14 118ZM8 112Q18 112 15 128Q8 128 6 118Z" fill="#a0522d"/><circle cx="-9" cy="120" r="1.8" fill="${TI}"/><circle cx="1" cy="120" r="1.8" fill="${TI}"/><circle cx="-4" cy="126" r="2.6" fill="${TI}"/></g>`
 ],
 [
 'bebe',
 'mascota',
 'Robot nadó',
-700,
+200,
 `<g ${F}><path d="M-4 112V104" /><circle cx="-4" cy="102" r="3" fill="#ffd23f"/><rect x="-20" y="112" width="32" height="28" rx="9" fill="#ff8ad8"/><rect x="-15" y="118" width="22" height="12" rx="6" fill="#fff"/><path d="M-12 141V151M4 141V151" stroke-width="5"/></g><circle cx="-9" cy="124" r="2.5" fill="${TI}"/><circle cx="1" cy="124" r="2.5" fill="${TI}"/><path d="M-8 134Q-4 138 0 134" fill="none" stroke="${TI}" stroke-width="2.5"/>`
 ],
 [
 'dragon',
 'mascota',
 'Drac',
-1900,
+600,
 `<g ${F}><path d="M4 146Q16 150 14 138" fill="none" stroke-width="5"/><path d="M-20 130Q-34 116 -32 134Q-30 142 -20 140Z" fill="#ffd43b"/><path d="M-24 152Q-24 130 -8 130Q8 132 6 152Z" fill="#37b24d"/><path d="M-12 152Q-12 138 -6 138Q0 140 -1 152Z" fill="#d8f5a2" stroke="none"/><path d="M-16 106L-18 96L-10 103ZM2 106L6 96L-3 103Z" fill="#ffd43b"/><path d="M-20 116Q-20 103 -6 103Q8 103 8 116Q12 130 -4 131Q-20 130 -20 116Z" fill="#37b24d"/></g><circle cx="-11" cy="114" r="2.4" fill="${TI}"/><circle cx="0" cy="114" r="2.4" fill="${TI}"/><path d="M-12 123Q-5 128 1 123" fill="none" stroke="${TI}" stroke-width="2.5"/><path d="M-30 122Q-42 118 -40 126Q-38 130 -28 127Z" fill="#ff922b" ${F}/>`,
 P
 ],
@@ -16428,7 +16430,7 @@ E
 ]
 ].concat(
 window.DIBUJOS.extra.map((d,i,l)=>
-i===l.length-1?['d'+i,'dibujo',d,0,d,E]:['d'+i,'dibujo',d,150,d]
+i===l.length-1?['d'+i,'dibujo',d,0,d,E]:['d'+i,'dibujo',d,50,d]
 )
 );
 const SITIOS=[
@@ -16489,8 +16491,8 @@ const MISION=100,
 FALLO=5,
 RETO=25,
 PREG=20,
-PASO=10,
-TALLER=25;
+PASO=15,
+TALLER=30;
 let P={v:3,b:0,p:{},g:0,c:{},x:{}},
 antes=0;
 const objeto=x=>(x&&typeof x==='object'&&!Array.isArray(x)?x:{});
@@ -16610,35 +16612,30 @@ guarda();
 bolsa();
 return d;
 }
-const chapa=n=>(n?`<p class="gana${n < 0 ? ' resta' : ''}">💎 ${n > 0 ? '+' + n : '−' + -n} puntos</p>`:'');
-const vale=n=>Math.max(1,Math.round(MISION /2 /n))*2,
-cuenta=(r,v)=>r.b*v+(r.m*v)/2-r.f*FALLO;
-function mision(id,r,v,n){
+const chapa=n=>(n?`<p class="gana${n < 0 ? ' resta' : ''}">💎 ${n > 0 ? '+' + n : '−' + -n} punts</p>`:'');
+const cuenta=r=>(r.f||r.m?Math.max(0,MISION /2-r.f*FALLO):MISION);
+function mision(id,r){
 const k=T+':g:'+id,
 habia=k in P.p,
 a=P.p[k]||0,
-s=cuenta(r,v),
+s=cuenta(r),
 d=!habia||s>a?mueve(k,s):0,
 mejor=Math.max(s,habia?a:s);
 return(
-`<div class="cuentas"><p><b>Els teus punts en aquesta missió</b></p><ul><li>✅ Encerts a la primera: ${r.b} × ${v} = ${r.b * v}</li>${r.m ? `<li>🌓 Mig encerts: ${r.m} × ${v / 2} = ${(r.m * v) / 2}</li>` : ''}${r.f ? `<li>❌ Errors: ${r.f} × −${FALLO} = −${r.f * FALLO}</li>` : ''}<li><b>Total: ${s} de ${n * v}</b></li></ul></div>`+
+`<div class="cuentas"><p><b>Els teus punts en aquesta missió</b></p><ul>${s === MISION ? `<li>✅ Tot a la primera: ${MISION}</li>` : `<li>🌓 Superada, però no a la primera: ${MISION / 2}</li>`}${r.f ? `<li>❌ Errors: ${r.f} × −${FALLO} = −${r.f * FALLO}</li>` : ''}<li><b>Total: ${s} de ${MISION}</b></li></ul></div>`+
 chapa(d)+
-`<p>${habia ? (d ? 'Has millorat la teva marca!' : `La teva millor marca aquí és ${mejor}. Aquesta vegada no canvia res.`) : s < 0 ? 'Aquesta vegada has fallat més que no has encertat. Si la repeteixes i et surt millor, recuperaràs els punts.' : ''} ${mejor < n * v ? `Si la repeteixes, compta la teva millor partida: pots arribar a ${n * v}.` : 'És el màxim!'}</p>`
+`<p>${habia ? (d ? 'Has millorat la teva marca!' : `La teva millor marca aquí és ${mejor}. Aquesta vegada no canvia res.`) : ''} ${mejor < MISION ? `Si la repeteixes, compta la teva millor partida: pots arribar a ${MISION}.` : 'És el màxim!'}</p>`
 );
 }
 const una=(k,n)=>(k in P.p?0:mueve(k,n));
 const reto=id=>una(T+':f:'+id,RETO);
 const pregunta=(id,intento)=>{
 const k=T+':q:'+id;
-return k in P.p?'':chapa(una(k,intento?PREG /2:PREG));
+return k in P.p?'':chapa(una(k,Math.round(PREG /2**intento)));
 };
 const falla=(id,ultima)=>{
-const k=T+':q:'+id,
-e=T+':e:'+id;
-if(k in P.p)return'';
-const d=mueve(e,(P.p[e]||0)-FALLO);
-if(ultima)una(k,0);
-return chapa(d);
+if(ultima)una(T+':q:'+id,0);
+return'';
 };
 const parada=(id,taller)=>chapa(una(T+':d:'+id,taller?TALLER:PASO));
 const robot=(m,x,corte)=>ARMARIO.robot(m,x||P.x,corte);
@@ -16663,7 +16660,7 @@ $('irtienda').onclick=f;
 bolsa();
 }
 const reglas=()=>
-`<details><summary><b>Com es guanyen els punts?</b></summary><ul class="webs"><li><b>Encertes a la primera:</b> el màxim.</li><li><b>Encertes després d’un error:</b> la meitat.</li><li><b>Falles:</b> en restes ${FALLO}. El total no baixa mai de zero i el que ja has comprat no es perd.</li><li><b>Missions:</b> uns ${MISION} punts cadascuna si no falles. Si repeteixes, compta la teva millor partida.</li><li><b>Preguntes de les rondes:</b> ${PREG} a la primera o ${PREG / 2} si encertes després.</li><li><b>Amb el teu adult:</b> ${RETO} per cada repte en família i ${TALLER} per cada taller.</li><li><b>Cofre i guardiana:</b> ${PASO} cada parada.</li><li><b>Especials 🎁:</b> no es compren. Cadascun s’obre quan tens tota la resta de la seva secció.</li></ul><p>Els punts no costen diners ni es poden comprar. El que és prèmium ⭐ també s’aconsegueix només jugant. Per aprendre no cal gastar res.</p></details>`;
+`<details><summary><b>Com es guanyen els punts?</b></summary><ul class="webs"><li><b>Missió sense cap error:</b> ${MISION} punts.</li><li><b>Missió amb errors:</b> ${MISION / 2}, i cada error resta ${FALLO}. Mai baixa de zero.</li><li><b>Si repeteixes:</b> compta la teva millor partida.</li><li><b>Preguntes de les rondes:</b> ${PREG} a la primera, ${PREG / 2} després d’un error i ${PREG / 4} després de dos.</li><li><b>Amb el teu adult:</b> ${RETO} per cada repte en família i ${TALLER} per cada taller.</li><li><b>Cofre i guardiana:</b> ${PASO} cada parada.</li><li><b>Especials 🎁:</b> no es compren. Cadascun s’obre quan tens tota la resta de la seva secció.</li></ul><p>El que ja has comprat no es perd. Els punts no costen diners ni es poden comprar. El prèmium ⭐ també s’aconsegueix només jugant. Per aprendre no cal gastar res.</p></details>`;
 let sitio='ropa';
 function tienda(volver){
 let sel=null,
@@ -16792,7 +16789,7 @@ app.querySelectorAll('[data-s]').forEach(b=>(b.onclick=()=>abre(b.dataset.s)));
 $('home').onclick=volver;
 abre(sitio);
 }
-return{robot,mision,vale,cuenta,FALLO,reto,pregunta,falla,parada,tarjeta,enlaza,tienda,reglas,tengo};
+return{robot,mision,cuenta,MISION,FALLO,reto,pregunta,falla,parada,tarjeta,enlaza,tienda,reglas,tengo};
 })();
 const MIS=(function(){
 const T=window.TRAMO||0,
@@ -16903,30 +16900,30 @@ final:()=>5
 function juega(m){
 JUEGOS.actual=m.id;
 const n=TOTAL[m.id]();
-J={b:0,m:0,f:0,n,v:PREMIOS.vale(n),tras:false};
+J={b:0,m:0,f:0,n,tras:false};
 marcador();
 JUEGOS[m.id]($('jg'),()=>gana(m));
 }
-function marcador(d){
+function marcador(mal){
 const e=$('marca');
 if(!e)return;
 e.hidden=!J;
 if(!J)return;
-e.innerHTML=`💎 ${PREMIOS.cuenta(J, J.v)} <small>de ${J.n * J.v}</small>${d ? `<b class="${d < 0 ? 'baja' : 'sube'}">${d > 0 ? '+' + d : '−' + -d}</b>` : ''}`;
+e.innerHTML=`💎 ${PREMIOS.cuenta(J)} <small>en joc · ✅ ${J.b + J.m} de ${J.n}</small>${J.f ? `<b class="baja${mal ? ' nueva' : ''}">❌ ${J.f}</b>` : ''}`;
 }
 function puntua(m,modo){
 if(!J)return;
 if(m==='mal'){
 J.f++;
 J.tras=true;
-return marcador(-PREMIOS.FALLO);
+return marcador(true);
 }
 if(m!=='bien'||modo==='no')return;
 const medio=modo==='medio'||(!modo&&J.tras);
 if(!modo)J.tras=false;
 if(J.b+J.m>=J.n)return;
 medio?J.m++:J.b++;
-marcador(medio?J.v /2:J.v);
+marcador();
 }
 const avisa=t=>di(t,'mal','no');
 function di(html,m,modo){
@@ -17020,7 +17017,7 @@ confeti();
 son('fin');
 const f=m.id!=='final'&&hechas()===PIDE&&!M.g.final;
 const h=document.createElement('div');
-h.innerHTML=`<div class="msg good" style="font-size:20px">⭐ Missió superada! ${esc(m.aprende[T])}</div>${PREMIOS.mision(m.id, J, J.v, J.n)}${f ? '<div class="msg warn">🔐 S’ha obert «La gran fugida»! La tens al final del mapa.</div>' : ''}<div id="fam"></div>`;
+h.innerHTML=`<div class="msg good" style="font-size:20px">⭐ Missió superada! ${esc(m.aprende[T])}</div>${PREMIOS.mision(m.id, J)}${f ? '<div class="msg warn">🔐 S’ha obert «La gran fugida»! La tens al final del mapa.</div>' : ''}<div id="fam"></div>`;
 J=null;
 marcador();
 if(m.id==='final'){
@@ -22225,22 +22222,22 @@ const degradado=(n,colores,tumbado)=>
 const ARCO=['#ff6b6b','#ffa94d','#ffe066','#69db7c','#4dabf7','#b197fc'];
 const TORSO='M30 86H70Q74 86 74 91V122Q74 126 70 126H30Q26 126 26 122V91Q26 86 30 86Z';
 const COSAS=[
-['rosa','color','Pink',100,'#f783ac'],
-['verde','color','Green',100,'#69db7c'],
-['naranja','color','Orange',100,'#ff922b'],
-['morado','color','Purple',100,'#b197fc'],
-['rojo','color','Red',100,'#ff6b6b'],
-['negro','color','Black',150,'#5c6370'],
-['dorado','color','Gold',350,'#ffd43b'],
-['arcoiris','color','Rainbow',1050,['#ff6b6b','#ffd43b','#69db7c','#4dabf7','#b197fc'],P],
-['galaxia','color','Galaxy',1400,['#1b1464','#7048e8','#e64980'],P],
+['rosa','color','Pink',50,'#f783ac'],
+['verde','color','Green',50,'#69db7c'],
+['naranja','color','Orange',50,'#ff922b'],
+['morado','color','Purple',50,'#b197fc'],
+['rojo','color','Red',50,'#ff6b6b'],
+['negro','color','Black',50,'#5c6370'],
+['dorado','color','Gold',150,'#ffd43b'],
+['arcoiris','color','Rainbow',500,['#ff6b6b','#ffd43b','#69db7c','#4dabf7','#b197fc'],P],
+['galaxia','color','Galaxy',600,['#1b1464','#7048e8','#e64980'],P],
 ['xcolor','color','Diamond aurora',0,['#e7f5ff','#66d9e8','#d0bfff','#ffdeeb','#96f2d7','#ffffff'],E],
-['oestrella','ojos','Star eyes',200,ojos(x=>estrella(x,46,11,'#ffd43b'))],
+['oestrella','ojos','Star eyes',100,ojos(x=>estrella(x,46,11,'#ffd43b'))],
 [
 'ocorazon',
 'ojos',
 'Heart eyes',
-200,
+100,
 ojos(
 x=>
 `<path d="M${x} 56L${x - 10} 46Q${x - 11} 37 ${x - 4} 38Q${x} 39 ${x} 43Q${x} 39 ${x + 4} 38Q${x + 11} 37 ${x + 10} 46Z" fill="#fa5252" ${F}/>`
@@ -22250,7 +22247,7 @@ x=>
 'ogato',
 'ojos',
 'Cat eyes',
-250,
+100,
 ojos(
 x=>
 `<ellipse cx="${x}" cy="46" rx="10" ry="9" fill="#94d82d" ${F}/><ellipse cx="${x}" cy="46" rx="2.5" ry="7" fill="${TI}"/>`
@@ -22260,7 +22257,7 @@ x=>
 'opestana',
 'ojos',
 'Eyes with lashes',
-250,
+100,
 ojos(
 x=>
 `<path d="M${x - 8} 41L${x - 12} 36M${x} 38V32M${x + 8} 41L${x + 12} 36" ${F}/><circle cx="${x}" cy="47" r="8" fill="#4dabf7" ${F}/><circle cx="${x}" cy="47" r="3.5" fill="${TI}"/>`
@@ -22270,14 +22267,14 @@ x=>
 'ociclope',
 'ojos',
 'One giant eye',
-350,
+150,
 `<circle cx="50" cy="46" r="13" fill="#63e6be" ${F}/><circle cx="50" cy="46" r="6" fill="${TI}"/><circle cx="53" cy="43" r="2.5" fill="#fff"/>`
 ],
 [
 'ohipno',
 'ojos',
 'Hypnotic eyes',
-1050,
+500,
 ojos(x=>
 ['#e64980','#fff','#7048e8','#fff','#e64980']
 .map((c,i)=>`<circle cx="${x}" cy="46" r="${11 - i * 2.2}" fill="${c}"${i ? '' : ' ' + F}/>`)
@@ -22299,40 +22296,40 @@ chispa(47,37,5,'#ffe066')+
 chispa(75,38,6,'#ffe066'),
 E
 ],
-['cresta','pelo','Mohican',200,`<path ${L} d="M24 20L28 -2L39 9L50 -14L61 9L72 -2L76 20Z" fill="#e64980"/>`],
+['cresta','pelo','Mohican',100,`<path ${L} d="M24 20L28 -2L39 9L50 -14L61 9L72 -2L76 20Z" fill="#e64980"/>`],
 [
 'coletas',
 'pelo',
 'Bunches',
-250,
+100,
 `<g ${L} fill="#a0522d"><path d="M12 26Q-14 20 -12 48Q-10 66 2 64Q12 52 12 26ZM88 26Q114 20 112 48Q110 66 98 64Q88 52 88 26Z"/><path d="M12 36Q10 4 50 4Q90 4 88 36Q70 28 50 14Q30 28 12 36Z"/><circle cx="11" cy="27" r="5" fill="#ff8787"/><circle cx="89" cy="27" r="5" fill="#ff8787"/></g>`
 ],
 [
 'rizos',
 'pelo',
 'Curly wig',
-300,
+150,
 `<g ${L} fill="#ff922b"><circle cx="12" cy="36" r="10"/><circle cx="88" cy="36" r="10"/><circle cx="16" cy="18" r="12"/><circle cx="84" cy="18" r="12"/><circle cx="32" cy="4" r="13"/><circle cx="68" cy="4" r="13"/><circle cx="50" cy="-2" r="14"/></g>`
 ],
 [
 'melena',
 'pelo',
 'Long hair',
-350,
+150,
 `<path ${L} d="M4 92Q-4 8 30 -4Q50 -11 70 -4Q104 8 96 92Q84 94 82 82Q92 36 72 18Q56 26 34 15Q8 32 18 82Q16 94 4 92Z" fill="#ffd43b"/>`
 ],
 [
 'afro',
 'pelo',
 'Afro wig',
-400,
+150,
 `<path ${L} d="M8 46Q-14 34 -4 14Q-6 -12 18 -16Q30 -34 50 -28Q70 -34 82 -16Q106 -12 104 14Q114 34 92 46Q90 24 74 21Q50 14 26 21Q10 24 8 46Z" fill="#5c3b1e"/>`
 ],
 [
 'fuego',
 'pelo',
 'Fire hair',
-900,
+400,
 `<g ${L}><path d="M12 30Q2 4 18 -8Q20 4 28 4Q24 -18 46 -34Q46 -14 56 -8Q64 -16 62 -26Q82 -12 78 4Q86 2 86 -6Q100 12 88 30Q70 16 50 18Q30 16 12 30Z" fill="#fa5252"/><path d="M24 20Q22 8 32 6Q36 -6 46 -14Q48 0 58 2Q66 0 68 -4Q78 8 76 20Q50 12 24 20Z" fill="#ffd43b" stroke="none"/></g>`,
 P
 ],
@@ -22348,70 +22345,70 @@ E
 'flor',
 'cabeza',
 'Flower',
-100,
+50,
 `<g ${L}><path d="M66 18V8" stroke="#2b8a3e"/><g fill="#ff8787"><circle cx="66" cy="-9" r="6"/><circle cx="74" cy="-3" r="6"/><circle cx="71" cy="6" r="6"/><circle cx="61" cy="6" r="6"/><circle cx="58" cy="-3" r="6"/></g><circle cx="66" cy="0" r="5" fill="#ffd43b"/></g>`
 ],
 [
 'lana',
 'cabeza',
 'Woolly hat',
-150,
+50,
 `<g ${L}><path d="M20 20Q20 -8 50 -8Q80 -8 80 20Z" fill="#4dabf7"/><rect x="15" y="12" width="70" height="12" rx="6" fill="#e7f5ff"/><circle cx="50" cy="-11" r="7" fill="#e7f5ff"/></g>`
 ],
 [
 'gorra',
 'cabeza',
 'Cap',
-150,
+50,
 `<g ${L}><path d="M20 21Q20 -5 50 -5Q80 -5 80 21Z" fill="#fa5252"/><path d="M62 21H104Q100 10 78 10Z" fill="#c92a2a"/></g>`
 ],
 [
 'obra',
 'cabeza',
 'Hard hat',
-250,
+100,
 `<g ${L}><path d="M18 20Q18 -10 50 -10Q82 -10 82 20Z" fill="#ffd43b"/><path d="M42 -9H58V14H42Z" fill="#fab005"/><rect x="8" y="16" width="84" height="8" rx="4" fill="#ffd43b"/></g>`
 ],
 [
 'chistera',
 'cabeza',
 'Top hat',
-250,
+100,
 `<g ${L}><rect x="29" y="-18" width="42" height="34" rx="4" fill="#495057"/><rect x="29" y="4" width="42" height="9" fill="#fa5252"/><rect x="15" y="13" width="70" height="9" rx="4" fill="#495057"/></g>`
 ],
 [
 'cascos',
 'cabeza',
 'Headphones',
-300,
+150,
 `<g ${L}><path d="M8 48Q4 -4 50 -4Q96 -4 92 48" fill="none" stroke-width="13"/><path d="M8 48Q4 -4 50 -4Q96 -4 92 48" fill="none" stroke="#e64980" stroke-width="6"/><rect x="-2" y="36" width="18" height="32" rx="8" fill="#e64980"/><rect x="84" y="36" width="18" height="32" rx="8" fill="#e64980"/></g>`
 ],
 [
 'mago',
 'cabeza',
 'Wizard hat',
-350,
+150,
 `<g ${L}><path d="M24 14L56 -42L78 14Z" fill="#5f3dc4"/><ellipse cx="50" cy="16" rx="44" ry="8" fill="#5f3dc4"/></g>${estrella(52, -8, 7, '#ffd43b')}`
 ],
 [
 'moto',
 'cabeza',
 'Motorbike helmet',
-450,
+200,
 `<g ${L}><path d="M6 60Q2 -10 50 -10Q98 -10 94 60Q94 70 84 70H78V40Q78 28 66 28H34Q22 28 22 40V70H16Q6 70 6 60Z" fill="#fa5252"/><path d="M42 -9H58V27H42Z" fill="#fff"/></g>`
 ],
 [
 'vikingo',
 'cabeza',
 'Viking helmet',
-550,
+200,
 `<g ${L}><path d="M20 10Q-6 8 -8 -22Q8 -8 28 -4ZM80 10Q106 8 108 -22Q92 -8 72 -4Z" fill="#fff3bf"/><path d="M16 22Q14 -10 50 -10Q86 -10 84 22Z" fill="#adb5bd"/><rect x="12" y="14" width="76" height="10" rx="4" fill="#e8a33d"/><path d="M45 -9H55V14H45Z" fill="#e8a33d"/></g>`
 ],
 [
 'corona',
 'cabeza',
 'Crown',
-750,
+400,
 `<g ${L}><path d="M22 20L18 -8L36 5L50 -14L64 5L82 -8L78 20Z" fill="#ffd43b"/><circle cx="50" cy="11" r="4" fill="#e03131"/><circle cx="32" cy="12" r="3" fill="#4dabf7" stroke-width="2"/><circle cx="68" cy="12" r="3" fill="#4dabf7" stroke-width="2"/></g>`,
 P
 ],
@@ -22419,7 +22416,7 @@ P
 'astro',
 'cabeza',
 'Astronaut helmet',
-1200,
+500,
 `<circle cx="50" cy="48" r="55" fill="#a5d8ff" fill-opacity=".3" stroke="${TI}" stroke-width="7"/><circle cx="50" cy="48" r="55" fill="none" stroke="#f1f3f5" stroke-width="3"/><path d="M14 30Q22 12 40 5" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><g ${L}><rect x="-14" y="38" width="13" height="24" rx="5" fill="#ff922b"/><rect x="101" y="38" width="13" height="24" rx="5" fill="#ff922b"/></g>`,
 P
 ],
@@ -22431,54 +22428,54 @@ P
 `<defs>${degradado('xc', ['#ffffff', '#99e9f2', '#4dabf7', '#9775fa'])}</defs><g ${L}><path d="M14 22L4 -10L22 2L28 -26L41 -4L50 -44L59 -4L72 -26L78 2L96 -10L86 22Z" fill="url(#xc§)"/><path d="M12 14Q50 26 88 14V24Q50 36 12 24Z" fill="#ffe066"/></g><path d="M50 -36V10M28 -18L34 10M72 -18L66 10M9 -2L20 12M91 -2L80 12" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M50 16L57 24L50 32L43 24Z" fill="#f06595" ${F}/><circle cx="29" cy="24" r="4" fill="#3bc9db" ${F}/><circle cx="71" cy="24" r="4" fill="#3bc9db" ${F}/>${chispa(50, -44, 9, '#ffe066')}${chispa(16, -18, 6)}${chispa(88, -20, 6)}`,
 E
 ],
-['nariz','cara','Clown nose',100,`<circle ${L} cx="50" cy="60" r="8" fill="#ff4d4d"/>`],
+['nariz','cara','Clown nose',50,`<circle ${L} cx="50" cy="60" r="8" fill="#ff4d4d"/>`],
 [
 'redondas',
 'cara',
 'Round glasses',
-200,
+100,
 `<g ${L} fill="none"><circle cx="37" cy="46" r="13"/><circle cx="63" cy="46" r="13"/></g>`
 ],
 [
 'parche',
 'cara',
 'Pirate eyepatch',
-250,
+100,
 `<path ${L} d="M16 34L84 40" fill="none"/><path ${L} d="M52 36H74Q76 56 63 57Q50 56 52 36Z" fill="#1d1f3a"/>`
 ],
 [
 'tresd',
 'cara',
 '3D glasses',
-300,
+150,
 `<g ${L}><rect x="18" y="34" width="64" height="24" rx="5" fill="#fff"/><rect x="24" y="39" width="22" height="14" fill="#ff6b6b" stroke-width="3"/><rect x="54" y="39" width="22" height="14" fill="#3bc9db" stroke-width="3"/></g>`
 ],
 [
 'sol',
 'cara',
 'Sunglasses',
-300,
+150,
 `<g ${L}><path d="M18 38H82" fill="none"/><path d="M24 38H47Q47 57 36 57Q24 57 24 38ZM53 38H76Q76 57 64 57Q53 57 53 38Z" fill="#1d1f3a"/><path d="M30 43L35 51M59 43L64 51" stroke="#fff" stroke-width="3"/></g>`
 ],
 [
 'buceo',
 'cara',
 'Diving mask',
-350,
+150,
 `<g ${L}><path d="M12 46H88" stroke-width="9"/><path d="M28 32H72Q82 32 82 45Q82 60 68 60H60L50 54L40 60H32Q18 60 18 45Q18 32 28 32Z" fill="#74c0fc" fill-opacity=".55" stroke="#1971c2" stroke-width="6"/></g>`
 ],
 [
 'gestrella',
 'cara',
 'Star glasses',
-400,
+150,
 `<path ${L} d="M18 44H82"/><g fill-opacity=".9">${ojos(x => estrella(x, 46, 16, '#ff8ad8'))}</g>`
 ],
 [
 'visor',
 'cara',
 'Future visor',
-1100,
+500,
 `<g ${L}><path d="M12 36H88L82 56H60L50 50L40 56H18Z" fill="#15aabf"/><path d="M20 42H80" stroke="#99e9f2" stroke-width="4"/><path d="M26 49H34M66 49H74" stroke="#ff8ad8" stroke-width="4"/></g>`,
 P
 ],
@@ -22494,22 +22491,22 @@ E
 'bigote',
 'barba',
 'Moustache',
-250,
+100,
 `<path d="M50 63Q40 56 32 63Q28 68 21 64Q27 77 41 73Q47 71 50 68Q53 71 59 73Q73 77 79 64Q72 68 68 63Q60 56 50 63Z" fill="#5c3b1e" stroke="#1d1f3a" stroke-width="2"/>`
 ],
-['perilla','barba','Goatee',250,`<path ${F} d="M40 76Q50 82 60 76Q62 92 50 98Q38 92 40 76Z" fill="#5c3b1e"/>`],
+['perilla','barba','Goatee',100,`<path ${F} d="M40 76Q50 82 60 76Q62 92 50 98Q38 92 40 76Z" fill="#5c3b1e"/>`],
 [
 'lenador',
 'barba',
 'Red beard',
-400,
+150,
 `<path ${L} d="M15 54Q24 66 36 63Q50 58 64 63Q76 66 85 54Q90 84 72 92Q50 104 28 92Q10 84 15 54Z" fill="#d9480f"/><path d="M40 74Q50 82 60 74Z" fill="#fff" ${F}/>`
 ],
 [
 'sabio',
 'barba',
 'Wise old beard',
-550,
+200,
 `<path ${L} d="M15 56Q26 66 38 62Q50 58 62 62Q74 66 85 56Q88 90 68 108Q56 118 50 134Q44 118 32 108Q12 90 15 56Z" fill="#f1f3f5"/><path d="M40 73Q50 81 60 73Z" fill="#ff8787" ${F}/><path d="M36 90Q40 100 44 106M64 90Q60 100 56 106" fill="none" stroke="#adb5bd" stroke-width="3" stroke-linecap="round"/>`
 ],
 [
@@ -22524,7 +22521,7 @@ E
 'rayas',
 'ropa',
 'Stripy T-shirt',
-200,
+100,
 `<path ${L} d="${TORSO}" fill="#fff"/><path d="M28 97H72M28 107H72M28 117H72" stroke="#fa5252" stroke-width="5"/>`,
 manga('#fff')
 ],
@@ -22532,7 +22529,7 @@ manga('#fff')
 'jersey',
 'ropa',
 'Knitted jumper',
-250,
+100,
 `<path ${L} d="${TORSO}" fill="#38a169"/><path d="M29 104L36 98L43 104L50 98L57 104L64 98L71 104" fill="none" stroke="#ffec99" stroke-width="4" stroke-linejoin="round"/><path d="M29 120H71" stroke="#22543d" stroke-width="4"/>`,
 manga('#38a169')
 ],
@@ -22540,7 +22537,7 @@ manga('#38a169')
 'equipo',
 'ropa',
 'Football kit',
-300,
+150,
 `<path ${L} d="${TORSO}" fill="#ffd43b"/><path d="M27 116H73V122Q73 125 70 125H30Q27 125 27 122Z" fill="#1971c2"/><text x="50" y="111" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="20" fill="#1971c2">10</text>`,
 manga('#ffd43b')
 ],
@@ -22548,7 +22545,7 @@ manga('#ffd43b')
 'bata',
 'ropa',
 'Lab coat',
-350,
+150,
 `<path ${L} d="M30 86H70Q74 86 74 91V136H26V91Q26 86 30 86Z" fill="#fff"/><path ${F} d="M42 87L50 102L58 87M50 102V135" fill="none"/><rect x="57" y="108" width="11" height="10" fill="#d0ebff" ${F}/><path d="M61 107V102" stroke="#e03131" stroke-width="3"/>`,
 manga('#fff')
 ],
@@ -22556,7 +22553,7 @@ manga('#fff')
 'vaquera',
 'ropa',
 'Denim jacket',
-400,
+150,
 `<path ${L} d="${TORSO}" fill="#4c7fb8"/><path d="M43 88H57V124H43Z" fill="#fff"/><path ${F} d="M43 88V124M57 88V124M30 101H40M60 101H70" fill="none"/><circle cx="38" cy="112" r="1.8" fill="#ffd43b"/><circle cx="62" cy="112" r="1.8" fill="#ffd43b"/>`,
 manga('#4c7fb8')
 ],
@@ -22564,7 +22561,7 @@ manga('#4c7fb8')
 'cuero',
 'ropa',
 'Leather jacket',
-550,
+200,
 `<path ${L} d="${TORSO}" fill="#343a40"/><path ${F} d="M34 87L44 106L50 96L56 106L66 87Z" fill="#fff"/><path d="M50 97L46 125" stroke="#ced4da" stroke-width="3"/><path d="M58 114H68" stroke="#ced4da" stroke-width="3"/>`,
 manga('#343a40')
 ],
@@ -22572,7 +22569,7 @@ manga('#343a40')
 'esmoquin',
 'ropa',
 'Gala tuxedo',
-850,
+400,
 `<path ${L} d="${TORSO}" fill="#5f3dc4"/><path ${F} d="M36 87H64L50 114Z" fill="#fff"/><path ${F} d="M50 93L41 88V98ZM50 93L59 88V98Z" fill="#fa5252"/>${estrella(35, 112, 4, '#ffd43b')}${estrella(66, 117, 4, '#ffd43b')}<circle cx="50" cy="104" r="2" fill="${TI}"/>`,
 manga('#5f3dc4',P)
 ],
@@ -22580,7 +22577,7 @@ manga('#5f3dc4',P)
 'espacial',
 'ropa',
 'Spacesuit',
-1300,
+600,
 `<path ${L} d="${TORSO}" fill="#f1f3f5"/><rect x="36" y="95" width="28" height="18" rx="3" fill="#495057" ${F}/><circle cx="43" cy="104" r="3.5" fill="#ff6b6b"/><circle cx="51" cy="104" r="3.5" fill="#ffd43b"/><circle cx="59" cy="104" r="3.5" fill="#69db7c"/><path d="M28 120H72" stroke="#ff922b" stroke-width="5"/>`,
 manga('#f1f3f5',P)
 ],
@@ -22596,7 +22593,7 @@ manga('#ffd43b',E)
 'zapatillas',
 'zapatos',
 'Trainers',
-200,
+100,
 pies(
 x=>
 `<path ${F} d="M${x - 6} 138H${x + 4}L${x + 9} 146V152H${x - 7}Z" fill="#fa5252"/><path d="M${x - 7} 151H${x + 9}" stroke="#fff" stroke-width="3"/>`
@@ -22606,15 +22603,15 @@ x=>
 'agua',
 'zapatos',
 'Wellies',
-250,
+100,
 pies(x=>`<path ${F} d="M${x - 6} 128H${x + 5}V142Q${x + 10} 144 ${x + 9} 152H${x - 7}Z" fill="#ffd43b"/>`)
 ],
-['aletas','zapatos','Flippers',300,`<path ${F} d="M35 140H45L42 154H20ZM55 140H65L80 154H58Z" fill="#20c997"/>`],
+['aletas','zapatos','Flippers',150,`<path ${F} d="M35 140H45L42 154H20ZM55 140H65L80 154H58Z" fill="#20c997"/>`],
 [
 'patines',
 'zapatos',
 'Roller skates',
-500,
+200,
 pies(
 x=>
 `<path ${F} d="M${x - 6} 128H${x + 4}V139L${x + 8} 146H${x - 6}Z" fill="#ff8ad8"/><circle cx="${x - 3}" cy="150" r="3.5" fill="#ffd43b" ${F}/><circle cx="${x + 6}" cy="150" r="3.5" fill="#ffd43b" ${F}/>`
@@ -22624,7 +22621,7 @@ x=>
 'propulsor',
 'zapatos',
 'Rocket boots',
-1000,
+400,
 pies(
 x=>
 `<path d="M${x - 5} 146L${x} 164L${x + 5} 146Z" fill="#ffd43b" stroke="#fa5252" stroke-width="3"/><path ${F} d="M${x - 7} 128H${x + 7}V146H${x - 7}Z" fill="#ced4da"/><path d="M${x - 6} 135H${x + 6}" stroke="#fa5252" stroke-width="4"/>`
@@ -22643,42 +22640,42 @@ E
 'globo',
 'mano',
 'Balloon',
-150,
+50,
 `<path d="M91 113Q98 90 104 62" fill="none" stroke="${TI}" stroke-width="2.5"/><ellipse ${L} cx="106" cy="44" rx="14" ry="18" fill="#ff6b6b"/><path d="M100 36Q102 31 106 31" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>`
 ],
 [
 'lupa',
 'mano',
 'Magnifying glass',
-200,
+100,
 `<path d="M91 116L97 106" ${L} stroke-width="8"/><circle ${L} cx="103" cy="95" r="12" fill="#d0ebff" fill-opacity=".8"/>`
 ],
 [
 'varita',
 'mano',
 'Magic wand',
-350,
+150,
 `<path d="M90 118L102 92" stroke="${TI}" stroke-width="6" stroke-linecap="round"/>${estrella(104, 86, 12, '#ffd43b')}`
 ],
 [
 'pelota',
 'mano',
 'Ball',
-250,
+100,
 `<circle ${L} cx="99" cy="116" r="13" fill="#fff"/><path d="M99 109L106 114L103 122H95L92 114Z" fill="${TI}"/>`
 ],
 [
 'guitarra',
 'mano',
 'Electric guitar',
-700,
+200,
 `<g ${L} transform="rotate(38 70 112)"><rect x="66" y="66" width="8" height="40" fill="#e8a33d"/><rect x="63" y="56" width="14" height="12" rx="3" fill="#495057"/><path d="M58 102Q70 96 82 102Q88 110 80 116Q88 130 70 131Q52 130 60 116Q52 110 58 102Z" fill="#e03131"/><circle cx="70" cy="118" r="4" fill="#fff"/></g>`
 ],
 [
 'trofeo',
 'mano',
 'Champion’s trophy',
-1050,
+500,
 `<g ${L}><path d="M88 82Q78 82 82 92Q85 98 92 98M112 82Q122 82 118 92Q115 98 108 98" fill="none"/><path d="M87 76H113V90Q112 102 100 104Q88 102 87 90Z" fill="#ffd43b"/><path d="M100 104V112M91 114H109" stroke-width="6"/></g>${estrella(100, 88, 6, '#fff')}`,
 P
 ],
@@ -22690,19 +22687,19 @@ P
 `<defs>${degradado('xm', ARCO)}</defs><path d="M86 134L100 78" stroke="${TI}" stroke-width="9" stroke-linecap="round"/><path d="M86 134L100 78" stroke="#ffd43b" stroke-width="4" stroke-linecap="round"/><path ${F} d="M92 78Q78 60 92 44Q90 60 102 70Q114 62 116 46Q126 64 110 80Z" fill="#ffd43b"/><path ${L} d="M104 30L117 46L106 68L92 48Z" fill="url(#xm§)"/><path d="M104 34V62M95 48L114 46" stroke="#fff" stroke-width="2" opacity=".85"/>${chispa(120, 30, 7, '#ffe066')}${chispa(88, 34, 5)}`,
 E
 ],
-['capa','espalda','Cape',400,`<path ${L} d="M22 60Q-2 78 -6 100Q50 90 106 100Q102 78 78 60Z" fill="#e03131"/>`],
+['capa','espalda','Cape',150,`<path ${L} d="M22 60Q-2 78 -6 100Q50 90 106 100Q102 78 78 60Z" fill="#e03131"/>`],
 [
 'alas',
 'espalda',
 'Wings',
-450,
+200,
 `<path ${L} d="M20 66Q-10 20 -14 58Q-16 88 20 80ZM80 66Q110 20 114 58Q116 88 80 80Z" fill="#e7f5ff"/>`
 ],
 [
 'cohete',
 'espalda',
 'Jetpack',
-1000,
+400,
 `<g ${L}><path d="M-6 88L0 104L8 88ZM92 88L100 104L106 88Z" fill="#ff922b"/><path d="M-8 88V52Q0 34 10 52V88ZM90 88V52Q100 34 108 52V88Z" fill="#ced4da"/></g>`,
 P
 ],
@@ -22710,7 +22707,7 @@ P
 'dalas',
 'espalda',
 'Dragon wings',
-1700,
+600,
 `<path ${L} d="M22 74Q4 26 -26 30Q-18 44 -24 58Q-12 56 -10 72Q4 66 22 84ZM78 74Q96 26 126 30Q118 44 124 58Q112 56 110 72Q96 66 78 84Z" fill="#2f9e44"/>`,
 P
 ],
@@ -22743,28 +22740,28 @@ E
 'gatito',
 'mascota',
 'Kitten',
-500,
+200,
 `<g ${F}><path d="M-22 150Q-34 146 -30 134" fill="none" stroke-width="5"/><path d="M-24 152Q-26 134 -14 134H-4Q6 136 4 152Z" fill="#ffa94d"/><path d="M-17 118L-15 108L-8 113H0L6 108L9 118Q10 134 -4 134Q-18 134 -17 118Z" fill="#ffa94d"/><circle cx="-9" cy="121" r="1.6" fill="${TI}"/><circle cx="1" cy="121" r="1.6" fill="${TI}"/><path d="M-6 127Q-4 129 -2 127" fill="none"/></g>`
 ],
 [
 'perrito',
 'mascota',
 'Puppy',
-500,
+200,
 `<g ${F}><path d="M-24 152Q-26 134 -14 134H-4Q6 136 4 152Z" fill="#fff3bf"/><rect x="-17" y="110" width="26" height="24" rx="10" fill="#fff3bf"/><path d="M-16 112Q-26 112 -23 128Q-16 128 -14 118ZM8 112Q18 112 15 128Q8 128 6 118Z" fill="#a0522d"/><circle cx="-9" cy="120" r="1.8" fill="${TI}"/><circle cx="1" cy="120" r="1.8" fill="${TI}"/><circle cx="-4" cy="126" r="2.6" fill="${TI}"/></g>`
 ],
 [
 'bebe',
 'mascota',
 'Baby robot',
-700,
+200,
 `<g ${F}><path d="M-4 112V104" /><circle cx="-4" cy="102" r="3" fill="#ffd23f"/><rect x="-20" y="112" width="32" height="28" rx="9" fill="#ff8ad8"/><rect x="-15" y="118" width="22" height="12" rx="6" fill="#fff"/><path d="M-12 141V151M4 141V151" stroke-width="5"/></g><circle cx="-9" cy="124" r="2.5" fill="${TI}"/><circle cx="1" cy="124" r="2.5" fill="${TI}"/><path d="M-8 134Q-4 138 0 134" fill="none" stroke="${TI}" stroke-width="2.5"/>`
 ],
 [
 'dragon',
 'mascota',
 'Dragon',
-1900,
+600,
 `<g ${F}><path d="M4 146Q16 150 14 138" fill="none" stroke-width="5"/><path d="M-20 130Q-34 116 -32 134Q-30 142 -20 140Z" fill="#ffd43b"/><path d="M-24 152Q-24 130 -8 130Q8 132 6 152Z" fill="#37b24d"/><path d="M-12 152Q-12 138 -6 138Q0 140 -1 152Z" fill="#d8f5a2" stroke="none"/><path d="M-16 106L-18 96L-10 103ZM2 106L6 96L-3 103Z" fill="#ffd43b"/><path d="M-20 116Q-20 103 -6 103Q8 103 8 116Q12 130 -4 131Q-20 130 -20 116Z" fill="#37b24d"/></g><circle cx="-11" cy="114" r="2.4" fill="${TI}"/><circle cx="0" cy="114" r="2.4" fill="${TI}"/><path d="M-12 123Q-5 128 1 123" fill="none" stroke="${TI}" stroke-width="2.5"/><path d="M-30 122Q-42 118 -40 126Q-38 130 -28 127Z" fill="#ff922b" ${F}/>`,
 P
 ],
@@ -22778,7 +22775,7 @@ E
 ]
 ].concat(
 window.DIBUJOS.extra.map((d,i,l)=>
-i===l.length-1?['d'+i,'dibujo',d,0,d,E]:['d'+i,'dibujo',d,150,d]
+i===l.length-1?['d'+i,'dibujo',d,0,d,E]:['d'+i,'dibujo',d,50,d]
 )
 );
 const SITIOS=[
@@ -22839,8 +22836,8 @@ const MISION=100,
 FALLO=5,
 RETO=25,
 PREG=20,
-PASO=10,
-TALLER=25;
+PASO=15,
+TALLER=30;
 let P={v:3,b:0,p:{},g:0,c:{},x:{}},
 antes=0;
 const objeto=x=>(x&&typeof x==='object'&&!Array.isArray(x)?x:{});
@@ -22960,35 +22957,30 @@ guarda();
 bolsa();
 return d;
 }
-const chapa=n=>(n?`<p class="gana${n < 0 ? ' resta' : ''}">💎 ${n > 0 ? '+' + n : '−' + -n} puntos</p>`:'');
-const vale=n=>Math.max(1,Math.round(MISION /2 /n))*2,
-cuenta=(r,v)=>r.b*v+(r.m*v)/2-r.f*FALLO;
-function mision(id,r,v,n){
+const chapa=n=>(n?`<p class="gana${n < 0 ? ' resta' : ''}">💎 ${n > 0 ? '+' + n : '−' + -n} points</p>`:'');
+const cuenta=r=>(r.f||r.m?Math.max(0,MISION /2-r.f*FALLO):MISION);
+function mision(id,r){
 const k=T+':g:'+id,
 habia=k in P.p,
 a=P.p[k]||0,
-s=cuenta(r,v),
+s=cuenta(r),
 d=!habia||s>a?mueve(k,s):0,
 mejor=Math.max(s,habia?a:s);
 return(
-`<div class="cuentas"><p><b>Your points in this mission</b></p><ul><li>✅ Right first time: ${r.b} × ${v} = ${r.b * v}</li>${r.m ? `<li>🌓 Half marks: ${r.m} × ${v / 2} = ${(r.m * v) / 2}</li>` : ''}${r.f ? `<li>❌ Mistakes: ${r.f} × −${FALLO} = −${r.f * FALLO}</li>` : ''}<li><b>Total: ${s} out of ${n * v}</b></li></ul></div>`+
+`<div class="cuentas"><p><b>Your points in this mission</b></p><ul>${s === MISION ? `<li>✅ Everything right first time: ${MISION}</li>` : `<li>🌓 Finished, but not first time: ${MISION / 2}</li>`}${r.f ? `<li>❌ Mistakes: ${r.f} × −${FALLO} = −${r.f * FALLO}</li>` : ''}<li><b>Total: ${s} out of ${MISION}</b></li></ul></div>`+
 chapa(d)+
-`<p>${habia ? (d ? 'You’ve beaten your best score!' : `Your best score here is ${mejor}. Nothing changes this time.`) : s < 0 ? 'This time you got more wrong than right. Play it again, do better, and you’ll get the points back.' : ''} ${mejor < n * v ? `If you play it again, your best game counts: you can reach ${n * v}.` : 'That’s the maximum!'}</p>`
+`<p>${habia ? (d ? 'You’ve beaten your best score!' : `Your best score here is ${mejor}. Nothing changes this time.`) : ''} ${mejor < MISION ? `If you play it again, your best game counts: you can reach ${MISION}.` : 'That’s the maximum!'}</p>`
 );
 }
 const una=(k,n)=>(k in P.p?0:mueve(k,n));
 const reto=id=>una(T+':f:'+id,RETO);
 const pregunta=(id,intento)=>{
 const k=T+':q:'+id;
-return k in P.p?'':chapa(una(k,intento?PREG /2:PREG));
+return k in P.p?'':chapa(una(k,Math.round(PREG /2**intento)));
 };
 const falla=(id,ultima)=>{
-const k=T+':q:'+id,
-e=T+':e:'+id;
-if(k in P.p)return'';
-const d=mueve(e,(P.p[e]||0)-FALLO);
-if(ultima)una(k,0);
-return chapa(d);
+if(ultima)una(T+':q:'+id,0);
+return'';
 };
 const parada=(id,taller)=>chapa(una(T+':d:'+id,taller?TALLER:PASO));
 const robot=(m,x,corte)=>ARMARIO.robot(m,x||P.x,corte);
@@ -23013,7 +23005,7 @@ $('irtienda').onclick=f;
 bolsa();
 }
 const reglas=()=>
-`<details><summary><b>How do you earn points?</b></summary><ul class="webs"><li><b>Right first time:</b> the maximum.</li><li><b>Right after a mistake:</b> half.</li><li><b>Wrong:</b> you lose ${FALLO}. Your total never drops below zero, and you keep everything you’ve already bought.</li><li><b>Missions:</b> about ${MISION} points each if you make no mistakes. If you play again, your best game counts.</li><li><b>Questions in the rounds:</b> ${PREG} on the first try, or ${PREG / 2} if you get it later.</li><li><b>With your adult:</b> ${RETO} for each family challenge and ${TALLER} for each workshop.</li><li><b>Treasure chest and guardian:</b> ${PASO} for each stop.</li><li><b>Specials 🎁:</b> you can’t buy them. Each one opens when you have everything else in its section.</li></ul><p>Points don’t cost money and can’t be bought. Premium ⭐ items are also earned just by playing. You don’t need to spend anything to learn.</p></details>`;
+`<details><summary><b>How do you earn points?</b></summary><ul class="webs"><li><b>Mission with no mistakes:</b> ${MISION} points.</li><li><b>Mission with mistakes:</b> ${MISION / 2}, and each mistake takes away ${FALLO}. It never goes below zero.</li><li><b>If you play again:</b> your best game counts.</li><li><b>Questions in the rounds:</b> ${PREG} first time, ${PREG / 2} after one mistake and ${PREG / 4} after two.</li><li><b>With your adult:</b> ${RETO} for each family challenge and ${TALLER} for each workshop.</li><li><b>Treasure chest and guardian:</b> ${PASO} for each stop.</li><li><b>Specials 🎁:</b> you can’t buy them. Each one opens when you have everything else in its section.</li></ul><p>You never lose what you’ve already bought. Points don’t cost money and can’t be bought. Premium ⭐ items are also earned just by playing. You don’t need to spend anything to learn.</p></details>`;
 let sitio='ropa';
 function tienda(volver){
 let sel=null,
@@ -23142,7 +23134,7 @@ app.querySelectorAll('[data-s]').forEach(b=>(b.onclick=()=>abre(b.dataset.s)));
 $('home').onclick=volver;
 abre(sitio);
 }
-return{robot,mision,vale,cuenta,FALLO,reto,pregunta,falla,parada,tarjeta,enlaza,tienda,reglas,tengo};
+return{robot,mision,cuenta,MISION,FALLO,reto,pregunta,falla,parada,tarjeta,enlaza,tienda,reglas,tengo};
 })();
 const MIS=(function(){
 const T=window.TRAMO||0,
@@ -23253,30 +23245,30 @@ final:()=>5
 function juega(m){
 JUEGOS.actual=m.id;
 const n=TOTAL[m.id]();
-J={b:0,m:0,f:0,n,v:PREMIOS.vale(n),tras:false};
+J={b:0,m:0,f:0,n,tras:false};
 marcador();
 JUEGOS[m.id]($('jg'),()=>gana(m));
 }
-function marcador(d){
+function marcador(mal){
 const e=$('marca');
 if(!e)return;
 e.hidden=!J;
 if(!J)return;
-e.innerHTML=`💎 ${PREMIOS.cuenta(J, J.v)} <small>out of ${J.n * J.v}</small>${d ? `<b class="${d < 0 ? 'baja' : 'sube'}">${d > 0 ? '+' + d : '−' + -d}</b>` : ''}`;
+e.innerHTML=`💎 ${PREMIOS.cuenta(J)} <small>in play · ✅ ${J.b + J.m} of ${J.n}</small>${J.f ? `<b class="baja${mal ? ' nueva' : ''}">❌ ${J.f}</b>` : ''}`;
 }
 function puntua(m,modo){
 if(!J)return;
 if(m==='mal'){
 J.f++;
 J.tras=true;
-return marcador(-PREMIOS.FALLO);
+return marcador(true);
 }
 if(m!=='bien'||modo==='no')return;
 const medio=modo==='medio'||(!modo&&J.tras);
 if(!modo)J.tras=false;
 if(J.b+J.m>=J.n)return;
 medio?J.m++:J.b++;
-marcador(medio?J.v /2:J.v);
+marcador();
 }
 const avisa=t=>di(t,'mal','no');
 function di(html,m,modo){
@@ -23370,7 +23362,7 @@ confeti();
 son('fin');
 const f=m.id!=='final'&&hechas()===PIDE&&!M.g.final;
 const h=document.createElement('div');
-h.innerHTML=`<div class="msg good" style="font-size:20px">⭐ Mission complete! ${esc(m.aprende[T])}</div>${PREMIOS.mision(m.id, J, J.v, J.n)}${f ? '<div class="msg warn">🔐 “The great escape” is now open! You’ll find it at the end of the map.</div>' : ''}<div id="fam"></div>`;
+h.innerHTML=`<div class="msg good" style="font-size:20px">⭐ Mission complete! ${esc(m.aprende[T])}</div>${PREMIOS.mision(m.id, J)}${f ? '<div class="msg warn">🔐 “The great escape” is now open! You’ll find it at the end of the map.</div>' : ''}<div id="fam"></div>`;
 J=null;
 marcador();
 if(m.id==='final'){
@@ -28575,22 +28567,22 @@ const degradado=(n,colores,tumbado)=>
 const ARCO=['#ff6b6b','#ffa94d','#ffe066','#69db7c','#4dabf7','#b197fc'];
 const TORSO='M30 86H70Q74 86 74 91V122Q74 126 70 126H30Q26 126 26 122V91Q26 86 30 86Z';
 const COSAS=[
-['rosa','color','Rose',100,'#f783ac'],
-['verde','color','Vert',100,'#69db7c'],
-['naranja','color','Orange',100,'#ff922b'],
-['morado','color','Violet',100,'#b197fc'],
-['rojo','color','Rouge',100,'#ff6b6b'],
-['negro','color','Noir',150,'#5c6370'],
-['dorado','color','Doré',350,'#ffd43b'],
-['arcoiris','color','Arc-en-ciel',1050,['#ff6b6b','#ffd43b','#69db7c','#4dabf7','#b197fc'],P],
-['galaxia','color','Galaxie',1400,['#1b1464','#7048e8','#e64980'],P],
+['rosa','color','Rose',50,'#f783ac'],
+['verde','color','Vert',50,'#69db7c'],
+['naranja','color','Orange',50,'#ff922b'],
+['morado','color','Violet',50,'#b197fc'],
+['rojo','color','Rouge',50,'#ff6b6b'],
+['negro','color','Noir',50,'#5c6370'],
+['dorado','color','Doré',150,'#ffd43b'],
+['arcoiris','color','Arc-en-ciel',500,['#ff6b6b','#ffd43b','#69db7c','#4dabf7','#b197fc'],P],
+['galaxia','color','Galaxie',600,['#1b1464','#7048e8','#e64980'],P],
 ['xcolor','color','Aurore de diamant',0,['#e7f5ff','#66d9e8','#d0bfff','#ffdeeb','#96f2d7','#ffffff'],E],
-['oestrella','ojos','Yeux étoiles',200,ojos(x=>estrella(x,46,11,'#ffd43b'))],
+['oestrella','ojos','Yeux étoiles',100,ojos(x=>estrella(x,46,11,'#ffd43b'))],
 [
 'ocorazon',
 'ojos',
 'Yeux cœurs',
-200,
+100,
 ojos(
 x=>
 `<path d="M${x} 56L${x - 10} 46Q${x - 11} 37 ${x - 4} 38Q${x} 39 ${x} 43Q${x} 39 ${x + 4} 38Q${x + 11} 37 ${x + 10} 46Z" fill="#fa5252" ${F}/>`
@@ -28600,7 +28592,7 @@ x=>
 'ogato',
 'ojos',
 'Yeux de chat',
-250,
+100,
 ojos(
 x=>
 `<ellipse cx="${x}" cy="46" rx="10" ry="9" fill="#94d82d" ${F}/><ellipse cx="${x}" cy="46" rx="2.5" ry="7" fill="${TI}"/>`
@@ -28610,7 +28602,7 @@ x=>
 'opestana',
 'ojos',
 'Yeux à longs cils',
-250,
+100,
 ojos(
 x=>
 `<path d="M${x - 8} 41L${x - 12} 36M${x} 38V32M${x + 8} 41L${x + 12} 36" ${F}/><circle cx="${x}" cy="47" r="8" fill="#4dabf7" ${F}/><circle cx="${x}" cy="47" r="3.5" fill="${TI}"/>`
@@ -28620,14 +28612,14 @@ x=>
 'ociclope',
 'ojos',
 'Un seul œil géant',
-350,
+150,
 `<circle cx="50" cy="46" r="13" fill="#63e6be" ${F}/><circle cx="50" cy="46" r="6" fill="${TI}"/><circle cx="53" cy="43" r="2.5" fill="#fff"/>`
 ],
 [
 'ohipno',
 'ojos',
 'Yeux hypnotiques',
-1050,
+500,
 ojos(x=>
 ['#e64980','#fff','#7048e8','#fff','#e64980']
 .map((c,i)=>`<circle cx="${x}" cy="46" r="${11 - i * 2.2}" fill="${c}"${i ? '' : ' ' + F}/>`)
@@ -28649,40 +28641,40 @@ chispa(47,37,5,'#ffe066')+
 chispa(75,38,6,'#ffe066'),
 E
 ],
-['cresta','pelo','Crête',200,`<path ${L} d="M24 20L28 -2L39 9L50 -14L61 9L72 -2L76 20Z" fill="#e64980"/>`],
+['cresta','pelo','Crête',100,`<path ${L} d="M24 20L28 -2L39 9L50 -14L61 9L72 -2L76 20Z" fill="#e64980"/>`],
 [
 'coletas',
 'pelo',
 'Couettes',
-250,
+100,
 `<g ${L} fill="#a0522d"><path d="M12 26Q-14 20 -12 48Q-10 66 2 64Q12 52 12 26ZM88 26Q114 20 112 48Q110 66 98 64Q88 52 88 26Z"/><path d="M12 36Q10 4 50 4Q90 4 88 36Q70 28 50 14Q30 28 12 36Z"/><circle cx="11" cy="27" r="5" fill="#ff8787"/><circle cx="89" cy="27" r="5" fill="#ff8787"/></g>`
 ],
 [
 'rizos',
 'pelo',
 'Perruque bouclée',
-300,
+150,
 `<g ${L} fill="#ff922b"><circle cx="12" cy="36" r="10"/><circle cx="88" cy="36" r="10"/><circle cx="16" cy="18" r="12"/><circle cx="84" cy="18" r="12"/><circle cx="32" cy="4" r="13"/><circle cx="68" cy="4" r="13"/><circle cx="50" cy="-2" r="14"/></g>`
 ],
 [
 'melena',
 'pelo',
 'Cheveux longs',
-350,
+150,
 `<path ${L} d="M4 92Q-4 8 30 -4Q50 -11 70 -4Q104 8 96 92Q84 94 82 82Q92 36 72 18Q56 26 34 15Q8 32 18 82Q16 94 4 92Z" fill="#ffd43b"/>`
 ],
 [
 'afro',
 'pelo',
 'Perruque afro',
-400,
+150,
 `<path ${L} d="M8 46Q-14 34 -4 14Q-6 -12 18 -16Q30 -34 50 -28Q70 -34 82 -16Q106 -12 104 14Q114 34 92 46Q90 24 74 21Q50 14 26 21Q10 24 8 46Z" fill="#5c3b1e"/>`
 ],
 [
 'fuego',
 'pelo',
 'Cheveux de feu',
-900,
+400,
 `<g ${L}><path d="M12 30Q2 4 18 -8Q20 4 28 4Q24 -18 46 -34Q46 -14 56 -8Q64 -16 62 -26Q82 -12 78 4Q86 2 86 -6Q100 12 88 30Q70 16 50 18Q30 16 12 30Z" fill="#fa5252"/><path d="M24 20Q22 8 32 6Q36 -6 46 -14Q48 0 58 2Q66 0 68 -4Q78 8 76 20Q50 12 24 20Z" fill="#ffd43b" stroke="none"/></g>`,
 P
 ],
@@ -28698,70 +28690,70 @@ E
 'flor',
 'cabeza',
 'Fleur',
-100,
+50,
 `<g ${L}><path d="M66 18V8" stroke="#2b8a3e"/><g fill="#ff8787"><circle cx="66" cy="-9" r="6"/><circle cx="74" cy="-3" r="6"/><circle cx="71" cy="6" r="6"/><circle cx="61" cy="6" r="6"/><circle cx="58" cy="-3" r="6"/></g><circle cx="66" cy="0" r="5" fill="#ffd43b"/></g>`
 ],
 [
 'lana',
 'cabeza',
 'Bonnet de laine',
-150,
+50,
 `<g ${L}><path d="M20 20Q20 -8 50 -8Q80 -8 80 20Z" fill="#4dabf7"/><rect x="15" y="12" width="70" height="12" rx="6" fill="#e7f5ff"/><circle cx="50" cy="-11" r="7" fill="#e7f5ff"/></g>`
 ],
 [
 'gorra',
 'cabeza',
 'Casquette',
-150,
+50,
 `<g ${L}><path d="M20 21Q20 -5 50 -5Q80 -5 80 21Z" fill="#fa5252"/><path d="M62 21H104Q100 10 78 10Z" fill="#c92a2a"/></g>`
 ],
 [
 'obra',
 'cabeza',
 'Casque de chantier',
-250,
+100,
 `<g ${L}><path d="M18 20Q18 -10 50 -10Q82 -10 82 20Z" fill="#ffd43b"/><path d="M42 -9H58V14H42Z" fill="#fab005"/><rect x="8" y="16" width="84" height="8" rx="4" fill="#ffd43b"/></g>`
 ],
 [
 'chistera',
 'cabeza',
 'Haut-de-forme',
-250,
+100,
 `<g ${L}><rect x="29" y="-18" width="42" height="34" rx="4" fill="#495057"/><rect x="29" y="4" width="42" height="9" fill="#fa5252"/><rect x="15" y="13" width="70" height="9" rx="4" fill="#495057"/></g>`
 ],
 [
 'cascos',
 'cabeza',
 'Casque audio',
-300,
+150,
 `<g ${L}><path d="M8 48Q4 -4 50 -4Q96 -4 92 48" fill="none" stroke-width="13"/><path d="M8 48Q4 -4 50 -4Q96 -4 92 48" fill="none" stroke="#e64980" stroke-width="6"/><rect x="-2" y="36" width="18" height="32" rx="8" fill="#e64980"/><rect x="84" y="36" width="18" height="32" rx="8" fill="#e64980"/></g>`
 ],
 [
 'mago',
 'cabeza',
 'Chapeau de magicien',
-350,
+150,
 `<g ${L}><path d="M24 14L56 -42L78 14Z" fill="#5f3dc4"/><ellipse cx="50" cy="16" rx="44" ry="8" fill="#5f3dc4"/></g>${estrella(52, -8, 7, '#ffd43b')}`
 ],
 [
 'moto',
 'cabeza',
 'Casque de moto',
-450,
+200,
 `<g ${L}><path d="M6 60Q2 -10 50 -10Q98 -10 94 60Q94 70 84 70H78V40Q78 28 66 28H34Q22 28 22 40V70H16Q6 70 6 60Z" fill="#fa5252"/><path d="M42 -9H58V27H42Z" fill="#fff"/></g>`
 ],
 [
 'vikingo',
 'cabeza',
 'Casque viking',
-550,
+200,
 `<g ${L}><path d="M20 10Q-6 8 -8 -22Q8 -8 28 -4ZM80 10Q106 8 108 -22Q92 -8 72 -4Z" fill="#fff3bf"/><path d="M16 22Q14 -10 50 -10Q86 -10 84 22Z" fill="#adb5bd"/><rect x="12" y="14" width="76" height="10" rx="4" fill="#e8a33d"/><path d="M45 -9H55V14H45Z" fill="#e8a33d"/></g>`
 ],
 [
 'corona',
 'cabeza',
 'Couronne',
-750,
+400,
 `<g ${L}><path d="M22 20L18 -8L36 5L50 -14L64 5L82 -8L78 20Z" fill="#ffd43b"/><circle cx="50" cy="11" r="4" fill="#e03131"/><circle cx="32" cy="12" r="3" fill="#4dabf7" stroke-width="2"/><circle cx="68" cy="12" r="3" fill="#4dabf7" stroke-width="2"/></g>`,
 P
 ],
@@ -28769,7 +28761,7 @@ P
 'astro',
 'cabeza',
 'Casque d’astronaute',
-1200,
+500,
 `<circle cx="50" cy="48" r="55" fill="#a5d8ff" fill-opacity=".3" stroke="${TI}" stroke-width="7"/><circle cx="50" cy="48" r="55" fill="none" stroke="#f1f3f5" stroke-width="3"/><path d="M14 30Q22 12 40 5" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><g ${L}><rect x="-14" y="38" width="13" height="24" rx="5" fill="#ff922b"/><rect x="101" y="38" width="13" height="24" rx="5" fill="#ff922b"/></g>`,
 P
 ],
@@ -28781,54 +28773,54 @@ P
 `<defs>${degradado('xc', ['#ffffff', '#99e9f2', '#4dabf7', '#9775fa'])}</defs><g ${L}><path d="M14 22L4 -10L22 2L28 -26L41 -4L50 -44L59 -4L72 -26L78 2L96 -10L86 22Z" fill="url(#xc§)"/><path d="M12 14Q50 26 88 14V24Q50 36 12 24Z" fill="#ffe066"/></g><path d="M50 -36V10M28 -18L34 10M72 -18L66 10M9 -2L20 12M91 -2L80 12" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M50 16L57 24L50 32L43 24Z" fill="#f06595" ${F}/><circle cx="29" cy="24" r="4" fill="#3bc9db" ${F}/><circle cx="71" cy="24" r="4" fill="#3bc9db" ${F}/>${chispa(50, -44, 9, '#ffe066')}${chispa(16, -18, 6)}${chispa(88, -20, 6)}`,
 E
 ],
-['nariz','cara','Nez de clown',100,`<circle ${L} cx="50" cy="60" r="8" fill="#ff4d4d"/>`],
+['nariz','cara','Nez de clown',50,`<circle ${L} cx="50" cy="60" r="8" fill="#ff4d4d"/>`],
 [
 'redondas',
 'cara',
 'Lunettes rondes',
-200,
+100,
 `<g ${L} fill="none"><circle cx="37" cy="46" r="13"/><circle cx="63" cy="46" r="13"/></g>`
 ],
 [
 'parche',
 'cara',
 'Bandeau de pirate',
-250,
+100,
 `<path ${L} d="M16 34L84 40" fill="none"/><path ${L} d="M52 36H74Q76 56 63 57Q50 56 52 36Z" fill="#1d1f3a"/>`
 ],
 [
 'tresd',
 'cara',
 'Lunettes 3D',
-300,
+150,
 `<g ${L}><rect x="18" y="34" width="64" height="24" rx="5" fill="#fff"/><rect x="24" y="39" width="22" height="14" fill="#ff6b6b" stroke-width="3"/><rect x="54" y="39" width="22" height="14" fill="#3bc9db" stroke-width="3"/></g>`
 ],
 [
 'sol',
 'cara',
 'Lunettes de soleil',
-300,
+150,
 `<g ${L}><path d="M18 38H82" fill="none"/><path d="M24 38H47Q47 57 36 57Q24 57 24 38ZM53 38H76Q76 57 64 57Q53 57 53 38Z" fill="#1d1f3a"/><path d="M30 43L35 51M59 43L64 51" stroke="#fff" stroke-width="3"/></g>`
 ],
 [
 'buceo',
 'cara',
 'Masque de plongée',
-350,
+150,
 `<g ${L}><path d="M12 46H88" stroke-width="9"/><path d="M28 32H72Q82 32 82 45Q82 60 68 60H60L50 54L40 60H32Q18 60 18 45Q18 32 28 32Z" fill="#74c0fc" fill-opacity=".55" stroke="#1971c2" stroke-width="6"/></g>`
 ],
 [
 'gestrella',
 'cara',
 'Lunettes étoiles',
-400,
+150,
 `<path ${L} d="M18 44H82"/><g fill-opacity=".9">${ojos(x => estrella(x, 46, 16, '#ff8ad8'))}</g>`
 ],
 [
 'visor',
 'cara',
 'Visière du futur',
-1100,
+500,
 `<g ${L}><path d="M12 36H88L82 56H60L50 50L40 56H18Z" fill="#15aabf"/><path d="M20 42H80" stroke="#99e9f2" stroke-width="4"/><path d="M26 49H34M66 49H74" stroke="#ff8ad8" stroke-width="4"/></g>`,
 P
 ],
@@ -28844,22 +28836,22 @@ E
 'bigote',
 'barba',
 'Moustache',
-250,
+100,
 `<path d="M50 63Q40 56 32 63Q28 68 21 64Q27 77 41 73Q47 71 50 68Q53 71 59 73Q73 77 79 64Q72 68 68 63Q60 56 50 63Z" fill="#5c3b1e" stroke="#1d1f3a" stroke-width="2"/>`
 ],
-['perilla','barba','Bouc',250,`<path ${F} d="M40 76Q50 82 60 76Q62 92 50 98Q38 92 40 76Z" fill="#5c3b1e"/>`],
+['perilla','barba','Bouc',100,`<path ${F} d="M40 76Q50 82 60 76Q62 92 50 98Q38 92 40 76Z" fill="#5c3b1e"/>`],
 [
 'lenador',
 'barba',
 'Barbe rousse',
-400,
+150,
 `<path ${L} d="M15 54Q24 66 36 63Q50 58 64 63Q76 66 85 54Q90 84 72 92Q50 104 28 92Q10 84 15 54Z" fill="#d9480f"/><path d="M40 74Q50 82 60 74Z" fill="#fff" ${F}/>`
 ],
 [
 'sabio',
 'barba',
 'Barbe de sage',
-550,
+200,
 `<path ${L} d="M15 56Q26 66 38 62Q50 58 62 62Q74 66 85 56Q88 90 68 108Q56 118 50 134Q44 118 32 108Q12 90 15 56Z" fill="#f1f3f5"/><path d="M40 73Q50 81 60 73Z" fill="#ff8787" ${F}/><path d="M36 90Q40 100 44 106M64 90Q60 100 56 106" fill="none" stroke="#adb5bd" stroke-width="3" stroke-linecap="round"/>`
 ],
 [
@@ -28874,7 +28866,7 @@ E
 'rayas',
 'ropa',
 'T-shirt à rayures',
-200,
+100,
 `<path ${L} d="${TORSO}" fill="#fff"/><path d="M28 97H72M28 107H72M28 117H72" stroke="#fa5252" stroke-width="5"/>`,
 manga('#fff')
 ],
@@ -28882,7 +28874,7 @@ manga('#fff')
 'jersey',
 'ropa',
 'Pull en tricot',
-250,
+100,
 `<path ${L} d="${TORSO}" fill="#38a169"/><path d="M29 104L36 98L43 104L50 98L57 104L64 98L71 104" fill="none" stroke="#ffec99" stroke-width="4" stroke-linejoin="round"/><path d="M29 120H71" stroke="#22543d" stroke-width="4"/>`,
 manga('#38a169')
 ],
@@ -28890,7 +28882,7 @@ manga('#38a169')
 'equipo',
 'ropa',
 'Tenue de foot',
-300,
+150,
 `<path ${L} d="${TORSO}" fill="#ffd43b"/><path d="M27 116H73V122Q73 125 70 125H30Q27 125 27 122Z" fill="#1971c2"/><text x="50" y="111" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="20" fill="#1971c2">10</text>`,
 manga('#ffd43b')
 ],
@@ -28898,7 +28890,7 @@ manga('#ffd43b')
 'bata',
 'ropa',
 'Blouse de laboratoire',
-350,
+150,
 `<path ${L} d="M30 86H70Q74 86 74 91V136H26V91Q26 86 30 86Z" fill="#fff"/><path ${F} d="M42 87L50 102L58 87M50 102V135" fill="none"/><rect x="57" y="108" width="11" height="10" fill="#d0ebff" ${F}/><path d="M61 107V102" stroke="#e03131" stroke-width="3"/>`,
 manga('#fff')
 ],
@@ -28906,7 +28898,7 @@ manga('#fff')
 'vaquera',
 'ropa',
 'Veste en jean',
-400,
+150,
 `<path ${L} d="${TORSO}" fill="#4c7fb8"/><path d="M43 88H57V124H43Z" fill="#fff"/><path ${F} d="M43 88V124M57 88V124M30 101H40M60 101H70" fill="none"/><circle cx="38" cy="112" r="1.8" fill="#ffd43b"/><circle cx="62" cy="112" r="1.8" fill="#ffd43b"/>`,
 manga('#4c7fb8')
 ],
@@ -28914,7 +28906,7 @@ manga('#4c7fb8')
 'cuero',
 'ropa',
 'Blouson en cuir',
-550,
+200,
 `<path ${L} d="${TORSO}" fill="#343a40"/><path ${F} d="M34 87L44 106L50 96L56 106L66 87Z" fill="#fff"/><path d="M50 97L46 125" stroke="#ced4da" stroke-width="3"/><path d="M58 114H68" stroke="#ced4da" stroke-width="3"/>`,
 manga('#343a40')
 ],
@@ -28922,7 +28914,7 @@ manga('#343a40')
 'esmoquin',
 'ropa',
 'Smoking de gala',
-850,
+400,
 `<path ${L} d="${TORSO}" fill="#5f3dc4"/><path ${F} d="M36 87H64L50 114Z" fill="#fff"/><path ${F} d="M50 93L41 88V98ZM50 93L59 88V98Z" fill="#fa5252"/>${estrella(35, 112, 4, '#ffd43b')}${estrella(66, 117, 4, '#ffd43b')}<circle cx="50" cy="104" r="2" fill="${TI}"/>`,
 manga('#5f3dc4',P)
 ],
@@ -28930,7 +28922,7 @@ manga('#5f3dc4',P)
 'espacial',
 'ropa',
 'Combinaison spatiale',
-1300,
+600,
 `<path ${L} d="${TORSO}" fill="#f1f3f5"/><rect x="36" y="95" width="28" height="18" rx="3" fill="#495057" ${F}/><circle cx="43" cy="104" r="3.5" fill="#ff6b6b"/><circle cx="51" cy="104" r="3.5" fill="#ffd43b"/><circle cx="59" cy="104" r="3.5" fill="#69db7c"/><path d="M28 120H72" stroke="#ff922b" stroke-width="5"/>`,
 manga('#f1f3f5',P)
 ],
@@ -28946,7 +28938,7 @@ manga('#ffd43b',E)
 'zapatillas',
 'zapatos',
 'Baskets',
-200,
+100,
 pies(
 x=>
 `<path ${F} d="M${x - 6} 138H${x + 4}L${x + 9} 146V152H${x - 7}Z" fill="#fa5252"/><path d="M${x - 7} 151H${x + 9}" stroke="#fff" stroke-width="3"/>`
@@ -28956,15 +28948,15 @@ x=>
 'agua',
 'zapatos',
 'Bottes de pluie',
-250,
+100,
 pies(x=>`<path ${F} d="M${x - 6} 128H${x + 5}V142Q${x + 10} 144 ${x + 9} 152H${x - 7}Z" fill="#ffd43b"/>`)
 ],
-['aletas','zapatos','Palmes',300,`<path ${F} d="M35 140H45L42 154H20ZM55 140H65L80 154H58Z" fill="#20c997"/>`],
+['aletas','zapatos','Palmes',150,`<path ${F} d="M35 140H45L42 154H20ZM55 140H65L80 154H58Z" fill="#20c997"/>`],
 [
 'patines',
 'zapatos',
 'Patins à roulettes',
-500,
+200,
 pies(
 x=>
 `<path ${F} d="M${x - 6} 128H${x + 4}V139L${x + 8} 146H${x - 6}Z" fill="#ff8ad8"/><circle cx="${x - 3}" cy="150" r="3.5" fill="#ffd43b" ${F}/><circle cx="${x + 6}" cy="150" r="3.5" fill="#ffd43b" ${F}/>`
@@ -28974,7 +28966,7 @@ x=>
 'propulsor',
 'zapatos',
 'Bottes fusées',
-1000,
+400,
 pies(
 x=>
 `<path d="M${x - 5} 146L${x} 164L${x + 5} 146Z" fill="#ffd43b" stroke="#fa5252" stroke-width="3"/><path ${F} d="M${x - 7} 128H${x + 7}V146H${x - 7}Z" fill="#ced4da"/><path d="M${x - 6} 135H${x + 6}" stroke="#fa5252" stroke-width="4"/>`
@@ -28993,42 +28985,42 @@ E
 'globo',
 'mano',
 'Ballon de baudruche',
-150,
+50,
 `<path d="M91 113Q98 90 104 62" fill="none" stroke="${TI}" stroke-width="2.5"/><ellipse ${L} cx="106" cy="44" rx="14" ry="18" fill="#ff6b6b"/><path d="M100 36Q102 31 106 31" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>`
 ],
 [
 'lupa',
 'mano',
 'Loupe',
-200,
+100,
 `<path d="M91 116L97 106" ${L} stroke-width="8"/><circle ${L} cx="103" cy="95" r="12" fill="#d0ebff" fill-opacity=".8"/>`
 ],
 [
 'varita',
 'mano',
 'Baguette magique',
-350,
+150,
 `<path d="M90 118L102 92" stroke="${TI}" stroke-width="6" stroke-linecap="round"/>${estrella(104, 86, 12, '#ffd43b')}`
 ],
 [
 'pelota',
 'mano',
 'Ballon',
-250,
+100,
 `<circle ${L} cx="99" cy="116" r="13" fill="#fff"/><path d="M99 109L106 114L103 122H95L92 114Z" fill="${TI}"/>`
 ],
 [
 'guitarra',
 'mano',
 'Guitare électrique',
-700,
+200,
 `<g ${L} transform="rotate(38 70 112)"><rect x="66" y="66" width="8" height="40" fill="#e8a33d"/><rect x="63" y="56" width="14" height="12" rx="3" fill="#495057"/><path d="M58 102Q70 96 82 102Q88 110 80 116Q88 130 70 131Q52 130 60 116Q52 110 58 102Z" fill="#e03131"/><circle cx="70" cy="118" r="4" fill="#fff"/></g>`
 ],
 [
 'trofeo',
 'mano',
 'Trophée de champion',
-1050,
+500,
 `<g ${L}><path d="M88 82Q78 82 82 92Q85 98 92 98M112 82Q122 82 118 92Q115 98 108 98" fill="none"/><path d="M87 76H113V90Q112 102 100 104Q88 102 87 90Z" fill="#ffd43b"/><path d="M100 104V112M91 114H109" stroke-width="6"/></g>${estrella(100, 88, 6, '#fff')}`,
 P
 ],
@@ -29040,19 +29032,19 @@ P
 `<defs>${degradado('xm', ARCO)}</defs><path d="M86 134L100 78" stroke="${TI}" stroke-width="9" stroke-linecap="round"/><path d="M86 134L100 78" stroke="#ffd43b" stroke-width="4" stroke-linecap="round"/><path ${F} d="M92 78Q78 60 92 44Q90 60 102 70Q114 62 116 46Q126 64 110 80Z" fill="#ffd43b"/><path ${L} d="M104 30L117 46L106 68L92 48Z" fill="url(#xm§)"/><path d="M104 34V62M95 48L114 46" stroke="#fff" stroke-width="2" opacity=".85"/>${chispa(120, 30, 7, '#ffe066')}${chispa(88, 34, 5)}`,
 E
 ],
-['capa','espalda','Cape',400,`<path ${L} d="M22 60Q-2 78 -6 100Q50 90 106 100Q102 78 78 60Z" fill="#e03131"/>`],
+['capa','espalda','Cape',150,`<path ${L} d="M22 60Q-2 78 -6 100Q50 90 106 100Q102 78 78 60Z" fill="#e03131"/>`],
 [
 'alas',
 'espalda',
 'Ailes',
-450,
+200,
 `<path ${L} d="M20 66Q-10 20 -14 58Q-16 88 20 80ZM80 66Q110 20 114 58Q116 88 80 80Z" fill="#e7f5ff"/>`
 ],
 [
 'cohete',
 'espalda',
 'Sac à dos fusée',
-1000,
+400,
 `<g ${L}><path d="M-6 88L0 104L8 88ZM92 88L100 104L106 88Z" fill="#ff922b"/><path d="M-8 88V52Q0 34 10 52V88ZM90 88V52Q100 34 108 52V88Z" fill="#ced4da"/></g>`,
 P
 ],
@@ -29060,7 +29052,7 @@ P
 'dalas',
 'espalda',
 'Ailes de dragon',
-1700,
+600,
 `<path ${L} d="M22 74Q4 26 -26 30Q-18 44 -24 58Q-12 56 -10 72Q4 66 22 84ZM78 74Q96 26 126 30Q118 44 124 58Q112 56 110 72Q96 66 78 84Z" fill="#2f9e44"/>`,
 P
 ],
@@ -29093,28 +29085,28 @@ E
 'gatito',
 'mascota',
 'Chaton',
-500,
+200,
 `<g ${F}><path d="M-22 150Q-34 146 -30 134" fill="none" stroke-width="5"/><path d="M-24 152Q-26 134 -14 134H-4Q6 136 4 152Z" fill="#ffa94d"/><path d="M-17 118L-15 108L-8 113H0L6 108L9 118Q10 134 -4 134Q-18 134 -17 118Z" fill="#ffa94d"/><circle cx="-9" cy="121" r="1.6" fill="${TI}"/><circle cx="1" cy="121" r="1.6" fill="${TI}"/><path d="M-6 127Q-4 129 -2 127" fill="none"/></g>`
 ],
 [
 'perrito',
 'mascota',
 'Chiot',
-500,
+200,
 `<g ${F}><path d="M-24 152Q-26 134 -14 134H-4Q6 136 4 152Z" fill="#fff3bf"/><rect x="-17" y="110" width="26" height="24" rx="10" fill="#fff3bf"/><path d="M-16 112Q-26 112 -23 128Q-16 128 -14 118ZM8 112Q18 112 15 128Q8 128 6 118Z" fill="#a0522d"/><circle cx="-9" cy="120" r="1.8" fill="${TI}"/><circle cx="1" cy="120" r="1.8" fill="${TI}"/><circle cx="-4" cy="126" r="2.6" fill="${TI}"/></g>`
 ],
 [
 'bebe',
 'mascota',
 'Bébé robot',
-700,
+200,
 `<g ${F}><path d="M-4 112V104" /><circle cx="-4" cy="102" r="3" fill="#ffd23f"/><rect x="-20" y="112" width="32" height="28" rx="9" fill="#ff8ad8"/><rect x="-15" y="118" width="22" height="12" rx="6" fill="#fff"/><path d="M-12 141V151M4 141V151" stroke-width="5"/></g><circle cx="-9" cy="124" r="2.5" fill="${TI}"/><circle cx="1" cy="124" r="2.5" fill="${TI}"/><path d="M-8 134Q-4 138 0 134" fill="none" stroke="${TI}" stroke-width="2.5"/>`
 ],
 [
 'dragon',
 'mascota',
 'Dragon',
-1900,
+600,
 `<g ${F}><path d="M4 146Q16 150 14 138" fill="none" stroke-width="5"/><path d="M-20 130Q-34 116 -32 134Q-30 142 -20 140Z" fill="#ffd43b"/><path d="M-24 152Q-24 130 -8 130Q8 132 6 152Z" fill="#37b24d"/><path d="M-12 152Q-12 138 -6 138Q0 140 -1 152Z" fill="#d8f5a2" stroke="none"/><path d="M-16 106L-18 96L-10 103ZM2 106L6 96L-3 103Z" fill="#ffd43b"/><path d="M-20 116Q-20 103 -6 103Q8 103 8 116Q12 130 -4 131Q-20 130 -20 116Z" fill="#37b24d"/></g><circle cx="-11" cy="114" r="2.4" fill="${TI}"/><circle cx="0" cy="114" r="2.4" fill="${TI}"/><path d="M-12 123Q-5 128 1 123" fill="none" stroke="${TI}" stroke-width="2.5"/><path d="M-30 122Q-42 118 -40 126Q-38 130 -28 127Z" fill="#ff922b" ${F}/>`,
 P
 ],
@@ -29128,7 +29120,7 @@ E
 ]
 ].concat(
 window.DIBUJOS.extra.map((d,i,l)=>
-i===l.length-1?['d'+i,'dibujo',d,0,d,E]:['d'+i,'dibujo',d,150,d]
+i===l.length-1?['d'+i,'dibujo',d,0,d,E]:['d'+i,'dibujo',d,50,d]
 )
 );
 const SITIOS=[
@@ -29189,8 +29181,8 @@ const MISION=100,
 FALLO=5,
 RETO=25,
 PREG=20,
-PASO=10,
-TALLER=25;
+PASO=15,
+TALLER=30;
 let P={v:3,b:0,p:{},g:0,c:{},x:{}},
 antes=0;
 const objeto=x=>(x&&typeof x==='object'&&!Array.isArray(x)?x:{});
@@ -29310,35 +29302,30 @@ guarda();
 bolsa();
 return d;
 }
-const chapa=n=>(n?`<p class="gana${n < 0 ? ' resta' : ''}">💎 ${n > 0 ? '+' + n : '−' + -n} puntos</p>`:'');
-const vale=n=>Math.max(1,Math.round(MISION /2 /n))*2,
-cuenta=(r,v)=>r.b*v+(r.m*v)/2-r.f*FALLO;
-function mision(id,r,v,n){
+const chapa=n=>(n?`<p class="gana${n < 0 ? ' resta' : ''}">💎 ${n > 0 ? '+' + n : '−' + -n} points</p>`:'');
+const cuenta=r=>(r.f||r.m?Math.max(0,MISION /2-r.f*FALLO):MISION);
+function mision(id,r){
 const k=T+':g:'+id,
 habia=k in P.p,
 a=P.p[k]||0,
-s=cuenta(r,v),
+s=cuenta(r),
 d=!habia||s>a?mueve(k,s):0,
 mejor=Math.max(s,habia?a:s);
 return(
-`<div class="cuentas"><p><b>Tes points dans cette mission</b></p><ul><li>✅ Réussites du premier coup : ${r.b} × ${v} = ${r.b * v}</li>${r.m ? `<li>🌓 Demi-réussites : ${r.m} × ${v / 2} = ${(r.m * v) / 2}</li>` : ''}${r.f ? `<li>❌ Erreurs : ${r.f} × −${FALLO} = −${r.f * FALLO}</li>` : ''}<li><b>Total : ${s} sur ${n * v}</b></li></ul></div>`+
+`<div class="cuentas"><p><b>Tes points dans cette mission</b></p><ul>${s === MISION ? `<li>✅ Tout juste du premier coup : ${MISION}</li>` : `<li>🌓 Réussie, mais pas du premier coup : ${MISION / 2}</li>`}${r.f ? `<li>❌ Erreurs : ${r.f} × −${FALLO} = −${r.f * FALLO}</li>` : ''}<li><b>Total : ${s} sur ${MISION}</b></li></ul></div>`+
 chapa(d)+
-`<p>${habia ? (d ? 'Tu as battu ton record !' : `Ton record ici est de ${mejor}. Cette fois, rien ne change.`) : s < 0 ? 'Cette fois, tu as eu plus d’erreurs que de réussites. Si tu la refais et que ça se passe mieux, tu récupères tes points.' : ''} ${mejor < n * v ? `Si tu la refais, c’est ta meilleure partie qui compte : tu peux arriver à ${n * v}.` : 'C’est le maximum !'}</p>`
+`<p>${habia ? (d ? 'Tu as battu ton record !' : `Ton record ici est de ${mejor}. Cette fois, rien ne change.`) : ''} ${mejor < MISION ? `Si tu la refais, c’est ta meilleure partie qui compte : tu peux arriver à ${MISION}.` : 'C’est le maximum !'}</p>`
 );
 }
 const una=(k,n)=>(k in P.p?0:mueve(k,n));
 const reto=id=>una(T+':f:'+id,RETO);
 const pregunta=(id,intento)=>{
 const k=T+':q:'+id;
-return k in P.p?'':chapa(una(k,intento?PREG /2:PREG));
+return k in P.p?'':chapa(una(k,Math.round(PREG /2**intento)));
 };
 const falla=(id,ultima)=>{
-const k=T+':q:'+id,
-e=T+':e:'+id;
-if(k in P.p)return'';
-const d=mueve(e,(P.p[e]||0)-FALLO);
-if(ultima)una(k,0);
-return chapa(d);
+if(ultima)una(T+':q:'+id,0);
+return'';
 };
 const parada=(id,taller)=>chapa(una(T+':d:'+id,taller?TALLER:PASO));
 const robot=(m,x,corte)=>ARMARIO.robot(m,x||P.x,corte);
@@ -29363,7 +29350,7 @@ $('irtienda').onclick=f;
 bolsa();
 }
 const reglas=()=>
-`<details><summary><b>Comment gagner des points ?</b></summary><ul class="webs"><li><b>Tu réussis du premier coup :</b> le maximum.</li><li><b>Tu réussis après une erreur :</b> la moitié.</li><li><b>Tu te trompes :</b> tu perds ${FALLO} points. Le total ne descend jamais sous zéro et tu gardes tout ce que tu as déjà acheté.</li><li><b>Missions :</b> environ ${MISION} points chacune sans erreur. Si tu recommences, c’est ta meilleure partie qui compte.</li><li><b>Questions des tours :</b> ${PREG} du premier coup ou ${PREG / 2} si tu réussis ensuite.</li><li><b>Avec ton adulte :</b> ${RETO} pour chaque défi en famille et ${TALLER} pour chaque atelier.</li><li><b>Coffre et gardienne :</b> ${PASO} par étape.</li><li><b>Objets spéciaux 🎁 :</b> ils ne s’achètent pas. Chacun s’ouvre quand tu as tout le reste de sa rubrique.</li></ul><p>Les points ne coûtent pas d’argent et ne s’achètent pas. Le premium ⭐ s’obtient aussi uniquement en jouant. Pour apprendre, pas besoin de dépenser quoi que ce soit.</p></details>`;
+`<details><summary><b>Comment gagner des points ?</b></summary><ul class="webs"><li><b>Mission sans aucune erreur :</b> ${MISION} points.</li><li><b>Mission avec des erreurs :</b> ${MISION / 2}, et chaque erreur enlève ${FALLO}. Jamais en dessous de zéro.</li><li><b>Si tu recommences :</b> c’est ta meilleure partie qui compte.</li><li><b>Questions des tours :</b> ${PREG} du premier coup, ${PREG / 2} après une erreur et ${PREG / 4} après deux.</li><li><b>Avec ton adulte :</b> ${RETO} pour chaque défi en famille et ${TALLER} pour chaque atelier.</li><li><b>Coffre et gardienne :</b> ${PASO} par étape.</li><li><b>Objets spéciaux 🎁 :</b> ils ne s’achètent pas. Chacun s’ouvre quand tu as tout le reste de sa rubrique.</li></ul><p>Tu ne perds jamais ce que tu as déjà acheté. Les points ne coûtent pas d’argent et ne s’achètent pas. Le premium ⭐ s’obtient aussi en jouant, c’est tout. Pour apprendre, pas besoin de dépenser quoi que ce soit.</p></details>`;
 let sitio='ropa';
 function tienda(volver){
 let sel=null,
@@ -29492,7 +29479,7 @@ app.querySelectorAll('[data-s]').forEach(b=>(b.onclick=()=>abre(b.dataset.s)));
 $('home').onclick=volver;
 abre(sitio);
 }
-return{robot,mision,vale,cuenta,FALLO,reto,pregunta,falla,parada,tarjeta,enlaza,tienda,reglas,tengo};
+return{robot,mision,cuenta,MISION,FALLO,reto,pregunta,falla,parada,tarjeta,enlaza,tienda,reglas,tengo};
 })();
 const MIS=(function(){
 const T=window.TRAMO||0,
@@ -29603,30 +29590,30 @@ final:()=>5
 function juega(m){
 JUEGOS.actual=m.id;
 const n=TOTAL[m.id]();
-J={b:0,m:0,f:0,n,v:PREMIOS.vale(n),tras:false};
+J={b:0,m:0,f:0,n,tras:false};
 marcador();
 JUEGOS[m.id]($('jg'),()=>gana(m));
 }
-function marcador(d){
+function marcador(mal){
 const e=$('marca');
 if(!e)return;
 e.hidden=!J;
 if(!J)return;
-e.innerHTML=`💎 ${PREMIOS.cuenta(J, J.v)} <small>sur ${J.n * J.v}</small>${d ? `<b class="${d < 0 ? 'baja' : 'sube'}">${d > 0 ? '+' + d : '−' + -d}</b>` : ''}`;
+e.innerHTML=`💎 ${PREMIOS.cuenta(J)} <small>en jeu · ✅ ${J.b + J.m} sur ${J.n}</small>${J.f ? `<b class="baja${mal ? ' nueva' : ''}">❌ ${J.f}</b>` : ''}`;
 }
 function puntua(m,modo){
 if(!J)return;
 if(m==='mal'){
 J.f++;
 J.tras=true;
-return marcador(-PREMIOS.FALLO);
+return marcador(true);
 }
 if(m!=='bien'||modo==='no')return;
 const medio=modo==='medio'||(!modo&&J.tras);
 if(!modo)J.tras=false;
 if(J.b+J.m>=J.n)return;
 medio?J.m++:J.b++;
-marcador(medio?J.v /2:J.v);
+marcador();
 }
 const avisa=t=>di(t,'mal','no');
 function di(html,m,modo){
@@ -29720,7 +29707,7 @@ confeti();
 son('fin');
 const f=m.id!=='final'&&hechas()===PIDE&&!M.g.final;
 const h=document.createElement('div');
-h.innerHTML=`<div class="msg good" style="font-size:20px">⭐ Mission réussie ! ${esc(m.aprende[T])}</div>${PREMIOS.mision(m.id, J, J.v, J.n)}${f ? '<div class="msg warn">🔐 « La grande évasion » s’est ouverte ! Elle est à la fin de la carte.</div>' : ''}<div id="fam"></div>`;
+h.innerHTML=`<div class="msg good" style="font-size:20px">⭐ Mission réussie ! ${esc(m.aprende[T])}</div>${PREMIOS.mision(m.id, J)}${f ? '<div class="msg warn">🔐 « La grande évasion » s’est ouverte ! Elle est à la fin de la carte.</div>' : ''}<div id="fam"></div>`;
 J=null;
 marcador();
 if(m.id==='final'){
