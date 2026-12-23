@@ -1,24 +1,20 @@
 {
-  "numero": 5,
+  "numero": 6,
   "fecha": "2026-12-23",
   "novedades": [
-    "Puntos y tienda: las estrellas dan puntos para vestir a Nuez. Los niveles que ya tenías hechos también cuentan.",
-    "Hay 30 cosas en cinco secciones. En cada una, la especial se desbloquea al tener las demás.",
-    "Ver solución y Siguiente nivel van en azul oscuro."
+    "Los puntos funcionan igual que en los otros juegos de Zibert: 100 por un nivel con tres estrellas, 50 con dos y 25 con una. Tras ver la solución, 50 como mucho.",
+    "La tienda tiene 18 cosas más y precios nuevos, y el especial de cada sección es gratis al tener todo lo demás. Lo que ya tenías se conserva."
   ],
   "novedades_ca": [
-    "Punts i botiga: les estrelles donen punts per vestir Nuez. Els nivells que ja tenies fets també compten.",
-    "Hi ha 30 coses en cinc seccions. A cada una, l’especial es desbloqueja quan tens les altres.",
-    "Mostra la solució i Nivell següent són de color blau fosc."
+    "Els punts funcionen igual que als altres jocs de Zibert: 100 per un nivell amb tres estrelles, 50 amb dues i 25 amb una. Després de veure la solució, 50 com a màxim.",
+    "La botiga té 18 coses més i preus nous, i l’especial de cada secció és gratis quan tens tota la resta. El que ja tenies es conserva."
   ],
   "novedades_en": [
-    "Points and a shop: stars give you points to dress Nuez. Levels you had already done count too.",
-    "There are 30 things in five sections. In each one, the special item unlocks when you have the others.",
-    "Show solution and Next level are now dark blue."
+    "Points work the same as in Zibert’s other games: 100 for a level with three stars, 50 with two and 25 with one. After seeing the solution, 50 at most.",
+    "The shop has 18 more things and new prices, and each section’s special item is free when you have everything else in it. You keep what you already had."
   ],
   "novedades_fr": [
-    "Points et boutique : les étoiles donnent des points pour habiller Nuez. Les niveaux déjà réussis comptent aussi.",
-    "Il y a 30 articles dans cinq rayons. Dans chacun, l’article spécial se débloque quand tu as les autres.",
-    "Voir la solution et Niveau suivant sont en bleu foncé."
+    "Les points marchent comme dans les autres jeux de Zibert : 100 pour un niveau avec trois étoiles, 50 avec deux et 25 avec une. Après avoir vu la solution, 50 au maximum.",
+    "La boutique a 18 articles de plus et de nouveaux prix, et l’article spécial de chaque rayon est gratuit quand tu as tout le reste. Tu gardes ce que tu avais déjà."
   ]
 }

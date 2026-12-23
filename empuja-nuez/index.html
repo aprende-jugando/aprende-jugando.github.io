@@ -3,7 +3,7 @@
      Para modificarlo, venderlo o ganar dinero con él hace falta permiso.
      Este archivo se genera con fuente/construir.js: los cambios se hacen en la carpeta "fuente". -->
 <html lang="es"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bGOYONoplEgwytB3nkCLvQ7ZZXXA5ebHLHX9YUEhdK8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src https://aprende-jugando.github.io/empuja-nuez/version.json; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-840utX3JeLm9X5tanNlcNwgiUnIazfuAFgvF6F2oI88='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src https://aprende-jugando.github.io/empuja-nuez/version.json; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1d6b4a">
 <title>¡Empuja, Nuez!</title>
 <meta name="description" content="Juego de puzles gratis: empuja cajas, gira puertas y lleva a la ardilla Nuez a su madriguera. 50 niveles, sin registro, sin anuncios y funciona sin internet.">
@@ -62,6 +62,7 @@ fieldset{border:0;padding:0;margin:0}#colores{display:grid;grid-template-columns
 #estante button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 8px 12px;border:3px solid var(--tinta);border-radius:16px;background:#efe4ff;color:var(--tinta);line-height:1.15;text-align:center;box-shadow:0 5px 0 var(--tinta)}
 #estante svg{width:92px;margin-bottom:4px}#estante small{font-size:16px;font-weight:600}#estante [aria-pressed=true]{background:#fff;outline:4px solid var(--sol)}
 #estante .especial{background:#ffe9a3}#estante .cerrada svg{filter:grayscale(1) brightness(.55);opacity:.75}
+#estante .premium{display:flex;align-items:center;gap:4px;font-size:15px;font-weight:700}#estante .premium svg{width:17px;margin:0}
 #p-gana{display:flex;justify-content:center;align-items:center;gap:8px;font-weight:700;margin-top:10px}
 .mundo{padding:22px 18px 28px;background:var(--f)}.mundo>div,.mundo>h2{max-width:640px;margin:auto}.mundo h2{font-size:27px;margin-bottom:14px}
 .rejilla{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
@@ -121,13 +122,13 @@ dialog :focus-visible{outline-color:#1f49c9;box-shadow:none}
 </main>
 
 <main id="p-mapa" class="pantalla" hidden>
-  <header class="barra"><button class="btn quien" id="b-quien" data-ta="cambiarJugador"><svg viewBox="-14 -23 128 126" aria-hidden="true"></svg><span></span></button><button class="btn" id="b-tienda"></button><button class="btn redondo" data-abre="v-info" data-ta="info">?</button></header>
+  <header class="barra"><button class="btn quien" id="b-quien" data-ta="cambiarJugador"><svg viewBox="-14 -23 128 130" aria-hidden="true"></svg><span></span></button><button class="btn" id="b-tienda"></button><button class="btn redondo" data-abre="v-info" data-ta="info">?</button></header>
   <h1 class="oculto" data-t="niveles"></h1><p id="total"></p><div id="mundos"></div><p class="firma pie-mapa">¡Empuja, Nuez! · <span data-t="firma"></span></p>
 </main>
 
 <main id="p-tienda" class="pantalla" hidden>
   <header class="barra"><button class="btn" id="b-detienda" data-t="niveles"></button><h1 data-t="tienda"></h1><p id="saldo"></p></header>
-  <div id="probador"><svg id="espejo" viewBox="-14 -23 128 126" aria-hidden="true"></svg><div id="trato" role="status"></div></div>
+  <div id="probador"><svg id="espejo" viewBox="-14 -23 128 130" aria-hidden="true"></svg><div id="trato" role="status"></div></div>
   <div id="secciones" role="group" data-ta="secciones"></div><div id="estante"></div>
 </main>
 
@@ -158,7 +159,7 @@ dialog :focus-visible{outline-color:#1f49c9;box-shadow:none}
 <noscript>Este juego necesita JavaScript. · Aquest joc necessita JavaScript. · This game needs JavaScript. · Ce jeu a besoin de JavaScript.</noscript>
 <script>
 "use strict";
-const MUESTRA = false, VERSION = {"numero":5,"fecha":"2026-12-23"};
+const MUESTRA = false, VERSION = {"numero":6,"fecha":"2026-12-23"};
 // Todos los textos del juego. Cada fila: [castellano de España, catalán, inglés, francés]. {0} y {1} son huecos que rellena el programa.
 // Los nombres y avisos de los mundos están en mundos.js; las novedades, en version.json.
 // "¡Empuja, Nuez!", Nuez y Pincho son nombres propios y no se traducen.
@@ -221,7 +222,7 @@ const TEXTOS = {
   madriguera: ['Madriguera: {0}.', 'Cau: {0}.', 'Burrow: {0}.', 'Terrier : {0}.'],
 
   verPregunta: ['¿Ver la solución?', 'Vols veure la solució?', 'Show the solution?', 'Voir la solution ?'],
-  verTexto: ['El nivel empieza de nuevo y el juego lo resuelve paso a paso. Puedes pararlo y seguir tú cuando quieras. Con ayuda no se ganan estrellas, y las que ganes después en este nivel valen la mitad de puntos.', 'El nivell torna a començar i el joc el resol pas a pas. Pots aturar-lo i continuar tu quan vulguis. Amb ajuda no es guanyen estrelles, i les que guanyis després en aquest nivell valen la meitat de punts.', 'The level starts again and the game solves it step by step. You can stop it and take over whenever you like. You don’t win stars with help, and any stars you win later on this level are worth half the points.', 'Le niveau recommence et le jeu le résout pas à pas. Tu peux l’arrêter et continuer quand tu veux. Avec de l’aide, on ne gagne pas d’étoiles, et celles que tu gagnes ensuite dans ce niveau valent la moitié des points.'],
+  verTexto: ['El nivel empieza de nuevo y el juego lo resuelve paso a paso. Puedes pararlo y seguir tú cuando quieras. Con ayuda no se ganan estrellas, y este nivel dará 50 puntos como mucho cuando lo repitas.', 'El nivell torna a començar i el joc el resol pas a pas. Pots aturar-lo i continuar tu quan vulguis. Amb ajuda no es guanyen estrelles, i aquest nivell donarà 50 punts com a màxim quan el repeteixis.', 'The level starts again and the game solves it step by step. You can stop it and take over whenever you like. You don’t win stars with help, and this level will give 50 points at most when you play it again.', 'Le niveau recommence et le jeu le résout pas à pas. Tu peux l’arrêter et continuer quand tu veux. Avec de l’aide, on ne gagne pas d’étoiles, et ce niveau donnera 50 points au maximum quand tu le referas.'],
   ganaTodo: ['¡Los {0} niveles!', 'Els {0} nivells!', 'All {0} levels!', 'Les {0} niveaux !'],
   ganaDos: ['¡Los dos en casa!', 'Tots dos a casa!', 'Both home!', 'Tous les deux à la maison !'],
   gana: ['¡Nuez está en casa!', 'Nuez ja és a casa!', 'Nuez is home!', 'Nuez est à la maison !'],
@@ -237,7 +238,7 @@ const TEXTOS = {
   como3: ['Las cajas se empujan y tapan el agua. Las puertas giran al empujar un brazo de lado.', 'Les caixes s’empenyen i tapen l’aigua. Les portes giren quan n’empenys un braç de costat.', 'You can push crates, and they fill the water. Gates turn when you push an arm from the side.', 'Les caisses se poussent et bouchent l’eau. Les portes tournent quand tu pousses un bras de côté.'],
   como4: ['Si te atascas, usa Deshacer. También recupera lo hecho si empiezas de nuevo sin querer. Con Ver solución el juego te enseña cómo se hace.', 'Si t’encalles, fes servir Desfés. També recupera el que has fet si tornes a començar sense voler. Amb Mostra la solució el joc t’ensenya com es fa.', 'If you get stuck, use Undo. It also brings back your moves if you start again by accident. With Show solution, the game shows you how it’s done.', 'Si tu es bloqué, utilise Annuler. Ce bouton rétablit aussi ta partie si tu recommences sans le vouloir. Avec Voir la solution, le jeu te montre comment faire.'],
   como5: ['Cuantos menos pasos, más estrellas. Puedes dejar hasta dos niveles sin resolver y seguir adelante.', 'Com menys passos, més estrelles. Pots deixar fins a dos nivells sense resoldre i continuar endavant.', 'The fewer steps, the more stars. You can leave up to two levels unsolved and keep going.', 'Moins tu fais de pas, plus tu gagnes d’étoiles. Tu peux laisser jusqu’à deux niveaux non résolus et continuer.'],
-  como6: ['Cada estrella da 10 puntos, y 20 desde el nivel 26. Se gastan en la tienda de Nuez. Repetir un nivel solo suma si ganas más estrellas. En cada sección hay algo especial, que se desbloquea al tener todo lo demás.', 'Cada estrella dona 10 punts, i 20 a partir del nivell 26. Es gasten a la botiga de Nuez. Repetir un nivell només suma si guanyes més estrelles. A cada secció hi ha una cosa especial, que es desbloqueja quan tens tota la resta.', 'Each star gives 10 points, or 20 from level 26 on. Spend them in Nuez’s shop. Playing a level again only adds points if you win more stars. Each section has something special that unlocks when you have everything else in it.', 'Chaque étoile donne 10 points, et 20 à partir du niveau 26. Dépense-les dans la boutique de Nuez. Refaire un niveau ne rapporte que si tu gagnes plus d’étoiles. Chaque rayon a un article spécial, qui se débloque quand tu as tout le reste.'],
+  como6: ['Un nivel con tres estrellas da 100 puntos; con dos, 50, y con una, 25. Repetirlo solo suma la diferencia si te sale mejor. Si has visto la solución, da 50 como mucho. Los puntos se gastan en la tienda de Nuez. Al tener todo lo de una sección, su especial es gratis.', 'Un nivell amb tres estrelles dona 100 punts; amb dues, 50, i amb una, 25. Repetir-lo només suma la diferència si et surt millor. Si n’has vist la solució, dona 50 com a màxim. Els punts es gasten a la botiga de Nuez. Quan tens tot el d’una secció, el seu especial és gratis.', 'A level with three stars gives 100 points; with two, 50, and with one, 25. Playing it again only adds the difference if you do better. If you have seen the solution, it gives 50 at most. Spend your points in Nuez’s shop. When you have everything in a section, its special item is free.', 'Un niveau avec trois étoiles donne 100 points ; avec deux, 50, et avec une, 25. Le refaire n’ajoute que la différence si tu fais mieux. Si tu as vu la solution, il donne 50 au maximum. Les points se dépensent dans la boutique de Nuez. Quand tu as tout un rayon, son article spécial est gratuit.'],
   teclas: ['Teclas: Z deshace, R empieza de nuevo y la barra espaciadora cambia de animal.', 'Tecles: Z desfà, R torna a començar i la barra espaiadora canvia d’animal.', 'Keys: Z undoes, R starts again and the space bar switches animals.', 'Touches : Z annule, R recommence et la barre d’espace change d’animal.'],
 
   tienda: ['La tienda de Nuez', 'La botiga de Nuez', 'Nuez’s shop', 'La boutique de Nuez'],
@@ -247,16 +248,18 @@ const TEXTOS = {
   tienes: ['Tienes {0} puntos', 'Tens {0} punts', 'You have {0} points', 'Tu as {0} points'],
   ganaPuntos: ['Ganas {0} puntos. Tienes {1}.', 'Guanyes {0} punts. En tens {1}.', 'You win {0} points. You have {1}.', 'Tu gagnes {0} points. Tu en as {1}.'],
   sinPuntos: ['Este nivel ya te dio sus puntos. Con más estrellas, da más.', 'Aquest nivell ja et va donar els punts. Amb més estrelles, en dona més.', 'This level already gave you its points. More stars give more points.', 'Ce niveau t’a déjà donné ses points. Plus d’étoiles, plus de points.'],
+  vistaSinPuntos: ['Como viste la solución, este nivel da 50 puntos como mucho.', 'Com que vas veure la solució, aquest nivell dona 50 punts com a màxim.', 'You saw the solution, so this level gives 50 points at most.', 'Tu as vu la solution, donc ce niveau donne 50 points au maximum.'],
+  gratis: ['¡Gratis!', 'Gratis!', 'Free!', 'Gratuit !'], coger: ['Coger gratis', 'Agafa-ho gratis', 'Get it free', 'Prendre gratuitement'],
   asiVa: ['Así va Nuez', 'Així va Nuez', 'Nuez right now', 'Nuez en ce moment'],
   elige: ['Toca algo para ver cómo le queda.', 'Toca una cosa per veure com li queda.', 'Tap something to try it on.', 'Touche un article pour l’essayer.'],
-  puesto: ['Puesto', 'Posat', 'Wearing', 'Porté'], tuyo: ['Ya es tuyo', 'Ja és teu', 'Yours', 'À toi'], cerradoEspecial: ['Especial: bloqueado', 'Especial: bloquejat', 'Special: locked', 'Spécial : bloqué'],
+  puesto: ['Puesto', 'Posat', 'Wearing', 'Porté'], tuyo: ['Ya es tuyo', 'Ja és teu', 'Yours', 'À toi'], faltanN: ['Faltan: {0}', 'En falten: {0}', 'To go: {0}', 'Encore : {0}'],
   loLleva: ['Nuez lo lleva puesto.', 'Nuez ho porta posat.', 'Nuez is wearing it.', 'Nuez le porte.'],
   yaTuyo: ['Ya es tuyo.', 'Ja és teu.', 'It’s already yours.', 'C’est déjà à toi.'],
   yaAbierto: ['¡Especial desbloqueado!', 'Especial desbloquejat!', 'Special unlocked!', 'Article spécial débloqué !'],
   poner: ['Poner', 'Posa', 'Put on', 'Mettre'], quitar: ['Quitar', 'Treu', 'Take off', 'Enlever'],
   comprar: ['Comprar por {0} puntos', 'Compra per {0} punts', 'Buy for {0} points', 'Acheter pour {0} points'],
   faltan: ['Cuesta {0} puntos. Te faltan {1}.', 'Costa {0} punts. Te’n falten {1}.', 'It costs {0} points. You need {1} more.', 'Prix : {0} points. Il t’en manque {1}.'],
-  comoAbrir: ['Se desbloquea al tener todo lo demás de esta sección. Cosas que te faltan: {0}.', 'Es desbloqueja quan tens tota la resta d’aquesta secció. Coses que et falten: {0}.', 'It unlocks when you have everything else in this section. Things still to get: {0}.', 'Il se débloque quand tu as tout le reste de ce rayon. Articles qui te manquent : {0}.'],
+  comoAbrir: ['Es gratis al tener todo lo demás de esta sección. Cosas que te faltan: {0}.', 'És gratis quan tens tota la resta d’aquesta secció. Coses que et falten: {0}.', 'It’s free when you have everything else in this section. Things still to get: {0}.', 'Il est gratuit quand tu as tout le reste de ce rayon. Articles qui te manquent : {0}.'],
 
   version: ['Versión', 'Versió', 'Version', 'Version'],
   versionN: ['Versión {0}, del {1}.', 'Versió {0}. Data: {1}.', 'Version {0}, {1}.', 'Version {0} du {1}.'],
@@ -585,78 +588,112 @@ const Dibujos = (() => {
 })();
 
 // La tienda de Nuez: qué se vende, cuánto cuesta y cómo se dibuja puesto. Solo se paga con puntos del juego, nunca con dinero.
-// No cambiar los id: están en las partidas guardadas. En cada sección, la última cosa es la especial: se desbloquea al tener las demás.
+// No cambiar los id: están en las partidas guardadas. En cada sección, la última cosa es la especial: se desbloquea al tener las demás y es gratis.
+// En "mejor": null = sin hacer, 0 = terminado viendo la solución, otro número = pasos.
+const estrellas = (n, pasos) => pasos === null || pasos === 0 ? 0 : pasos <= Math.ceil(NIVELES[n].p * 1.1) ? 3 : pasos <= Math.ceil(NIVELES[n].p * 1.5) ? 2 : 1;
+
 const Tienda = (() => {
   const T = '#17203f', L = `stroke="${T}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"`;
-  const PRECIOS = [30, 40, 50, 60, 70, 130]; // en este orden dentro de cada sección
   const ojos = f => f(38) + f(62), pies = f => f(40) + f(64);
   const estrella = (x, y, r, c, linea = L) => `<path d="M${Array.from({ length: 10 }, (_, i) => { const a = Math.PI * (i / 5 - .5), q = i % 2 ? r * .48 : r; return (x + q * Math.cos(a)).toFixed(1) + ' ' + (y + q * Math.sin(a)).toFixed(1); }).join('L')}z" fill="${c}" ${linea}/>`;
   const brillo = (x, y, r) => `<path d="M${x} ${y - r}Q${x} ${y} ${x + r} ${y}Q${x} ${y} ${x} ${y + r}Q${x} ${y} ${x - r} ${y}Q${x} ${y} ${x} ${y - r}z" fill="#fff" stroke="${T}" stroke-width="1.5"/>`;
   const ARCO = ['#e5432b', '#ff922b', '#ffc931', '#37b24d', '#339af0', '#7048e8'];
   const PELO = '#5a2f16';
 
-  // Cada cosa: [id, [castellano, catalán, inglés, francés], dibujo por delante, dibujo por detrás].
+  // Precios comunes a los tres juegos de Zibert, según la clase de cosa: 50 sencilla, 100 normal, 150 buena, 200 muy buena y 400, 500 o 600 premium.
+  // Con los 50 niveles perfectos (5.000 puntos) da para la mitad de la tienda, más o menos. Ninguna sección pasa de 2.000.
+  // Cada cosa: [id, precio, [castellano, catalán, inglés, francés], dibujo por delante, dibujo por detrás].
   // Nuez mide 100 de lado: la cabeza va de 23 a 77 y de 16 a 64, los ojos están a la altura 42 y los pies, a la 94.
   const SECCIONES = [
     { id: 'pelo', nombre: ['Peinados', 'Pentinats', 'Hairstyles', 'Coiffures'], cosas: [
-      ['flequillo', ['Flequillo', 'Serrell', 'Fringe', 'Frange'], `<path d="M25 33Q26 11 50 11T75 33Q68 24 63 31Q58 22 51 31Q44 22 38 31Q32 24 25 33z" fill="${PELO}" ${L}/>`],
-      ['rizos', ['Rizos', 'Rínxols', 'Curls', 'Boucles'], `<g fill="#c2571f" ${L}><circle cx="29" cy="25" r="9"/><circle cx="71" cy="25" r="9"/><circle cx="39" cy="15" r="10"/><circle cx="61" cy="15" r="10"/><circle cx="50" cy="20" r="10"/></g><path d="M36 15q3-4 6 0M58 15q3-4 6 0M47 20q3-4 6 0" fill="none" stroke="#ffd9a8" stroke-width="3" stroke-linecap="round"/>`],
-      ['cresta', ['Cresta', 'Cresta', 'Mohican', 'Crête'], `<path d="M38 26L33 4 43 12 46-8 53 9 63-5 61 13 70 6 62 26Q50 20 38 26z" fill="#37b24d" ${L}/><path d="M46 18l1-10M54 18l3-9" stroke="#b2f2bb" stroke-width="3" stroke-linecap="round"/>`],
-      ['coletas', ['Coletas', 'Cuetes', 'Pigtails', 'Couettes'], `<g fill="#ffc931" ${L}><path d="M27 32Q28 12 50 12T73 32Q62 20 50 21T27 32z"/><path d="M22 34Q4 34 5 60Q12 54 16 62Q26 50 24 38zM78 34Q96 34 95 60Q88 54 84 62Q74 50 76 38z"/></g><g fill="#e64980" ${L}><circle cx="23" cy="34" r="5"/><circle cx="77" cy="34" r="5"/></g>`],
-      ['mono', ['Moño con lazo', 'Monyo amb llaç', 'Bun with a bow', 'Chignon à nœud'], `<circle cx="50" cy="2" r="13" fill="${PELO}" ${L}/><path d="M42 1q8-8 15 0M44 7q6-5 11 0" fill="none" stroke="#a8683c" stroke-width="3" stroke-linecap="round"/><path d="M26 32Q28 13 50 13T74 32Q62 19 50 20T26 32z" fill="${PELO}" ${L}/><path d="M50 14L35 7V22zM50 14L65 7V22z" fill="#339af0" ${L}/><circle cx="50" cy="14" r="4" fill="#fff" ${L}/>`],
-      ['arcoiris', ['Melena arcoíris', 'Cabellera arc de Sant Martí', 'Rainbow mane', 'Crinière arc-en-ciel'],
+      ['flequillo', 50, ['Flequillo', 'Serrell', 'Fringe', 'Frange'], `<path d="M25 33Q26 11 50 11T75 33Q68 24 63 31Q58 22 51 31Q44 22 38 31Q32 24 25 33z" fill="${PELO}" ${L}/>`],
+      ['rizos', 150, ['Rizos', 'Rínxols', 'Curls', 'Boucles'], `<g fill="#c2571f" ${L}><circle cx="29" cy="25" r="9"/><circle cx="71" cy="25" r="9"/><circle cx="39" cy="15" r="10"/><circle cx="61" cy="15" r="10"/><circle cx="50" cy="20" r="10"/></g><path d="M36 15q3-4 6 0M58 15q3-4 6 0M47 20q3-4 6 0" fill="none" stroke="#ffd9a8" stroke-width="3" stroke-linecap="round"/>`],
+      ['cresta', 100, ['Cresta', 'Cresta', 'Mohican', 'Crête'], `<path d="M38 26L33 4 43 12 46-8 53 9 63-5 61 13 70 6 62 26Q50 20 38 26z" fill="#37b24d" ${L}/><path d="M46 18l1-10M54 18l3-9" stroke="#b2f2bb" stroke-width="3" stroke-linecap="round"/>`],
+      ['coletas', 100, ['Coletas', 'Cuetes', 'Pigtails', 'Couettes'], `<g fill="#ffc931" ${L}><path d="M27 32Q28 12 50 12T73 32Q62 20 50 21T27 32z"/><path d="M22 34Q4 34 5 60Q12 54 16 62Q26 50 24 38zM78 34Q96 34 95 60Q88 54 84 62Q74 50 76 38z"/></g><g fill="#e64980" ${L}><circle cx="23" cy="34" r="5"/><circle cx="77" cy="34" r="5"/></g>`],
+      ['mono', 100, ['Moño con lazo', 'Monyo amb llaç', 'Bun with a bow', 'Chignon à nœud'], `<circle cx="50" cy="2" r="13" fill="${PELO}" ${L}/><path d="M42 1q8-8 15 0M44 7q6-5 11 0" fill="none" stroke="#a8683c" stroke-width="3" stroke-linecap="round"/><path d="M26 32Q28 13 50 13T74 32Q62 19 50 20T26 32z" fill="${PELO}" ${L}/><path d="M50 14L35 7V22zM50 14L65 7V22z" fill="#339af0" ${L}/><circle cx="50" cy="14" r="4" fill="#fff" ${L}/>`],
+      ['fuego', 400, ['Pelo de fuego', 'Cabells de foc', 'Fire hair', 'Cheveux de feu'], `<path d="M24 34Q14 18 24 6Q26 14 32 14Q28-4 42-14Q42 0 50 4Q52-12 64-16Q60-2 70 8Q74 2 74-4Q86 16 76 34Q68 24 62 30Q56 20 50 29Q44 20 38 30Q32 24 24 34z" fill="#e5432b" ${L}/><path d="M31 25Q26 18 30 13Q36 18 39 13Q38 3 43-2Q46 9 53 10Q56 0 60-3Q60 8 68 14Q72 18 69 25Q63 18 60 22Q55 13 50 21Q45 13 40 22Q36 18 31 25z" fill="#ffc931"/>`],
+      ['tormenta', 500, ['Nube de tormenta', 'Núvol de tempesta', 'Storm cloud', 'Nuage d’orage'], `<path d="M32 18L24 34 32 33 27 46M70 18L64 31 72 31 68 44" fill="none" stroke="${T}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 18L24 34 32 33 27 46M70 18L64 31 72 31 68 44" fill="none" stroke="#ffc931" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M26 25Q11 25 13 12Q15 1 27 3Q31-14 46-11Q56-20 67-9Q80-10 80 2Q91 5 88 16Q85 26 72 25z" fill="#a5b4d4" ${L}/><path d="M24 11q4-5 9-1M44-1q6-6 12 0M67 7q5-4 9 1" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`],
+      ['galaxia', 600, ['Pelo de galaxia', 'Cabells de galàxia', 'Galaxy hair', 'Cheveux galaxie'], `<path d="M24 62Q10 66 8 82Q-2 66 6 48Q0 40 10 30Q12 2 44-6Q80-8 88 24Q98 34 92 46Q102 64 92 82Q90 68 78 62Q84 44 74 28Q62 32 54 20Q44 34 27 30Q18 46 24 62z" fill="#2b1a78" ${L}/><path d="M14 44Q18 14 46 4Q74 2 82 30" fill="none" stroke="#7048e8" stroke-width="7" stroke-linecap="round"/><path d="M20 30Q30 10 52 9" fill="none" stroke="#e64980" stroke-width="4" stroke-linecap="round"/><g fill="#fff"><circle cx="11" cy="58" r="2"/><circle cx="62" cy="13" r="2"/><circle cx="88" cy="50" r="2.2"/><circle cx="36" cy="2" r="1.8"/><circle cx="92" cy="66" r="1.6"/></g>${estrella(74, 14, 6, '#ffc931', '')}${estrella(16, 26, 5, '#ffc931', '')}${brillo(87, 8, 8)}`],
+      ['arcoiris', 0, ['Melena arcoíris', 'Cabellera arc de Sant Martí', 'Rainbow mane', 'Crinière arc-en-ciel'],
         [T, ''].map(borde => [-1, 1].map(l => ARCO.map((c, i) => `<path d="M${50 + l * 2} ${22 - i * 4.6}Q${50 + l * (23 + i * 4.6)} ${20 - i * 4.6} ${50 + l * (25 + i * 4.6)} ${46 - i}T${50 + l * (24 + i * 5)} ${82 - i * 2}" fill="none" stroke="${borde || c}" stroke-width="${borde ? 11 : 5.6}" stroke-linecap="round"/>`).join('')).join('')).join('') + brillo(88, 6, 10) + brillo(10, 10, 8) + brillo(95, 62, 8)]
     ] },
     { id: 'gorro', nombre: ['Gorros', 'Barrets', 'Hats', 'Chapeaux'], cosas: [
-      ['gorra', ['Gorra', 'Gorra', 'Cap', 'Casquette'], `<path d="M27 23Q28-3 51-3T75 23z" fill="#339af0" ${L}/><path d="M60 17Q88 14 93 25Q80 29 62 25H27Q26 20 28 18z" fill="#1c5fb0" ${L}/><circle cx="51" cy="-3" r="4" fill="#fff" ${L}/><path d="M42 11h18" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`],
-      ['lana', ['Gorro de lana', 'Gorro de llana', 'Woolly hat', 'Bonnet de laine'], `<path d="M26 20Q28-6 50-6T74 20z" fill="#e5432b" ${L}/><path d="M31 9L38 3 45 9 52 3 59 9 66 3 70 9" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><rect x="22" y="15" width="56" height="13" rx="6" fill="#fff4d2" ${L}/><circle cx="50" cy="-8" r="8" fill="#fff4d2" ${L}/>`],
-      ['paja', ['Sombrero de paja', 'Barret de palla', 'Straw hat', 'Chapeau de paille'], `<ellipse cx="50" cy="20" rx="43" ry="9" fill="#ffd86b" ${L}/><path d="M30 18Q30-6 50-6T70 18Q50 25 30 18z" fill="#ffd86b" ${L}/><path d="M30 12Q50 19 70 12V18Q50 25 30 18z" fill="#e5432b" ${L}/><path d="M42-1v8M50-2v10M58-1v8" stroke="#d99a1d" stroke-width="3" stroke-linecap="round"/>`],
-      ['pirata', ['Sombrero pirata', 'Barret de pirata', 'Pirate hat', 'Chapeau de pirate'], `<path d="M14 23Q16 6 30 4Q38-11 50-11T70 4Q84 6 86 23Q50 10 14 23z" fill="#343a5c" ${L}/><path d="M19 18Q50 5 81 18" fill="none" stroke="#ffc931" stroke-width="3"/><circle cx="50" cy="-1" r="6" fill="#fff"/><path d="M47 3h6v4h-6z" fill="#fff"/><circle cx="47.6" cy="-1" r="1.7" fill="${T}"/><circle cx="52.4" cy="-1" r="1.7" fill="${T}"/>`],
-      ['mago', ['Sombrero de maga', 'Barret de maga', 'Wizard hat', 'Chapeau de magie'], `<path d="M28 21L46-6Q50-13 63-12Q57-7 60 0L73 21Q50 28 28 21z" fill="#5f3dc4" ${L}/><ellipse cx="50" cy="21" rx="38" ry="7" fill="#5f3dc4" ${L}/>${estrella(50, 9, 7, '#ffc931', '')}${estrella(40, 15, 3.5, '#fff', '')}${estrella(61, 14, 3.5, '#fff', '')}`],
-      ['corona', ['Corona real', 'Corona reial', 'Royal crown', 'Couronne royale'], `<path d="M27 23L20-5 36 6 50-13 64 6 80-5 73 23Q50 29 27 23z" fill="#ffc931" ${L}/><path d="M29 16Q50 22 71 16" fill="none" stroke="#fff3bf" stroke-width="4"/><g ${L}><circle cx="20" cy="-5" r="5" fill="#339af0"/><circle cx="80" cy="-5" r="5" fill="#339af0"/><circle cx="50" cy="-13" r="6" fill="#e5432b"/><path d="M50 1l7 8-7 8-7-8z" fill="#e64980"/></g><circle cx="34" cy="13" r="3.4" fill="#37b24d"/><circle cx="66" cy="13" r="3.4" fill="#37b24d"/>${brillo(91, 8, 9)}${brillo(9, 11, 8)}`]
+      ['gorra', 50, ['Gorra', 'Gorra', 'Cap', 'Casquette'], `<path d="M27 23Q28-3 51-3T75 23z" fill="#339af0" ${L}/><path d="M60 17Q88 14 93 25Q80 29 62 25H27Q26 20 28 18z" fill="#1c5fb0" ${L}/><circle cx="51" cy="-3" r="4" fill="#fff" ${L}/><path d="M42 11h18" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`],
+      ['lana', 50, ['Gorro de lana', 'Gorro de llana', 'Woolly hat', 'Bonnet de laine'], `<path d="M26 20Q28-6 50-6T74 20z" fill="#e5432b" ${L}/><path d="M31 9L38 3 45 9 52 3 59 9 66 3 70 9" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><rect x="22" y="15" width="56" height="13" rx="6" fill="#fff4d2" ${L}/><circle cx="50" cy="-8" r="8" fill="#fff4d2" ${L}/>`],
+      ['paja', 100, ['Sombrero de paja', 'Barret de palla', 'Straw hat', 'Chapeau de paille'], `<ellipse cx="50" cy="20" rx="43" ry="9" fill="#ffd86b" ${L}/><path d="M30 18Q30-6 50-6T70 18Q50 25 30 18z" fill="#ffd86b" ${L}/><path d="M30 12Q50 19 70 12V18Q50 25 30 18z" fill="#e5432b" ${L}/><path d="M42-1v8M50-2v10M58-1v8" stroke="#d99a1d" stroke-width="3" stroke-linecap="round"/>`],
+      ['pirata', 150, ['Sombrero pirata', 'Barret de pirata', 'Pirate hat', 'Chapeau de pirate'], `<path d="M14 23Q16 6 30 4Q38-11 50-11T70 4Q84 6 86 23Q50 10 14 23z" fill="#343a5c" ${L}/><path d="M19 18Q50 5 81 18" fill="none" stroke="#ffc931" stroke-width="3"/><circle cx="50" cy="-1" r="6" fill="#fff"/><path d="M47 3h6v4h-6z" fill="#fff"/><circle cx="47.6" cy="-1" r="1.7" fill="${T}"/><circle cx="52.4" cy="-1" r="1.7" fill="${T}"/>`],
+      ['mago', 150, ['Sombrero de maga', 'Barret de maga', 'Wizard hat', 'Chapeau de magie'], `<path d="M28 21L46-6Q50-13 63-12Q57-7 60 0L73 21Q50 28 28 21z" fill="#5f3dc4" ${L}/><ellipse cx="50" cy="21" rx="38" ry="7" fill="#5f3dc4" ${L}/>${estrella(50, 9, 7, '#ffc931', '')}${estrella(40, 15, 3.5, '#fff', '')}${estrella(61, 14, 3.5, '#fff', '')}`],
+      ['vikingo', 200, ['Casco vikingo', 'Casc víking', 'Viking helmet', 'Casque viking'], `<path d="M28 14Q8 14 8-10Q18 2 32 2zM72 14Q92 14 92-10Q82 2 68 2z" fill="#fff4d2" ${L}/><path d="M25 24Q24-8 50-8T75 24z" fill="#a5b4d4" ${L}/><path d="M50-8V24" stroke="${T}" stroke-width="12"/><path d="M50-6V22" stroke="#ffc931" stroke-width="6"/><rect x="22" y="17" width="56" height="10" rx="5" fill="#ffc931" ${L}/><circle cx="33" cy="22" r="2" fill="${T}"/><circle cx="67" cy="22" r="2" fill="${T}"/>`],
+      ['unicornio', 200, ['Cuerno de unicornio', 'Banya d’unicorn', 'Unicorn horn', 'Corne de licorne'], `<path d="M41 17L51-20 60 17z" fill="#ffd6ec" ${L}/><path d="M45 6l12-4M47-4l7-3M43 14l15-4" stroke="#e64980" stroke-width="3.5"/><g ${L} stroke-width="3"><circle cx="34" cy="20" r="7" fill="#ff8fc0"/><circle cx="67" cy="20" r="7" fill="#7cc4ff"/><circle cx="45" cy="18" r="6" fill="#ffc931"/><circle cx="57" cy="18" r="6" fill="#b2f2bb"/></g>${brillo(70, -5, 7)}`],
+      ['astronauta', 500, ['Casco de astronauta', 'Casc d’astronauta', 'Astronaut helmet', 'Casque d’astronaute'], `<circle cx="50" cy="35" r="41" fill="#fff" fill-opacity=".1" stroke="${T}" stroke-width="11"/><circle cx="50" cy="35" r="41" fill="none" stroke="#fff" stroke-width="5"/><path d="M22 27Q26 12 40 6" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><rect x="30" y="70" width="41" height="11" rx="5" fill="#fff" ${L}/><circle cx="42" cy="75.5" r="2.5" fill="#e5432b"/><circle cx="51" cy="75.5" r="2.5" fill="#ffc931"/><circle cx="60" cy="75.5" r="2.5" fill="#339af0"/><path d="M88 14V-8" ${L}/><circle cx="88" cy="-10" r="5" fill="#e5432b" ${L}/>`],
+      ['dragon', 600, ['Capucha de dragón', 'Caputxa de drac', 'Dragon hood', 'Capuche de dragon'], `<path fill-rule="evenodd" d="M50-6Q16-6 16 32Q16 62 34 70H66Q84 62 84 32Q84-6 50-6zM50 21Q73 21 73 42T50 63T27 42T50 21z" fill="#2f9e44" ${L}/><path d="M42-5L50-20 58-5zM22 10L10-1 27-1zM78 10L90-1 73-1z" fill="#ffc931" ${L}/><path d="M30 21L35 30 40 20 46 29 50 20 54 29 60 20 65 30 70 21" fill="#fff" stroke="${T}" stroke-width="2.5" stroke-linejoin="round"/><g ${L} stroke-width="3"><circle cx="36" cy="8" r="7" fill="#fff"/><circle cx="64" cy="8" r="7" fill="#fff"/></g><path d="M36 4v8M64 4v8" stroke="${T}" stroke-width="4" stroke-linecap="round"/>${brillo(97, 18, 8)}`],
+      ['corona', 0, ['Corona real', 'Corona reial', 'Royal crown', 'Couronne royale'], `<path d="M27 23L20-5 36 6 50-13 64 6 80-5 73 23Q50 29 27 23z" fill="#ffc931" ${L}/><path d="M29 16Q50 22 71 16" fill="none" stroke="#fff3bf" stroke-width="4"/><g ${L}><circle cx="20" cy="-5" r="5" fill="#339af0"/><circle cx="80" cy="-5" r="5" fill="#339af0"/><circle cx="50" cy="-13" r="6" fill="#e5432b"/><path d="M50 1l7 8-7 8-7-8z" fill="#e64980"/></g><circle cx="34" cy="13" r="3.4" fill="#37b24d"/><circle cx="66" cy="13" r="3.4" fill="#37b24d"/>${brillo(91, 8, 9)}${brillo(9, 11, 8)}`]
     ] },
     { id: 'gafas', nombre: ['Gafas', 'Ulleres', 'Glasses', 'Lunettes'], cosas: [
-      ['redondas', ['Gafas redondas', 'Ulleres rodones', 'Round glasses', 'Lunettes rondes'], `<path d="M48 41h4M28 40l-5-3M72 40l5-3" ${L}/>` + ojos(x => `<circle cx="${x}" cy="42" r="10.5" fill="#fff" fill-opacity=".35" stroke="${T}" stroke-width="4"/>`)],
-      ['sol', ['Gafas de sol', 'Ulleres de sol', 'Sunglasses', 'Lunettes de soleil'], `<path d="M23 35H77" ${L}/>` + ojos(x => `<path d="M${x - 11} 35h22v7q0 10-11 10t-11-10z" fill="#343a5c" ${L}/><path d="M${x - 5} 40l5 5" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`)],
-      ['corazon', ['Gafas de corazón', 'Ulleres de cor', 'Heart glasses', 'Lunettes cœur'], `<path d="M47 40h6" ${L}/>` + ojos(x => `<path d="M${x} 55L${x - 11} 43Q${x - 13} 32 ${x - 5} 32Q${x} 32 ${x} 37Q${x} 32 ${x + 5} 32Q${x + 13} 32 ${x + 11} 43z" fill="#e64980" ${L}/><path d="M${x - 6} 38v3" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`)],
-      ['buceo', ['Gafas de buceo', 'Ulleres de busseig', 'Diving mask', 'Masque de plongée'], `<path d="M23 38h6M71 38h6" stroke="${T}" stroke-width="8"/><rect x="26" y="29" width="48" height="25" rx="11" fill="#ffc931" ${L}/><rect x="31" y="33" width="38" height="17" rx="7" fill="#c5f0ff" stroke="${T}" stroke-width="3"/><circle cx="41" cy="42" r="5" fill="${T}"/><circle cx="59" cy="42" r="5" fill="${T}"/><path d="M78 52V20Q78 12 86 12" fill="none" stroke="${T}" stroke-width="10" stroke-linecap="round"/><path d="M78 52V20Q78 12 86 12" fill="none" stroke="#e5432b" stroke-width="4" stroke-linecap="round"/>`],
-      ['antifaz', ['Antifaz', 'Antifaç', 'Mask', 'Loup'], `<path fill-rule="evenodd" d="M22 34Q36 26 50 34Q64 26 78 34Q78 54 62 54Q54 54 50 47Q46 54 38 54Q22 54 22 34zM33 42a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0-13 0zM54 42a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0-13 0z" fill="#e5432b" ${L}/>`],
-      ['estrellas', ['Gafas de estrella', 'Ulleres d’estrella', 'Star glasses', 'Lunettes étoile'], `<path d="M46 41h8" ${L}/>` + ojos(x => estrella(x, 42, 16, '#ffc931', `stroke="${T}" stroke-width="3" stroke-linejoin="round"`) + estrella(x, 42, 9, '#7048e8', '') + `<path d="M${x - 3} 39l3 3" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`) + brillo(84, 26, 9) + brillo(15, 55, 7)]
+      ['redondas', 100, ['Gafas redondas', 'Ulleres rodones', 'Round glasses', 'Lunettes rondes'], `<path d="M48 41h4M28 40l-5-3M72 40l5-3" ${L}/>` + ojos(x => `<circle cx="${x}" cy="42" r="10.5" fill="#fff" fill-opacity=".35" stroke="${T}" stroke-width="4"/>`)],
+      ['sol', 150, ['Gafas de sol', 'Ulleres de sol', 'Sunglasses', 'Lunettes de soleil'], `<path d="M23 35H77" ${L}/>` + ojos(x => `<path d="M${x - 11} 35h22v7q0 10-11 10t-11-10z" fill="#343a5c" ${L}/><path d="M${x - 5} 40l5 5" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`)],
+      ['corazon', 150, ['Gafas de corazón', 'Ulleres de cor', 'Heart glasses', 'Lunettes cœur'], `<path d="M47 40h6" ${L}/>` + ojos(x => `<path d="M${x} 55L${x - 11} 43Q${x - 13} 32 ${x - 5} 32Q${x} 32 ${x} 37Q${x} 32 ${x + 5} 32Q${x + 13} 32 ${x + 11} 43z" fill="#e64980" ${L}/><path d="M${x - 6} 38v3" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`)],
+      ['buceo', 150, ['Gafas de buceo', 'Ulleres de busseig', 'Diving mask', 'Masque de plongée'], `<path d="M23 38h6M71 38h6" stroke="${T}" stroke-width="8"/><rect x="26" y="29" width="48" height="25" rx="11" fill="#ffc931" ${L}/><rect x="31" y="33" width="38" height="17" rx="7" fill="#c5f0ff" stroke="${T}" stroke-width="3"/><circle cx="41" cy="42" r="5" fill="${T}"/><circle cx="59" cy="42" r="5" fill="${T}"/><path d="M78 52V20Q78 12 86 12" fill="none" stroke="${T}" stroke-width="10" stroke-linecap="round"/><path d="M78 52V20Q78 12 86 12" fill="none" stroke="#e5432b" stroke-width="4" stroke-linecap="round"/>`],
+      ['antifaz', 100, ['Antifaz', 'Antifaç', 'Mask', 'Loup'], `<path fill-rule="evenodd" d="M22 34Q36 26 50 34Q64 26 78 34Q78 54 62 54Q54 54 50 47Q46 54 38 54Q22 54 22 34zM33 42a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0-13 0zM54 42a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0-13 0z" fill="#e5432b" ${L}/>`],
+      ['piloto', 200, ['Gafas de piloto', 'Ulleres de pilot', 'Pilot goggles', 'Lunettes de pilote'], `<path d="M23 36Q50 26 77 36V46Q50 36 23 46z" fill="#7a431a" ${L}/>` + ojos(x => `<circle cx="${x}" cy="42" r="12" fill="#ffc931" ${L}/><circle cx="${x}" cy="42" r="7.5" fill="#7ce0c3" stroke="${T}" stroke-width="2.5"/><path d="M${x - 4} 41l4-4" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`)],
+      ['visor', 500, ['Visor del futuro', 'Visor del futur', 'Future visor', 'Visière du futur'], `<path d="M17 32Q50 22 83 32L79 50Q50 58 21 50z" fill="#343a5c" ${L}/><path d="M24 36Q50 28 76 36L73 46Q50 52 27 46z" fill="#22d3ee"/><path d="M30 41h9l4-5 5 10 5-8 4 3h13" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="17" cy="41" r="5" fill="#e64980" ${L}/><circle cx="83" cy="41" r="5" fill="#e64980" ${L}/>`],
+      ['hipnoticas', 500, ['Gafas hipnóticas', 'Ulleres hipnòtiques', 'Hypnotic glasses', 'Lunettes hypnotiques'], ojos(x => `<circle cx="${x}" cy="42" r="14" fill="#fff" ${L}/><path d="M${x} 42q3-3 5 1t-4 7q-8 1-9-7t8-11q11-1 12 9" fill="none" stroke="#7048e8" stroke-width="3.5" stroke-linecap="round"/>`)],
+      ['estrellas', 0, ['Gafas de estrella', 'Ulleres d’estrella', 'Star glasses', 'Lunettes étoile'], `<path d="M46 41h8" ${L}/>` + ojos(x => estrella(x, 42, 16, '#ffc931', `stroke="${T}" stroke-width="3" stroke-linejoin="round"`) + estrella(x, 42, 9, '#7048e8', '') + `<path d="M${x - 3} 39l3 3" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`) + brillo(84, 26, 9) + brillo(15, 55, 7)]
     ] },
-    { id: 'cuello', nombre: ['Cuello', 'Coll', 'Neck', 'Cou'], cosas: [
-      ['panuelo', ['Pañuelo', 'Mocador', 'Bandana', 'Foulard'], `<path d="M31 62Q52 72 73 62L70 69 53 87 35 69z" fill="#e5432b" ${L}/><g fill="#fff"><circle cx="45" cy="71" r="2.4"/><circle cx="60" cy="71" r="2.4"/><circle cx="53" cy="78" r="2.4"/></g>`],
-      ['pajarita', ['Pajarita', 'Corbatí', 'Bow tie', 'Nœud papillon'], `<path d="M52 69L34 60V79zM52 69L70 60V79z" fill="#339af0" ${L}/><circle cx="52" cy="69" r="5" fill="#1c5fb0" ${L}/>`],
-      ['bufanda', ['Bufanda', 'Bufanda', 'Scarf', 'Écharpe'], `<path d="M60 68L74 90 63 94 53 72z" fill="#37b24d" ${L}/><path d="M61 80l10-4" stroke="#fff4d2" stroke-width="5"/><path d="M28 60Q52 72 75 60Q79 68 73 72Q52 81 32 72Q25 68 28 60z" fill="#37b24d" ${L}/><path d="M40 67l-1 8M52 69v8M64 67l1 7" stroke="#fff4d2" stroke-width="5"/>`],
-      ['flores', ['Collar de flores', 'Collaret de flors', 'Flower garland', 'Collier de fleurs'], [[30, 64, '#e64980'], [38, 72, '#ffc931'], [48, 77, '#fff'], [58, 77, '#e64980'], [67, 71, '#ffc931'], [74, 63, '#fff']].map(([x, y, c]) => `<g fill="${c}" stroke="${T}" stroke-width="2.5"><circle cx="${x}" cy="${y - 4}" r="4"/><circle cx="${x + 4}" cy="${y}" r="4"/><circle cx="${x}" cy="${y + 4}" r="4"/><circle cx="${x - 4}" cy="${y}" r="4"/></g><circle cx="${x}" cy="${y}" r="3" fill="#d9702b"/>`).join('')],
-      ['medalla', ['Medalla', 'Medalla', 'Medal', 'Médaille'], `<path d="M36 62L52 78 68 62" fill="none" stroke="${T}" stroke-width="11" stroke-linejoin="round"/><path d="M36 62L52 78 68 62" fill="none" stroke="#339af0" stroke-width="5"/><circle cx="52" cy="82" r="10" fill="#ffc931" ${L}/>${estrella(52, 82, 5.5, '#fff', '')}`],
-      ['capa', ['Capa de estrellas', 'Capa d’estrelles', 'Starry cape', 'Cape étoilée'], `<path d="M30 61Q52 74 74 61L76 68Q52 82 28 68z" fill="#ffc931" ${L}/>${estrella(52, 70, 10, '#e5432b', `stroke="${T}" stroke-width="2.5" stroke-linejoin="round"`)}${brillo(95, 60, 8)}`,
+    { id: 'cuello', nombre: ['Cuello y espalda', 'Coll i esquena', 'Neck and back', 'Cou et dos'], cosas: [
+      ['panuelo', 50, ['Pañuelo', 'Mocador', 'Bandana', 'Foulard'], `<path d="M31 62Q52 72 73 62L70 69 53 87 35 69z" fill="#e5432b" ${L}/><g fill="#fff"><circle cx="45" cy="71" r="2.4"/><circle cx="60" cy="71" r="2.4"/><circle cx="53" cy="78" r="2.4"/></g>`],
+      ['pajarita', 50, ['Pajarita', 'Corbatí', 'Bow tie', 'Nœud papillon'], `<path d="M52 69L34 60V79zM52 69L70 60V79z" fill="#339af0" ${L}/><circle cx="52" cy="69" r="5" fill="#1c5fb0" ${L}/>`],
+      ['bufanda', 100, ['Bufanda', 'Bufanda', 'Scarf', 'Écharpe'], `<path d="M60 68L74 90 63 94 53 72z" fill="#37b24d" ${L}/><path d="M61 80l10-4" stroke="#fff4d2" stroke-width="5"/><path d="M28 60Q52 72 75 60Q79 68 73 72Q52 81 32 72Q25 68 28 60z" fill="#37b24d" ${L}/><path d="M40 67l-1 8M52 69v8M64 67l1 7" stroke="#fff4d2" stroke-width="5"/>`],
+      ['flores', 100, ['Collar de flores', 'Collaret de flors', 'Flower garland', 'Collier de fleurs'], [[30, 64, '#e64980'], [38, 72, '#ffc931'], [48, 77, '#fff'], [58, 77, '#e64980'], [67, 71, '#ffc931'], [74, 63, '#fff']].map(([x, y, c]) => `<g fill="${c}" stroke="${T}" stroke-width="2.5"><circle cx="${x}" cy="${y - 4}" r="4"/><circle cx="${x + 4}" cy="${y}" r="4"/><circle cx="${x}" cy="${y + 4}" r="4"/><circle cx="${x - 4}" cy="${y}" r="4"/></g><circle cx="${x}" cy="${y}" r="3" fill="#d9702b"/>`).join('')],
+      ['medalla', 150, ['Medalla', 'Medalla', 'Medal', 'Médaille'], `<path d="M36 62L52 78 68 62" fill="none" stroke="${T}" stroke-width="11" stroke-linejoin="round"/><path d="M36 62L52 78 68 62" fill="none" stroke="#339af0" stroke-width="5"/><circle cx="52" cy="82" r="10" fill="#ffc931" ${L}/>${estrella(52, 82, 5.5, '#fff', '')}`],
+      ['mariposa', 200, ['Alas de mariposa', 'Ales de papallona', 'Butterfly wings', 'Ailes de papillon'], '', [-1, 1].map(l => `<g transform="translate(52 66) scale(${l} 1)"><path d="M8-4Q34-46 58-30Q64-6 34 4Q60 12 48 30Q30 38 8 8z" fill="#ff8fc0" ${L}/><circle cx="46" cy="-20" r="7" fill="#ffc931"/><circle cx="40" cy="20" r="5" fill="#7cc4ff"/><path d="M14-4Q28-24 38-26" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>`).join('')],
+      ['guitarra', 200, ['Guitarra', 'Guitarra', 'Guitar', 'Guitare'], `<g transform="rotate(-32 54 80)"><rect x="66" y="76" width="38" height="7" rx="2" fill="#7a431a" ${L}/><rect x="101" y="73" width="11" height="13" rx="3" fill="#e5432b" ${L}/><path d="M34 79Q32 65 45 66Q53 71 60 68Q70 68 70 79.5T60 91Q53 88 45 93Q32 94 34 79z" fill="#e5432b" ${L}/><circle cx="56" cy="79.5" r="5" fill="${T}"/><path d="M42 79.5H100" stroke="#fff4d2" stroke-width="2"/></g>`],
+      ['cohete', 400, ['Mochila cohete', 'Motxilla coet', 'Jetpack', 'Sac à dos fusée'], `<path d="M36 60L42 90M69 60L63 90" stroke="${T}" stroke-width="8"/><path d="M36 60L42 90M69 60L63 90" stroke="#a5b4d4" stroke-width="3.5"/><circle cx="52" cy="78" r="6" fill="#ffc931" ${L}/>`,
+        [-2, 78].map(x => `<path d="M${x + 4} 84L${x + 12} 103 ${x + 20} 84z" fill="#ff922b" ${L}/><path d="M${x + 9} 85l3 9 3-9z" fill="#ffc931"/><path d="M${x} 84V58Q${x} 42 ${x + 12} 36Q${x + 24} 42 ${x + 24} 58V84z" fill="#e9edf5" ${L}/><path d="M${x + 2} 54Q${x + 3} 43 ${x + 12} 38Q${x + 21} 43 ${x + 22} 54z" fill="#e5432b"/><path d="M${x} 74h24" stroke="#339af0" stroke-width="6"/>`).join('')],
+      ['alasdragon', 600, ['Alas de dragón', 'Ales de drac', 'Dragon wings', 'Ailes de dragon'], '', [-1, 1].map(l => `<g transform="translate(52 66) scale(${l * .92} .92)"><path d="M8 0Q18-36 40-58Q44-46 62-40Q58-20 64 0Q50-6 42 10Q32 2 22 18Q16 8 8 12z" fill="#e5432b" ${L}/><path d="M12 2Q24-30 40-52M14 4Q36-16 58-36M16 8Q36-2 58-6" fill="none" stroke="#7d1a24" stroke-width="4" stroke-linecap="round"/><path d="M34-50L40-66 46-50z" fill="#ffc931" ${L}/></g>`).join('') + brillo(4, 8, 8) + brillo(103, 88, 8)],
+      ['capa', 0, ['Capa de estrellas', 'Capa d’estrelles', 'Starry cape', 'Cape étoilée'], `<path d="M30 61Q52 74 74 61L76 68Q52 82 28 68z" fill="#ffc931" ${L}/>${estrella(52, 70, 10, '#e5432b', `stroke="${T}" stroke-width="2.5" stroke-linejoin="round"`)}${brillo(95, 60, 8)}`,
         `<path d="M32 56Q-2 68-7 99Q8 92 20 99Q34 92 52 99Q70 92 84 99Q96 92 108 99Q102 68 72 56z" fill="#3b2a9e" ${L}/><path d="M-3 93Q8 87 20 93Q34 87 52 93Q70 87 84 93Q96 87 104 93" fill="none" stroke="#ffc931" stroke-width="4"/>${estrella(86, 76, 6, '#ffc931', '')}${estrella(93, 87, 4, '#fff', '')}${estrella(8, 84, 5, '#ffc931', '')}`]
     ] },
     { id: 'zapatos', nombre: ['Zapatos', 'Sabates', 'Shoes', 'Chaussures'], cosas: [
-      ['deportivas', ['Deportivas', 'Vambes', 'Trainers', 'Baskets'], pies(x => `<path d="M${x - 10} 99V88Q${x - 4} 84 ${x + 1} 87Q${x + 3} 92 ${x + 12} 93V99z" fill="#339af0" ${L}/><path d="M${x - 9} 98H${x + 11}" stroke="#fff" stroke-width="3"/><path d="M${x - 3} 90l4 3" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`)],
-      ['agua', ['Botas de agua', 'Botes d’aigua', 'Wellies', 'Bottes de pluie'], pies(x => `<path d="M${x - 9} 99V80H${x + 4}V90Q${x + 12} 91 ${x + 12} 99z" fill="#ffc931" ${L}/><path d="M${x - 8} 84h11" stroke="#d98c00" stroke-width="4"/>`)],
-      ['conejo', ['Zapatillas de conejo', 'Sabatilles de conill', 'Bunny slippers', 'Chaussons lapin'], pies(x => `<path d="M${x - 4} 89Q${x - 10} 76 ${x - 4} 76T${x} 88M${x + 3} 88Q${x + 1} 76 ${x + 7} 76T${x + 6} 90" fill="#ffb3cf" ${L}/><ellipse cx="${x + 1}" cy="94" rx="12" ry="7" fill="#fff" ${L}/><circle cx="${x - 3}" cy="93" r="1.7" fill="${T}"/><circle cx="${x + 5}" cy="93" r="1.7" fill="${T}"/><circle cx="${x + 1}" cy="96" r="1.8" fill="#e64980"/>`)],
-      ['patines', ['Patines', 'Patins', 'Roller skates', 'Patins à roulettes'], pies(x => `<path d="M${x - 9} 94V79H${x + 3}V86Q${x + 11} 87 ${x + 11} 94z" fill="#e64980" ${L}/><path d="M${x - 4} 84h6" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="${x - 6}" cy="98" r="4" fill="#ffc931" ${L}/><circle cx="${x + 7}" cy="98" r="4" fill="#ffc931" ${L}/>`)],
-      ['aletas', ['Aletas', 'Aletes', 'Flippers', 'Palmes'], pies(x => `<path d="M${x - 5} 86H${x + 5}L${x + 13} 99Q${x + 6} 96 ${x} 100Q${x - 6} 96 ${x - 13} 99z" fill="#37b24d" ${L}/><path d="M${x - 2} 90l-4 6M${x + 2} 90l4 6" stroke="#b2f2bb" stroke-width="2.5" stroke-linecap="round"/>`)],
-      ['aladas', ['Botas aladas de oro', 'Botes alades d’or', 'Golden winged boots', 'Bottes ailées en or'], `<path d="M31 88Q14 90 9 74Q17 78 20 76Q12 73 12 65Q22 74 33 76zM73 88Q90 90 95 74Q87 78 84 76Q92 73 92 65Q82 74 71 76z" fill="#fff" ${L}/>` + pies(x => `<path d="M${x - 9} 99V78H${x + 5}V89Q${x + 13} 90 ${x + 13} 99z" fill="#ffc931" ${L}/><path d="M${x - 8} 82h12" stroke="#fff3bf" stroke-width="4"/><circle cx="${x - 2}" cy="90" r="3.2" fill="#e5432b"/>`) + brillo(101, 88, 7) + brillo(3, 92, 7)]
+      ['deportivas', 100, ['Deportivas', 'Vambes', 'Trainers', 'Baskets'], pies(x => `<path d="M${x - 10} 99V88Q${x - 4} 84 ${x + 1} 87Q${x + 3} 92 ${x + 12} 93V99z" fill="#339af0" ${L}/><path d="M${x - 9} 98H${x + 11}" stroke="#fff" stroke-width="3"/><path d="M${x - 3} 90l4 3" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`)],
+      ['agua', 100, ['Botas de agua', 'Botes d’aigua', 'Wellies', 'Bottes de pluie'], pies(x => `<path d="M${x - 9} 99V80H${x + 4}V90Q${x + 12} 91 ${x + 12} 99z" fill="#ffc931" ${L}/><path d="M${x - 8} 84h11" stroke="#d98c00" stroke-width="4"/>`)],
+      ['conejo', 100, ['Zapatillas de conejo', 'Sabatilles de conill', 'Bunny slippers', 'Chaussons lapin'], pies(x => `<path d="M${x - 4} 89Q${x - 10} 76 ${x - 4} 76T${x} 88M${x + 3} 88Q${x + 1} 76 ${x + 7} 76T${x + 6} 90" fill="#ffb3cf" ${L}/><ellipse cx="${x + 1}" cy="94" rx="12" ry="7" fill="#fff" ${L}/><circle cx="${x - 3}" cy="93" r="1.7" fill="${T}"/><circle cx="${x + 5}" cy="93" r="1.7" fill="${T}"/><circle cx="${x + 1}" cy="96" r="1.8" fill="#e64980"/>`)],
+      ['patines', 200, ['Patines', 'Patins', 'Roller skates', 'Patins à roulettes'], pies(x => `<path d="M${x - 9} 94V79H${x + 3}V86Q${x + 11} 87 ${x + 11} 94z" fill="#e64980" ${L}/><path d="M${x - 4} 84h6" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="${x - 6}" cy="98" r="4" fill="#ffc931" ${L}/><circle cx="${x + 7}" cy="98" r="4" fill="#ffc931" ${L}/>`)],
+      ['aletas', 150, ['Aletas', 'Aletes', 'Flippers', 'Palmes'], pies(x => `<path d="M${x - 5} 86H${x + 5}L${x + 13} 99Q${x + 6} 96 ${x} 100Q${x - 6} 96 ${x - 13} 99z" fill="#37b24d" ${L}/><path d="M${x - 2} 90l-4 6M${x + 2} 90l4 6" stroke="#b2f2bb" stroke-width="2.5" stroke-linecap="round"/>`)],
+      ['hielo', 200, ['Patines de hielo', 'Patins de gel', 'Ice skates', 'Patins à glace'], pies(x => `<path d="M${x - 9} 93V78H${x + 3}V85Q${x + 11} 86 ${x + 11} 93z" fill="#fff" ${L}/><path d="M${x - 4} 83h6M${x - 4} 88h6" stroke="#339af0" stroke-width="2.5" stroke-linecap="round"/><path d="M${x - 6} 94v5M${x + 7} 94v5M${x - 11} 100H${x + 11}q4 0 4-4" fill="none" stroke="${T}" stroke-width="3.5" stroke-linecap="round"/>`)],
+      ['monopatin', 200, ['Monopatín', 'Monopatí', 'Skateboard', 'Planche à roulettes'], `<path d="M6 85Q10 93 20 93H84Q94 93 98 85" fill="none" stroke="${T}" stroke-width="12" stroke-linecap="round"/><path d="M6 85Q10 93 20 93H84Q94 93 98 85" fill="none" stroke="#7048e8" stroke-width="5" stroke-linecap="round"/><g fill="#ffc931" ${L}><circle cx="26" cy="99" r="4.5"/><circle cx="78" cy="99" r="4.5"/></g>`],
+      ['botascohete', 400, ['Botas cohete', 'Botes coet', 'Rocket boots', 'Bottes fusée'], pies(x => `<path d="M${x - 7} 90L${x} 104 ${x + 8} 90z" fill="#ff922b" stroke="${T}" stroke-width="3" stroke-linejoin="round"/><path d="M${x - 9} 92V76H${x + 5}V83Q${x + 12} 84 ${x + 12} 92z" fill="#e5432b" ${L}/><path d="M${x - 8} 80h12" stroke="#fff" stroke-width="4"/><path d="M${x - 2} 92l3 7 3-7z" fill="#ffc931"/>`)],
+      ['zapatosarco', 500, ['Zapatos arcoíris', 'Sabates arc de Sant Martí', 'Rainbow shoes', 'Chaussures arc-en-ciel'], pies(x => `<path d="M${x - 10} 99V84Q${x - 4} 80 ${x + 2} 84Q${x + 4} 90 ${x + 12} 91V99z" fill="#7048e8" ${L}/>` + ['#e5432b', '#ffc931', '#37b24d', '#339af0'].map((c, i) => `<path d="M${x - 8} ${86 + i * 3.4}H${x + 1 + i * 2.6}" stroke="${c}" stroke-width="3.4"/>`).join('')) + brillo(84, 84, 7) + brillo(20, 88, 6)],
+      ['aladas', 0, ['Botas aladas de oro', 'Botes alades d’or', 'Golden winged boots', 'Bottes ailées en or'], `<path d="M31 88Q14 90 9 74Q17 78 20 76Q12 73 12 65Q22 74 33 76zM73 88Q90 90 95 74Q87 78 84 76Q92 73 92 65Q82 74 71 76z" fill="#fff" ${L}/>` + pies(x => `<path d="M${x - 9} 99V78H${x + 5}V89Q${x + 13} 90 ${x + 13} 99z" fill="#ffc931" ${L}/><path d="M${x - 8} 82h12" stroke="#fff3bf" stroke-width="4"/><circle cx="${x - 2}" cy="90" r="3.2" fill="#e5432b"/>`) + brillo(101, 88, 7) + brillo(3, 92, 7)]
     ] }
   ];
   const COSAS = {};
-  for (const s of SECCIONES) s.cosas = s.cosas.map(([id, nombre, delante, detras = ''], i) => COSAS[id] = { id, seccion: s.id, nombre, precio: PRECIOS[i], especial: i === s.cosas.length - 1, delante, detras });
+  for (const s of SECCIONES) s.cosas = s.cosas.map(([id, precio, nombre, delante, detras = ''], i) => COSAS[id] = { id, seccion: s.id, nombre, precio, premium: precio >= 400, especial: i === s.cosas.length - 1, delante, detras });
 
-  // Las estrellas dan los puntos, así que repetir un nivel no suma nada si no se ganan más estrellas.
-  // Las que se ganan después de haber visto la solución de ese nivel valen la mitad. "visto" es cuántas había antes de verla.
-  const porEstrella = n => n < NIVELES.length / 2 ? 10 : 20;
-  const puntosNivel = (n, estrellas, visto) => porEstrella(n) * (visto === null || estrellas <= visto ? estrellas : visto + (estrellas - visto) / 2);
-  const gastado = j => j.ropa.reduce((t, id) => t + COSAS[id].precio, 0);
+  // Las mismas reglas de puntos que en los otros juegos de Zibert: 100 el nivel perfecto y 50 el intermedio, sea fácil o difícil.
+  // Los puntos salen de las estrellas, así que repetir un nivel no suma nada si no se ganan más.
+  // Un nivel del que se ha visto la solución ("visto" ya no es null) da 50 como mucho cuando se repite sin ayuda.
+  const POR_ESTRELLAS = [0, 25, 50, 100];
+  const puntosNivel = (estrellas, visto) => Math.min(POR_ESTRELLAS[estrellas], visto === null ? 100 : 50);
+  const puntos = j => j.mejor.reduce((t, p, n) => t + puntosNivel(estrellas(n, p), j.visto[n]), 0);
+  const saldo = j => Math.max(0, puntos(j) - j.gastado);
   const abierta = (j, c) => !c.especial || SECCIONES.find(s => s.id === c.seccion).cosas.every(o => o.especial || j.ropa.includes(o.id));
+
+  // La versión 5 daba menos puntos y tenía otros precios. Se conserva todo lo comprado y la misma parte del total sin gastar.
+  function desdeVersion5(j) {
+    const vieja = (n, e) => (n < 25 ? 10 : 20) * (j.visto[n] === null || e <= j.visto[n] ? e : j.visto[n] + (e - j.visto[n]) / 2);
+    const ganados = j.mejor.reduce((t, p, n) => t + vieja(n, estrellas(n, p)), 0);
+    const VIEJOS = ['flequillo gorra redondas panuelo deportivas', 'rizos lana sol pajarita agua', 'cresta paja corazon bufanda conejo', 'coletas pirata buceo flores patines', 'mono mago antifaz medalla aletas', 'arcoiris corona estrellas capa aladas'];
+    const pagado = j.ropa.reduce((t, id) => t + ([30, 40, 50, 60, 70, 130][VIEJOS.findIndex(f => f.split(' ').includes(id))] || 0), 0);
+    j.gastado = ganados ? Math.floor(puntos(j) * Math.min(1, pagado / ganados) / 5) * 5 : 0;
+  }
 
   // Nuez con lo que lleva puesto: { seccion: id }. El gorro va encima del pelo.
   function nuez(color, puesto = {}) {
     const lleva = ['zapatos', 'cuello', 'gafas', 'pelo', 'gorro'].map(s => COSAS[puesto[s]]).filter(Boolean);
     return (COSAS[puesto.cuello]?.detras || '') + Dibujos.nuez(color) + lleva.map(c => c.delante).join('');
   }
-  return { SECCIONES, COSAS, puntosNivel, gastado, abierta, nuez };
+  return { SECCIONES, COSAS, puntos, saldo, abierta, desdeVersion5, nuez };
 })();
 
 // Jugadores y partidas. Todo se guarda en este navegador (localStorage) y nada sale del dispositivo.
@@ -679,7 +716,9 @@ const Partidas = (() => {
     const visto = mejor.map((p, i) => entero(Array.isArray(j.visto) ? j.visto[i] : null, 0, 2, p === 0 ? 0 : null));
     const ropa = Object.keys(Tienda.COSAS).filter(id => Array.isArray(j.ropa) && j.ropa.includes(id)), puesto = {};
     for (const { id: s } of Tienda.SECCIONES) { const id = ropa.find(id => id === j.puesto?.[s]); if (id && Tienda.COSAS[id].seccion === s) puesto[s] = id; }
-    return { nombre, color: entero(j.color, 0, 5, 0), mejor, sitio, visto, ropa, puesto };
+    const limpio = { nombre, color: entero(j.color, 0, 5, 0), mejor, sitio, visto, ropa, puesto, gastado: entero(j.gastado, 0, 999999, -1) };
+    if (limpio.gastado < 0) Tienda.desdeVersion5(limpio);
+    return limpio;
   }
   function limpiar(d) {
     const jugadores = (Array.isArray(d?.jugadores) ? d.jugadores : []).slice(0, MAX).map(limpiarJugador).filter(Boolean);
@@ -741,13 +780,10 @@ const TOTAL = NIVELES.length, POR_MUNDO = TOTAL / MUNDOS.length;
 const estrella = llena => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z" fill="${llena ? '#ffc931' : 'none'}" stroke="#17203f" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
 
 // ---------- Estrellas y niveles abiertos ----------
-// En "mejor": null = sin hacer, 0 = terminado viendo la solución, otro número = pasos.
-const estrellas = (n, pasos) => pasos === null || pasos === 0 ? 0 : pasos <= Math.ceil(NIVELES[n].p * 1.1) ? 3 : pasos <= Math.ceil(NIVELES[n].p * 1.5) ? 2 : 1;
 const hechos = j => j.mejor.filter(p => p !== null).length;
 const abierto = (j, n) => MUESTRA || j.mejor[n] !== null || n < hechos(j) + 3;
 const suma = j => j.mejor.reduce((t, p, n) => t + estrellas(n, p), 0);
-const puntos = j => j.mejor.reduce((t, p, n) => t + Tienda.puntosNivel(n, estrellas(n, p), j.visto[n]), 0);
-const saldo = j => Math.max(0, puntos(j) - Tienda.gastado(j));
+const { puntos, saldo } = Tienda;
 
 // ---------- Sonidos, hechos en el momento ----------
 let audio = null;
@@ -783,7 +819,7 @@ function verJugadores() {
   const { jugadores } = Partidas.datos; $('quienes').hidden = !jugadores.length; $('error').textContent = Partidas.guardar() ? '' : T('noGuarda');
   $('lista').replaceChildren(...jugadores.map((j, i) => {
     const li = document.createElement('li');
-    li.innerHTML = '<button class="btn ficha"><svg viewBox="-14 -23 128 126" aria-hidden="true"></svg><span><b></b><small></small></span></button><button class="btn redondo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m-5-5l5 5 5-5M4 20h16" fill="none" stroke="#17203f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="btn redondo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15" fill="none" stroke="#17203f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+    li.innerHTML = '<button class="btn ficha"><svg viewBox="-14 -23 128 130" aria-hidden="true"></svg><span><b></b><small></small></span></button><button class="btn redondo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m-5-5l5 5 5-5M4 20h16" fill="none" stroke="#17203f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="btn redondo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15" fill="none" stroke="#17203f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
     const [jugar, copia, borrar] = li.children;
     cara(jugar.querySelector('svg'), j); jugar.querySelector('b').textContent = j.nombre; jugar.querySelector('small').textContent = T('hechos', hechos(j), TOTAL);
     jugar.onclick = () => { Partidas.elegir(i); verMapa(); };
@@ -828,13 +864,13 @@ $('b-quien').onclick = verJugadores;
 
 // ---------- Tienda ----------
 let seccion = Tienda.SECCIONES[0], elegida = null;
-const cosaPorId = id => Tienda.COSAS[id];
+const cosaPorId = id => Tienda.COSAS[id], porTener = j => seccion.cosas.filter(o => !o.especial && !j.ropa.includes(o.id)).length;
 function verTienda() {
   elegida = null; ver('tienda', '#5a3a8e'); estante();
 }
 function estante() {
   $('secciones').innerHTML = Tienda.SECCIONES.map(s => `<button data-s="${s.id}" aria-pressed="${s === seccion}">${s.nombre[idioma]}</button>`).join('');
-  $('estante').innerHTML = seccion.cosas.map(c => `<button data-c="${c.id}"${c.especial ? ' class="especial"' : ''}><svg viewBox="-14 -23 128 126" aria-hidden="true">${Tienda.nuez(Partidas.yo.color, { [c.seccion]: c.id })}</svg><b>${c.nombre[idioma]}</b><small></small></button>`).join('');
+  $('estante').innerHTML = seccion.cosas.map(c => `<button data-c="${c.id}"${c.especial ? ' class="especial"' : ''}><svg viewBox="-14 -23 128 130" aria-hidden="true">${Tienda.nuez(Partidas.yo.color, { [c.seccion]: c.id })}</svg><b>${c.nombre[idioma]}</b>${c.premium ? `<span class="premium">${estrella(true)}Premium</span>` : ''}<small></small></button>`).join('');
   trato();
 }
 // Lo que cambia al elegir, comprar o ponerse algo.
@@ -844,7 +880,7 @@ function trato() {
   $('espejo').innerHTML = Tienda.nuez(j.color, c ? { ...j.puesto, [c.seccion]: c.id } : j.puesto);
   for (const b of $('estante').children) {
     const o = cosaPorId(b.dataset.c); b.setAttribute('aria-pressed', o === c);
-    b.lastChild.textContent = j.puesto[o.seccion] === o.id ? T('puesto') : j.ropa.includes(o.id) ? T('tuyo') : Tienda.abierta(j, o) ? T('nPuntos', o.precio) : T('cerradoEspecial');
+    b.lastChild.textContent = j.puesto[o.seccion] === o.id ? T('puesto') : j.ropa.includes(o.id) ? T('tuyo') : Tienda.abierta(j, o) ? o.especial ? T('gratis') : T('nPuntos', o.precio) : '🎁 ' + T('faltanN', porTener(j));
     b.classList.toggle('cerrada', !Tienda.abierta(j, o));
   }
   const di = (texto, boton, clase, hacer) => {
@@ -856,11 +892,11 @@ function trato() {
   if (!c) di(T('elige'));
   else if (puesta) di(T('loLleva'), T('quitar'), '', () => { delete j.puesto[c.seccion]; });
   else if (suya) di(T('yaTuyo'), T('poner'), 'fuerte', poner);
-  else if (!Tienda.abierta(j, c)) di(T('comoAbrir', seccion.cosas.filter(o => !o.especial && !j.ropa.includes(o.id)).length));
+  else if (!Tienda.abierta(j, c)) di(T('comoAbrir', porTener(j)));
   else if (saldo(j) < c.precio) di(T('faltan', c.precio, c.precio - saldo(j)));
-  else di(c.especial ? T('yaAbierto') : '', T('comprar', c.precio), 'fuerte', () => {
+  else di(c.especial ? T('yaAbierto') : '', c.especial ? T('coger') : T('comprar', c.precio), 'fuerte', () => {
     if (j.ropa.includes(c.id) || !Tienda.abierta(j, c) || saldo(j) < c.precio) return;
-    j.ropa.push(c.id); poner(); suena('gana');
+    j.ropa.push(c.id); j.gastado += c.precio; poner(); suena('gana');
   });
 }
 $('secciones').onclick = e => { const b = e.target.closest('button'); if (!b) return; seccion = Tienda.SECCIONES.find(s => s.id === b.dataset.s); elegida = null; estante(); $('secciones').querySelector('[aria-pressed=true]').focus({ preventScroll: true }); };
@@ -916,7 +952,8 @@ function ganar() {
   if (antes === null || (pasos > 0 && (antes === 0 || pasos < antes))) j.mejor[n] = pasos;
   j.sitio = null; Partidas.guardar(); suena('gana');
   const gana = puntos(j) - tenia; $('p-gana').hidden = G.ayuda;
-  $('p-gana').innerHTML = moneda + `<span>${gana ? T('ganaPuntos', gana, saldo(j)) : T('sinPuntos')}</span>`;
+  const sinMas = j.visto[n] !== null && !gana;
+  $('p-gana').innerHTML = moneda + `<span>${gana ? T('ganaPuntos', gana, saldo(j)) : T(sinMas ? 'vistaSinPuntos' : 'sinPuntos')}</span>`;
   $('t-gana').textContent = hechos(j) === TOTAL ? T('ganaTodo', TOTAL) : G.L.nj > 1 ? T('ganaDos') : T('gana');
   $('e-gana').innerHTML = [0, 1, 2].map(i => estrella(i < e)).join('');
   $('x-gana').textContent = G.ayuda ? T('ganaAyuda') : e === 3 ? T('ganaTres', G.mov.length) : T('ganaMenos', G.mov.length, Math.ceil(NIVELES[n].p * 1.1));
