@@ -6,10 +6,10 @@ Web: https://aprende-jugando.github.io/
 
 - **Ruta de la IA**: juego para aprender a usar la inteligencia artificial, de 8 a 14 años, con un adulto.
 - **¡Empuja, Nuez!**: juego de puzles de 50 niveles.
-- **Robi vuelve a casa**: juego de lógica de 50 retos, con un adulto al lado.
+- **Tuerca vuelve a casa**: juego de lógica de 50 retos, con un adulto al lado.
 
 Creado por Zibert.
 
 ## Qué se puede hacer con los juegos
 
-Se pueden jugar, descargar y compartir gratis y sin cambios, diciendo que los ha creado Zibert. Para modificarlos o ganar dinero con ellos hace falta su permiso. Condiciones completas: [Ruta de la IA](LICENSE), [¡Empuja, Nuez!](empuja-nuez/LICENSE) y [Robi vuelve a casa](robi/LICENSE).
+Se pueden jugar, descargar y compartir gratis y sin cambios, diciendo que los ha creado Zibert. Para modificarlos o ganar dinero con ellos hace falta su permiso. Condiciones completas: [Ruta de la IA](LICENSE), [¡Empuja, Nuez!](empuja-nuez/LICENSE) y [Tuerca vuelve a casa](tuerca/LICENSE).

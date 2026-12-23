@@ -39,13 +39,13 @@ const HERRAMIENTAS = [
     ]
   },
   {
-    nombre: "Robi vuelve a casa",
+    nombre: "Tuerca vuelve a casa",
     tema: "Jugar",
-    enlace: "robi/index.html",
-    descarga: "Robi vuelve a casa.html",
+    enlace: "tuerca/index.html",
+    descarga: "Tuerca vuelve a casa.html",
     autor: "Zibert",
-    imagen: "imagenes/robi.png",
-    resumen: "Un juego de lógica: planifica la ruta del robot Robi con pocas órdenes y llévalo a casa.",
+    imagen: "imagenes/tuerca.png",
+    resumen: "Un juego de lógica: planifica la ruta del robot Tuerca con pocas órdenes y llévalo a casa.",
     aviso: "Se juega con un adulto al lado.",
     datos: [
       ["Cómo es", "50 retos en cinco partes, de fácil a difícil, con pistas por si te atascas"],
