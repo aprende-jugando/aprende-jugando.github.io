@@ -53,7 +53,7 @@ const HERRAMIENTAS = [
       ["Idiomas", "Español, català, English y français"],
       ["Internet", "No hace falta, salvo si pulsas «Buscar versión nueva». Es un solo archivo: descárgalo y ábrelo con doble clic en el ordenador"],
       ["Jugadores", "Hasta 12 en el mismo dispositivo, cada uno con su partida"],
-      ["Qué guarda", "El idioma, el nombre o apodo, el color del gorro, las estrellas, los fallos y pistas de cada reto, los puntos y lo que se consigue con ellos, solo en el navegador del dispositivo. La partida se puede guardar en un archivo"],
+      ["Qué guarda", "El idioma, el nombre o apodo, el color del gorro, las estrellas, los puntos y pistas de cada reto y lo que se consigue en la tienda, solo en el navegador del dispositivo. La partida se puede guardar en un archivo"],
       ["Condiciones", "Se puede jugar, descargar y compartir gratis y sin cambios, diciendo que lo ha creado Zibert"]
     ]
   }
