@@ -1,16 +1,20 @@
 {
-  "numero": 3,
+  "numero": 4,
   "fecha": "2026-12-23",
   "novedades": [
-    "Ahora también en catalán, inglés y francés. El idioma se elige en la primera pantalla o en el botón «?»."
+    "Ahora se ganan puntos en cada nivel y hay una tienda para vestir a Tuerca. Si completas una sección, consigues una cosa especial.",
+    "Si ya tenías niveles hechos, recibes sus puntos."
   ],
   "novedades_ca": [
-    "Ara també en català, anglès i francès. L’idioma es tria a la primera pantalla o amb el botó «?»."
+    "Ara es guanyen punts a cada nivell i hi ha una botiga per vestir en Cargol. Si completes una secció, aconsegueixes una cosa especial.",
+    "Si ja tenies nivells fets, en reps els punts."
   ],
   "novedades_en": [
-    "Now also in Catalan, English and French. Choose the language on the first screen or with the “?” button."
+    "You now win points in each level, and there’s a shop where you can dress Bolt. Complete a section to get something special.",
+    "If you had already done some levels, you get their points."
   ],
   "novedades_fr": [
-    "Maintenant aussi en catalan, en anglais et en français. La langue se choisit sur le premier écran ou avec le bouton « ? »."
+    "Chaque niveau rapporte maintenant des points, et une boutique permet d’habiller Boulon. Si tu complètes un rayon, tu gagnes un article spécial.",
+    "Si tu avais déjà réussi des niveaux, tu reçois leurs points."
   ]
 }

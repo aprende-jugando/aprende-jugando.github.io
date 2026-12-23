@@ -48,12 +48,12 @@ const HERRAMIENTAS = [
     resumen: "Un juego de lógica: planifica la ruta del robot Tuerca con pocas órdenes y llévalo a casa.",
     aviso: "Se juega con un adulto al lado.",
     datos: [
-      ["Cómo es", "50 retos en cinco partes, de fácil a difícil, con pistas por si te atascas"],
+      ["Cómo es", "50 retos en cinco partes, de fácil a difícil, con pistas por si te atascas. Cada reto da puntos para vestir a Tuerca en su tienda, siempre sin dinero real"],
       ["Qué se practica", "A pensar un plan antes de actuar, a repetir órdenes y a corregir los fallos"],
       ["Idiomas", "Español, català, English y français"],
       ["Internet", "No hace falta, salvo si pulsas «Buscar versión nueva». Es un solo archivo: descárgalo y ábrelo con doble clic en el ordenador"],
       ["Jugadores", "Hasta 12 en el mismo dispositivo, cada uno con su partida"],
-      ["Qué guarda", "El idioma, el nombre o apodo, el color del gorro y las estrellas, solo en el navegador del dispositivo. La partida se puede guardar en un archivo"],
+      ["Qué guarda", "El idioma, el nombre o apodo, el color del gorro, las estrellas, los fallos y pistas de cada reto, los puntos y lo que se consigue con ellos, solo en el navegador del dispositivo. La partida se puede guardar en un archivo"],
       ["Condiciones", "Se puede jugar, descargar y compartir gratis y sin cambios, diciendo que lo ha creado Zibert"]
     ]
   }
