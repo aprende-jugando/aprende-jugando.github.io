@@ -37,5 +37,24 @@ const HERRAMIENTAS = [
       ["Qué guarda", "El nombre o apodo, el color elegido y los niveles hechos, solo en el navegador del dispositivo. La partida se puede guardar en un archivo"],
       ["Condiciones", "Se puede jugar, descargar y compartir gratis y sin cambios, diciendo que lo ha creado Zibert"]
     ]
+  },
+  {
+    nombre: "Robi vuelve a casa",
+    tema: "Jugar",
+    enlace: "robi/index.html",
+    descarga: "Robi vuelve a casa.html",
+    autor: "Zibert",
+    imagen: "imagenes/robi.png",
+    resumen: "Un juego de lógica: planifica la ruta del robot Robi con pocas órdenes y llévalo a casa.",
+    aviso: "Se juega con un adulto al lado.",
+    datos: [
+      ["Cómo es", "50 retos en cinco partes, de fácil a difícil, con pistas por si te atascas"],
+      ["Qué se practica", "A pensar un plan antes de actuar, a repetir órdenes y a corregir los fallos"],
+      ["Idioma", "Español"],
+      ["Internet", "No hace falta, salvo si pulsas «Buscar versión nueva». Es un solo archivo: descárgalo y ábrelo con doble clic en el ordenador"],
+      ["Jugadores", "Hasta 12 en el mismo dispositivo, cada uno con su partida"],
+      ["Qué guarda", "El nombre o apodo, el color del gorro y las estrellas, solo en el navegador del dispositivo. La partida se puede guardar en un archivo"],
+      ["Condiciones", "Se puede jugar, descargar y compartir gratis y sin cambios, diciendo que lo ha creado Zibert"]
+    ]
   }
 ];
