@@ -56,5 +56,25 @@ const HERRAMIENTAS = [
       ["Qué guarda", "El idioma, el nombre o apodo, el color del gorro, las estrellas, los puntos y pistas de cada reto y lo que se consigue en la tienda, solo en el navegador del dispositivo. La partida se puede guardar en un archivo"],
       ["Condiciones", "Se puede jugar, descargar y compartir gratis y sin cambios, diciendo que lo ha creado Zibert"]
     ]
+  },
+  {
+    nombre: "El hotel de Tentibú",
+    tema: "Aprender",
+    enlace: "hotel-de-tentibu/index.html",
+    descarga: "El hotel de Tentibú.html",
+    autor: "Zibert",
+    imagen: "imagenes/hotel-de-tentibu.png",
+    resumen: "Corre, baila y escóndete con Tentibú, un pulpo que aprende de lo que haces, y descubre cómo aprende una inteligencia artificial.",
+    aviso: "Se juega siempre con un adulto al lado.",
+    datos: [
+      ["Para quién", "De 6 a 12 años"],
+      ["Cómo es", "16 niveles que se complican poco a poco: carreras, baile y escondite. Cada nivel da puntos para vestir a Tentibú en su tienda, siempre sin dinero real"],
+      ["Qué se aprende", "Que una IA aprende de ejemplos, premios y costumbres, que también se equivoca y que conviene cuidar los datos que se comparten"],
+      ["Idiomas", "Español, català, English y français"],
+      ["Internet", "No hace falta, salvo si pulsas «Buscar versión nueva». Es un solo archivo: descárgalo y ábrelo con doble clic en el ordenador"],
+      ["Jugadores", "Hasta 12 en el mismo dispositivo, cada uno con su partida"],
+      ["Qué guarda", "El idioma, el apodo, el color de Tentibú, el modo elegido (6-7 años, desde 8 o muy rápido), los niveles, los puntos, el récord, lo que se consigue en la tienda y lo que Tentibú aprende en las carreras, solo en el navegador del dispositivo. La partida se puede guardar en un archivo"],
+      ["Condiciones", "Se puede jugar, descargar y compartir gratis y sin cambios, diciendo que lo ha creado Zibert"]
+    ]
   }
 ];
